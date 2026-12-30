@@ -59,4 +59,3 @@ if __name__=='__main__':
   print('starting',name,len(jobs_list),flush=True)
   result=run('eval_'+name,jobs_list)
   print('finished',name,Counter(int(r.end) for r in result),flush=True)
-

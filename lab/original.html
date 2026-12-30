@@ -520,7 +520,7 @@ function draw(){
  if(s.done)release()
  for(let button of buttons)button.classList.toggle('on',[...held.values()].includes(button.dataset.key))
  $('readout').textContent=assisted?'Assistido · '+fmt(actual,3)+' N · '+(cyclic>=0?'+':'')+fmt(cyclic*100,0)+'%':'Segure para pilotar'
- 
+
  $('launch').hidden=!ground;$('gust').disabled=!!(s.done||s.guide);let {values:[h,rpm,tilt,f,d]}=sample()
  $('metrics').innerHTML=['Altura','Rotação','Inclinação','Força vertical'].map((l,i)=>'<div><small>'+l+'</small><b>'+[fmt(h),fmt(rpm,0),fmt(tilt,1),fmt(f)][i]+' <span>'+['m','rpm','°','N'][i]+'</span></b></div>').join('')
  $('time').textContent=fmt(s.t)+' s'

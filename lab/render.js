@@ -14,7 +14,7 @@ function size(el){
 function scene(){
  const [W,H]=size(canvas),inset=clamp((230-H)*.32,0,28)
  const scale=Math.min(W/2.05,(H-inset)/1.40)/p.R*zoom,C=[W*(focus?.5:.49),H*(focus?.58:.53)+inset*.48]
- 
+
  if(field){renderField(ctx,W,H,true);return}
  const right=[cos(yaw),-sin(yaw),0],up=[sin(yaw)*sin(elev),cos(yaw)*sin(elev),cos(elev)],eye=cross(right,up)
  function proj(a){if(focus)a=add(a,s.B[2],p.lower);return [C[0]+scale*dot(a,right),C[1]-scale*dot(a,up),dot(a,eye)]}
