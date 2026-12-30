@@ -78,11 +78,11 @@ function bindInput(){
  $('plus').onclick=()=>magnify(1.22)
  $('expand').onclick=()=>enlarge(!document.body.classList.contains('enlarged'))
  $('lock').onclick=()=>{
-  aimStick.reset()
+  releaseAim()
   const was=scenario?s.locked:locked
   if(beginManual()){locked=!was;home=false;refresh(true)}
  }
- $('north').onclick=()=>{aimStick.reset();if(beginManual()){home=true;locked=true;refresh(true)}}
+ $('north').onclick=()=>{releaseAim();if(beginManual()){home=true;locked=true;refresh(true)}}
  $('gust').onclick=()=>{if(beginManual()){gustAt=s.t;refresh(true)}}
  $('play').onclick=playPause
  $('reset').onclick=()=>resetFlight(false)

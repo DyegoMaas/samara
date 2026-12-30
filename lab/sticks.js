@@ -46,6 +46,11 @@ function createStick(id,aim){
 const moveStick=createStick('movePad',false)
 const aimStick=createStick('aimPad',true)
 
+function releaseAim(){
+ for(const [source,key] of held)if(key.startsWith('Arrow'))held.delete(source)
+ aimStick.reset()
+}
+
 function releaseControls(){
  held.clear()
  moveStick.reset()
