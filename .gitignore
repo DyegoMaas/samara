@@ -1,0 +1,25 @@
+# Credentials and local tooling
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.zig-cache/
+.DS_Store
+node_modules/
+
+# Local build and distribution
+/prototypes/
+/lab/audit
+/lab/batch
+/lab/reference
+/lab/index.html
+/lab/samara-laboratorio.tmp
+/samara-laboratorio.zip
+*.o
+*.exe
+
+# Keep the measured propeller inputs, skip downloaded pages and papers.
+/lab/refs/*
+!/lab/refs/gwsdd_*.txt
+!/lab/refs/mi_*.txt

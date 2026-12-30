@@ -1,0 +1,236 @@
+#pragma once
+#include "maths.h"
+#include "curves.h"
+
+// All public parameters are SI, except angles in degrees, budgets in watts and timing in ms.
+struct Params{
+ double polar=0,mismatch=0,navDelay=0,sensorBias=0,bearingScale=1;
+ double rotor=.100,load=.050,gap=.05,radius=0.395,chord=0.082,flare=0.6,pitch=11.3,twist=3;
+ double spread=0.09,arm=0.53,prop=0,watts=52,mode=1,hand=-1;
+ double rho=1.2,liftScale=1,dragScale=1,bodyScale=1,propScale=1,propI=1;
+ double efficiency=.78,motorMs=18,servoMs=9,slew=600,travel=8,delay=2,phaseBias=0;
+ double rollFirst=1,shaftModel=1,hingeTorque=90,hingeOffset=.04,freeRpm=1900,hingeMass=1;
+ double jointFriction=3,yawTorque=38,camTorque=2.5,camHz=14;
+ double yawHz=13.5,lagComp=1,turn=0,cv=-0.53,cz=.16,spinGain=3.5,climb=.39,ii=.58,leadM=2.804,mGain=.4168;
+ double yawRadius=.017,yawKick=.55,chaseAccel=2.7,launchRamp=.12,pitchDown=130;
+ double inertiaScale=1,noise=1,tiltMax=26,speed=2.5,accel=4.5,servoTrim=0;
+ double autoGains=1,yawIntegral=4,holdKp=5.7,holdKi=4.2,holdPosition=3.15,holdDamp=.135;
+ double kp=4.85,kAtt=9.15,feed=1.48,lead=-0.28,ki=.51,kpos=2.35;
+ double mTilt=2.199,mTurn=-.00459,mFeed=.2148,mFeedAngle=-.554,meanMod=1.038;
+ double perp=1.15,down=.95,leanFF=.12,spinFF=.13,heightK=3,collectLimit=.108,decay=0,anticipated=0.115;
+ double trackGain=1.6,windGain=0,sections=24,imbalance=0,flapPower=1.2,camPower=2.5;
+};
+struct Blade{double r,area,pitch;};
+struct Geometry{
+ Params cfg;
+ double m,upper,lower,K,camI,hingeI,area,disc,arm,span,wingMass,battery,bx,motorMass,hubMass;
+ Vec inertia,rotorI;
+ Prop prop;
+ int count,N;
+ double axle[2],rpmLimit;
+ Blade blade[64];
+ int invalid=0;
+};
+inline Geometry geometry(Params p){
+ Geometry d={};d.cfg=p;d.m=p.rotor+p.load;d.upper=p.gap*p.load/d.m;d.lower=p.gap-d.upper;
+ d.K=p.load*sq(p.yawRadius)*p.bearingScale;d.camI=min2(.00000165,d.K*.12);
+ d.prop=props[int(p.prop)]; d.prop.inertia*=p.propI;
+ d.count=p.mode>=2?2:1;d.arm=p.radius*p.arm;d.span=p.radius-.05;
+ d.axle[0]=d.arm;d.axle[1]=0;
+ if(d.count==2){d.axle[0]-=.54*d.prop.d;d.axle[1]=d.arm+.54*d.prop.d;}
+ d.rpmLimit=d.prop.d>.09?24500:30500;
+ d.area=d.span*p.chord;d.disc=pi*sq(p.radius);
+ d.wingMass=.003+.36*d.area;
+ d.hubMass=.017+(p.mode==0?0:.009);
+ d.motorMass=(d.prop.d>.09?.015:.012)+(p.watts/d.count>55?.005:0);
+ d.battery=p.rotor-d.hubMass-d.wingMass-d.motorMass*d.count;
+ d.N=int(bound(p.sections,8,64));
+ double mx=0,xx=0,yy=0;
+ for(int i=0;i<d.N;i++){
+  double x=(i+.5)/d.N,r=.05+x*d.span,c=p.chord*(1+p.flare*(x-.5));
+  double area=c*d.span/d.N,m=d.wingMass*area/d.area;
+  d.blade[i]={r,area,rad*(p.pitch+p.twist*(.70-x))};
+  mx+=m*r;xx+=m*r*r;yy+=m*c*c/12;
+ }
+ for(int i=0;i<d.count;i++){
+  mx+=d.motorMass*d.axle[i];xx+=d.motorMass*sq(d.axle[i]);
+ }
+ d.hingeI=p.shaftModel>.5&&p.mode!=0?yy*p.hingeMass:0;
+ d.bx=mx/max2(.001,d.battery);
+ xx+=d.battery*(sq(d.bx)+.00014)+d.hubMass*.00042;
+ yy+=d.battery*(sq(p.spread)+.00011)+d.hubMass*.00042;
+ const double zz=p.rotor*sq(.009);
+ d.rotorI=Vec{yy+zz,xx+zz,xx+yy}*p.inertiaScale;
+ const double shift=p.rotor*sq(d.upper)+p.load*(sq(d.lower)+sq(.016));
+ d.inertia=d.rotorI+Vec{shift,shift,0};
+ if(d.battery<.026||d.bx>.175||root(sq(d.bx)+sq(p.spread))>p.radius*.76)d.invalid=1;
+ if(d.axle[0]<.026+.5*d.prop.d||d.axle[d.count-1]+.5*d.prop.d>p.radius)d.invalid=2;
+ if(d.inertia.z<d.inertia.x*1.005)d.invalid=3;
+ if(p.load>0&&p.gap<.042)d.invalid=5;
+ return d;
+}
+struct Rotor{
+ Vec w;
+ double q=0,phase=0,pitch=0,roll=0,pitchRate=0,rollRate=0;
+ Rotor shift(Rotor r,double t) const{
+  return {w+r.w*t,q+r.q*t,phase+r.phase*t,pitch+r.pitch*t,roll+r.roll*t,
+          pitchRate+r.pitchRate*t,rollRate+r.rollRate*t};
+ }
+ Vec omega()const{return {w.x,w.y,q};}
+};
+struct Engine{
+ double omega[2]={},flap=0,vi=0,flapRate=0;
+};
+struct State{
+ Frame B;
+ Rotor r;
+ Engine e;
+ Vec pos,vel;
+ double t=0;
+ int end=0;
+ bool guide=false,flat=false;
+};
+struct Input{
+ Vec wind,push;
+ double power=0,flap=0,heading=0,elevation=0,pan=0,tilting=0;
+ bool lock=true,off=false;
+};
+struct Drive{
+ double rotor[2]={},flap=0,vi=0,flapAccel=0,hinge=0;
+ Vec gimbal;
+};
+struct Flow{
+ Vec force,moment,spin;
+ double hingeMoment=0;
+ double L=0,D=0,ml=0,prop=0,shaft=0,stall=0,reverse=0,wingQ=0;
+ double Q[2]={},T[2]={},J[2]={};
+};
+inline double poly(const double *a,double j){return a[0]+j*(a[1]+j*(a[2]+a[3]*j));}
+// Fits combine the last static point with both UIUC wind-tunnel runs at the upper test speed.
+inline void propLoad(const Geometry& d,double omega,double va,double &t,double &q,double &advance){
+ const Prop& p=d.prop;
+ const double n=max2(0,omega)/(2*pi),speed=n*p.d;
+ advance=va/max2(.001,speed);
+ double j=bound(advance,0,p.limit),factor=d.cfg.rho*sq(speed*p.d);
+ t=poly(p.ct,j)*factor*d.cfg.propScale;
+ q=poly(p.cp,j)*factor*p.d/(2*pi);
+ if(advance>p.limit)t-=.045*d.cfg.rho*sq(p.d)*sq(va-speed*p.limit);
+}
+inline double spinSign(const Geometry& d,int i){return d.cfg.hand*(i?-1:1);}
+
+inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
+ Flow f;const Params& p=d.cfg;
+ Vec hub=air+r.w.cross(Z*d.upper);
+ const double liftSlope=4.5*p.liftScale;
+ for(int i=0;i<d.N;i++){
+  const Blade& b=d.blade[i];
+  double u=hub.y+r.w.z*b.r,v=hub.z-r.w.y*b.r+e.vi;
+  double v2=u*u+v*v;
+  if(v2<1e-10)continue;
+  double a=b.pitch+e.flap-atan2(v,max2(u,1e-8));
+  double cl=clip(liftSlope*a,p.liftScale),cd=(.035+.06*cl*cl)*p.dragScale;
+  if(mag(a)>.22222){
+   double excess=mag(a)-.22222;
+   cl*=max2(.4,1-1.15*excess);
+   cd+=min2(1.2,1.8*excess*excess);
+   f.stall+=b.area/d.area;
+  }
+  if(p.polar>.5){
+   // Cai et al. (2025), Eqs. 14–15. Alternate rotating-wing coefficients.
+   cl=p.liftScale*(.13+1.67*sin(2*a));cd=p.dragScale*(.046+1.14*(1-cos(2*a)));
+  }
+  if(u<0){f.reverse+=b.area/d.area;cl=0;cd=.8;}
+  double scale=.5*p.rho*root(v2)*b.area;
+  double l=scale*(cl*u-cd*v),drag=scale*(cd*u+cl*v);
+  if(d.hingeI>0)f.hingeMoment-=p.hingeOffset*(b.area*d.N/d.span)*l;
+  f.L+=l;f.D+=drag;f.ml+=l*b.r;f.wingQ+=drag*b.r;
+ }
+ f.force={0,-f.D,f.L};
+ f.moment={d.upper*f.D+f.hingeMoment,-f.ml,-f.wingQ};
+ f.spin.x=d.hingeI*e.flapRate;
+ for(int i=0;i<d.count;i++){
+  double sign=spinSign(d,i),arm=d.axle[i];
+  propLoad(d,e.omega[i],hub.y+r.w.z*arm,f.T[i],f.Q[i],f.J[i]);
+  f.prop+=f.T[i];f.shaft+=f.Q[i]*e.omega[i];f.spin.y+=sign*d.prop.inertia*e.omega[i];
+  f.force.y+=f.T[i];
+  f.moment+=Vec{-d.upper*f.T[i],-sign*f.Q[i],f.T[i]*arm};
+ }
+ auto drag=[&](Vec at,Vec vel,double cdA){
+  Vec force=vel*(-.5*p.rho*cdA*p.bodyScale*vel.norm());
+  f.force+=force;f.moment+=at.cross(force);
+ };
+ for(double sign=-1.;sign<=1.;sign+=2.){
+  Vec pod={-d.bx,sign*p.spread,d.upper};
+  drag(pod,air+r.w.cross(pod),.00030);
+ }
+ drag(Z*d.upper,hub,.0018);
+ if(p.load>0){
+  Vec at=-Z*d.lower;
+  drag(at,air+r.w.cross(at),.00155+.011*p.load);
+ }
+ for(int i=0;i<d.count;i++){
+  Vec at={d.axle[i],0,d.upper};
+  drag(at,air+r.w.cross(at),.00019);
+ }
+ if(d.K>0)f.moment.z-=.000002*r.q;
+ return f;
+}
+struct Optics{
+ Frame lens;
+ Vec pitchAxis,rollAxis,relative;
+};
+inline Optics optical(const Geometry& d,const Rotor& r){
+ const Vec right=X.rotate(r.phase),front={-right.y,right.x,0};
+ if(d.cfg.rollFirst>.5){
+  Vec side=right*cos(r.roll)-Z*sin(r.roll);
+  Vec vertical=side.cross(front);
+  Vec view=front*cos(r.pitch)+vertical*sin(r.pitch);
+  return {{side,view,side.cross(view)},side,front,side*r.pitchRate+front*r.rollRate};
+ }
+ Frame frame=angles(r.phase,r.pitch,r.roll);
+ return {frame,right,frame.y,right*r.pitchRate+frame.y*r.rollRate};
+}
+inline Vec axesTerm(const Geometry& d,const Rotor& r,const Optics& o){
+ double sign=d.cfg.rollFirst>.5?-1:1;
+ return o.pitchAxis.cross(o.rollAxis)*(sign*r.pitchRate*r.rollRate);
+}
+inline Vec momentum(const Geometry& d,const Rotor& r,Vec spin){
+ return d.inertia.mul(r.w)+Z*(d.K*r.q)+spin+optical(d,r).relative*d.camI;
+}
+struct Rates{
+ Rotor deriv;
+ double joint=0;
+};
+// The yaw bearing couples two coaxial bodies. A balanced spherical camera has two internal axes.
+inline Rates dynamics(const Geometry& d,const Rotor& r,const Flow& f,const Drive& drive,bool guide=false){
+ const Vec& I=d.inertia;const double K=d.K,ic=d.camI;
+ const Vec w=r.w,u=r.omega();
+ const double phi=r.q-w.z;
+ auto o=optical(d,r);
+ Vec gyro=w.cross(I.mul(w)+Z*(K*r.q)+f.spin);
+ Vec torque=f.moment-gyro;
+ torque.x-=d.hingeI*drive.flapAccel;
+ for(int i=0;i<d.count;i++)torque.y-=spinSign(d,i)*d.prop.inertia*drive.rotor[i];
+ const double bearing=K>0?d.cfg.jointFriction*1e-6*(w.z-r.q)+drive.gimbal.z:0;
+ const double air=K>0?-.000002*r.q:0;
+ Rotor dr;
+ dr.phase=phi;dr.pitch=r.pitchRate;dr.roll=r.rollRate;
+ dr.w.z=(torque.z-air-bearing)/I.z;
+ if(K<=0){
+  dr.w.x=torque.x/I.x;dr.w.y=torque.y/I.y;
+  return {dr,bearing};
+ }
+ // Solve for the two internal accelerations after eliminating the shared transverse acceleration.
+ const Vec inv={1/I.x,1/I.y,1/K};
+ const Vec a=o.pitchAxis,b=o.rollAxis;
+ const Vec h=u.cross(o.relative)+axesTerm(d,r,o);
+ Vec base=(Vec{torque.x,torque.y,bearing+air}-h*ic).mul(inv);
+ Vec forcing=base+w.cross(u)+h;
+ double aa=1-ic*a.dot(a.mul(inv)),ab=-ic*a.dot(b.mul(inv)),bb=1-ic*b.dot(b.mul(inv));
+ double rhsA=drive.gimbal.x/ic-a.dot(forcing),rhsB=drive.gimbal.y/ic-b.dot(forcing);
+ dr.pitchRate=(bb*rhsA-ab*rhsB)/(aa*bb-ab*ab);
+ dr.rollRate=(aa*rhsB-ab*rhsA)/(aa*bb-ab*ab);
+ Vec du=base-(a*dr.pitchRate+b*dr.rollRate).mul(inv)*ic;
+ dr.w.x=du.x;dr.w.y=du.y;dr.q=du.z;
+ return {dr,bearing};
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f5f5">
+<meta name="color-scheme" content="light">
+<title>Sâmara 02 · Laboratório de voo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='10' cy='25' r='7' fill='%230b6662'/%3E%3Cpath fill='%23f36b21' d='M6 16Q17 19 21 8Q26 1 35 2Q28 26 16 22Z'/%3E%3C/svg%3E">
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><div class="shell topbar">
+<a href="#voo" class="brand" aria-label="Sâmara, simulador"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22C22 19 20 4 38 3C34 17 23 27 13 28Z" fill="#f46b21"/><path d="M10 27Q26 19 32 9" fill="none" stroke="#ffbc70" stroke-width="1.5"/><circle cx="10" cy="28" r="8" fill="#0a6765" stroke="white" stroke-width="2"/><circle cx="10" cy="28" r="2.3" fill="#fff"/></svg><span>SÂMARA<sup>02</sup><small>Laboratório de voo</small></span></a>
+<nav aria-label="Seções"><a href="#voo">Simulador</a><a href="#ensaios">Ensaios</a><a href="#modelo">Modelo</a></nav>
+<div class="brand-side"><span class="local"><i></i> Núcleo local</span><button id="help" aria-label="Ajuda e atalhos" title="Ajuda e atalhos">?</button></div>
+</div></header>
+<main class="shell">
+<div id="startup" role="status">Preparando o simulador…</div>
+<section id="voo" class="page" hidden>
+<div class="toolbar">
+<label class="tool group"><span>Voo</span><select id="scenario" aria-label="Selecionar voo">
+<option value="0">Voo livre</option><option value="9">Manobra completa</option><option value="3">Arrancada e freada</option><option value="16">Inversão de rumo</option><option value="17">Voo seguindo a mira</option><option value="2">Rajada e câmera</option><option value="18">Varredura do gimbal</option><option value="19">Comandos combinados</option><option value="12">Giro livre e retomada</option><option value="15">Guinada livre em manobra</option><option value="14">Vento sustentado</option><option value="7">Trajetória em oito</option><option value="6">Subida e parada</option><option value="1">Pairado</option><option value="10">Rajadas por 1 min</option><option value="5">Partida na guia</option><option value="13">Guia nivelada</option><option value="8">Corte de motor</option>
+</select></label>
+<div class="tool"><span>Massa total</span><div class="switch" id="massChoice"><button data-weight="150">150 g</button><button data-weight="209">209 g</button></div></div>
+<div class="tool"><span>Controle</span><div class="switch" id="profileChoice"><button data-profile="standard">Normal</button><button data-profile="rapid">Rápido</button><button data-profile="edge">Limite</button></div></div>
+<button id="design" class="icon-button"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 5H6M10 5H17M1 13H10M14 13H17"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="13" r="2"/></svg><span>Ajustar projeto</span></button>
+</div>
+<div id="notice" class="warning" role="status" hidden></div>
+<div class="cockpit" id="cockpit">
+<section class="viewbox" id="viewbox">
+<div id="stage">
+<canvas id="view" aria-label="Modelo tridimensional do monocóptero. Arraste para girar e use a roda do mouse para aproximar."></canvas>
+<div class="floating top">
+<div class="switch viewmode"><button data-view="orbit" class="on">3D</button><button data-view="top">Topo</button><button data-view="side">Lado</button><button data-view="close">Gimbal</button><button data-view="map">Campo</button></div>
+<div class="scene-tools"><button id="forces" title="Mostrar sustentação, peso e empuxo">Vetores</button><button id="trace" class="on" title="Mostrar a trajetória recente">Rastro</button></div>
+</div>
+<div id="stageReadout"><b id="badge">Pausado</b><span id="liveHint"></span></div>
+<div class="scale"><button id="minus" title="Afastar" aria-label="Afastar">−</button><button id="plus" title="Aproximar" aria-label="Aproximar">+</button></div>
+<span class="hud" id="viewTip">Arraste para girar</span>
+</div>
+</section>
+<section id="camera" class="camera">
+<div class="cam-title"><b><span class="cam-dot"></span> Câmera</b><span id="camState"></span><button id="expand" aria-label="Ampliar câmera" title="Ampliar câmera"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div>
+<div id="lensArea"><canvas id="fpv" aria-label="Imagem simulada da câmera no gimbal"></canvas><p id="absent" hidden>Módulo removido</p><span id="fpvTilt"></span><span id="fpvAlt"></span></div>
+<div class="camfoot">
+<div class="optics"><div>Erro de mira<b id="aimError">—</b></div><div>Giro da junta<b id="relative">—</b></div><div>Torque do motor<b id="joint">—</b></div></div>
+<div class="camrow"><button id="lock">Liberar giro</button><button id="north">Mirar norte</button><span class="push" id="roll"></span></div>
+</div>
+</section>
+<div class="transport">
+<button id="play" class="btn-solid">Iniciar</button><button id="reset" aria-label="Reiniciar voo" title="Reiniciar voo" class="icon-button"><svg width="17" height="17" viewBox="0 0 20 20"><path d="M3 4V9H8M3 9a7.5 7.5 0 1 1 1 5"/></svg></button>
+<button id="step" title="Avançar 10 milissegundos">+10 ms</button>
+<span id="clock">0,00 s</span>
+<div id="timeline"><input id="seek" aria-label="Posição no ensaio" type="range" min="0" max="10" step=".01" value="0"><span id="timeEnd"></span></div>
+<span class="hint" id="scenarioInfo">WASD para voar · setas para mirar</span>
+<select id="rate" class="push" aria-label="Velocidade da simulação"><option value=".02">0,02×</option><option value=".1">0,1×</option><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+<div class="input-bar" id="keys">
+<div class="manual-group direction"><label for="reference">Direção</label><select id="reference" aria-label="Referência dos controles"><option value="camera">Câmera</option><option value="north">Norte</option></select></div>
+<div class="keys" aria-label="Deslocamento"><button data-key="KeyA" aria-label="Esquerda">A<span>←</span></button><button data-key="KeyW" aria-label="Frente">W<span>↑</span></button><button data-key="KeyS" aria-label="Trás">S<span>↓</span></button><button data-key="KeyD" aria-label="Direita">D<span>→</span></button></div>
+<div class="keys altitude">
+<button data-key="KeyI" aria-label="Subir"><b>I</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9L10 3L16 9M10 4V17"/></svg><span>Subir</span></button>
+<span id="stickHeight" aria-label="Altura"></span>
+<button data-key="KeyK" aria-label="Descer"><b>K</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11L10 17L16 11M10 16V3"/></svg><span>Descer</span></button>
+</div>
+<button id="gust" title="Aplicar vento lateral por 0,8 s">Rajada</button>
+<div class="manual-group look"><label>Olhar</label><div class="keys"><button data-key="ArrowLeft" aria-label="Olhar à esquerda">←</button><button data-key="ArrowUp" aria-label="Olhar para cima">↑</button><button data-key="ArrowDown" aria-label="Olhar para baixo">↓</button><button data-key="ArrowRight" aria-label="Olhar à direita">→</button></div></div>
+<div class="stick-group move">
+<button class="stick" id="movePad" aria-label="Arraste para voar na horizontal" aria-keyshortcuts="W A S D">
+<span class="stick-face" aria-hidden="true"></span>
+<span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3V21M3 12H21M9 6L12 3L15 6M9 18L12 21L15 18M6 9L3 12L6 15M18 9L21 12L18 15"/></svg></span>
+</button>
+<div>Voo</div>
+</div>
+<div class="stick-group aim">
+<button class="stick" id="aimPad" aria-label="Arraste para girar e inclinar a câmera" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+<span class="stick-face" aria-hidden="true"></span>
+<span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2V7M12 17V22M2 12H7M17 12H22"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+</button>
+<div>Câmera</div>
+</div>
+<span id="stickSpeed" aria-label="Velocidade horizontal"></span>
+</div>
+</div>
+<div class="telemetry">
+<div>Altura<b id="height">—</b></div><div>Velocidade horizontal<b id="speedXY">—</b></div><div>Velocidade vertical<b id="speedZ">—</b></div><div>Rotação da asa<b id="rotor">—</b></div><div>Inclinação do eixo<b id="incline">—</b></div><div>Potência total<b id="power">—</b></div>
+</div>
+<div class="instruments">
+<section class="card chart">
+<div class="section-head"><h2>Histórico</h2><button class="push text-btn" id="csv">↓ CSV</button><select id="quantity" aria-label="Métrica do gráfico"></select></div>
+<canvas id="history" aria-label="Histórico da métrica escolhida"></canvas><p id="chartHint" class="small"></p>
+</section>
+<section class="card log"><div class="section-head"><h2 id="windowTitle">Voo livre</h2><button class="text-btn push" id="jumpResults">Ver ensaios ↗</button></div><div id="logBody"></div><p id="logHint" class="small"></p></section>
+</div>
+<details class="card" id="detail"><summary>Telemetria detalhada</summary><div class="numbers" id="readings"></div></details>
+</section>
+<section id="ensaios" class="page docs" hidden>{{DATA_PAGE}}</section>
+<section id="modelo" class="page docs" hidden>{{METHOD}}</section>
+</main>
+<footer class="shell"><span>Simulação experimental · Sem validação em voo do Sâmara 02</span><a href="anterior.html">Versão anterior</a><a href="samara-laboratorio.zip" download>Baixar laboratório</a></footer>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+<div class="drawer-header"><h2 id="drawerTitle">Ajustar projeto</h2><button class="push" id="dismiss" aria-label="Fechar ajustes">✕</button></div>
+<form id="settings"><div id="adjust"></div>
+<div class="drawer-footer"><button type="button" id="factory">Restaurar</button><button class="btn-solid push" type="submit">Aplicar e reiniciar</button></div></form>
+</dialog>
+<dialog id="guide"><div class="section-head"><h2>Como pilotar</h2><button class="push" onclick="this.closest('dialog').close()">Fechar</button></div>
+<p class="touch-guide"><b>Arraste os discos</b> para iniciar. O esquerdo move o drone. O direito gira e inclina a câmera. Quanto mais longe do centro, mais rápido. Use os dois ao mesmo tempo e segure <b>Subir</b> ou <b>Descer</b> para mudar de altura. Solte para frear com a assistência ativa e manter a mira. Toque em <b>⛶</b> para ampliar a câmera.</p>
+<p><b>WASD</b> move o centro de massa na horizontal. Em <b>Câmera</b>, W segue o azimute comandado enquanto o gimbal está ativo e acompanha a lente com a guinada livre e D segue à direita da imagem. Em <b>Norte</b>, W segue para norte e D para leste. <b>I e K</b> sobem e descem. Solte para frear e manter posição.</p>
+<p><b>Setas</b> giram e inclinam a câmera. <b>Liberar giro</b> desliga o motor de guinada da junta. A rolagem e a elevação continuam assistidas. <b>Mirar norte</b> recentraliza a lente.</p>
+<p><b>Espaço</b> inicia ou pausa. <b>R</b> reinicia. <b>Esc</b> fecha a ampliação. Nas manobras automáticas, um comando manual assume o voo. Use a linha do tempo para rever qualquer instante.</p>
+<p>Em <b>Inversão de rumo</b>, o piloto troca W por S aos 4 s. Em <b>Voo seguindo a mira</b>, ele mantém W durante as curvas de câmera e enfrenta vento lateral. Os demais ensaios de deslocamento usam o rumo geográfico em “Ajustar projeto”.</p>
+<p>O modo <b>Campo</b> mostra o deslocamento real sobre a pista. Em <b>3D</b> a vista acompanha o drone. Para inspecionar a rotação, reduza a velocidade a 0,1×.</p>
+<p><b>Normal</b> prioriza estabilidade. <b>Rápido</b> usa mais inclinação. <b>Limite</b> explora condições com menor margem de controle e pode levar a uma queda.</p>
+</dialog>
+<script>
+'use strict'
+const combination={{KEYS}},schema={{SCHEMA}},selected={{PRESETS}},report={{REPORT}},binary='{{BINARY}}'
+{{SCRIPT}}
+</script>
+</body></html>
