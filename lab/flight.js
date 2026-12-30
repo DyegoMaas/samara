@@ -1,8 +1,9 @@
 let p,s,playing=false,historyData=[],weight=150,profile='standard',params=preset(150,'standard'),options={goal:2.5,wind:2,pan:90,elevation:45,angle:90},trial
-let scenario=0,custom=false,done=false,locked=true,assist=true,home=false,gustAt=-1,pausedByPage=false
+let scenario=0,airStart=false,external=true,custom=false,done=false,locked=true,assist=true,home=false,gustAt=-1,pausedByPage=false
 let verticalSpeed=1,canvasDirty=true,currentTab='voo',eventName='',notices='',activeFlight=null
-let ticks=0,lastTime=0,carry=0,lastHUD=0,nextSample=10
-const reason={1:'Contato com o solo',2:'Inclinação fora do limite',3:'Fora do modelo',4:'Fim de curso do gimbal',5:'Rotação insuficiente',6:'Sem decolagem na guia',11:'Sem espaço para o contrapeso',12:'Hélice fora da asa',13:'Inércia incompatível',14:'Sem equilíbrio calculável',15:'Módulo sem folga para girar'}
+let ticks=0,lastTime=0,carry=0,lastHUD=0,nextSample=10,groundIdle=0
+const reason={1:'Estrutura tocou o solo',2:'Inclinação fora do limite',3:'Fora do modelo',4:'Fim de curso do gimbal',5:'Rotação insuficiente',6:'Sem decolagem',7:'Curso do trem esgotado',8:'Dois pousos incompletos',11:'Sem espaço para o contrapeso',12:'Hélice fora da asa',13:'Inércia incompatível',14:'Sem equilíbrio calculável',15:'Módulo sem folga para girar'}
+const phaseName={parked:'No solo',starting:'Partida',flying:'Em voo',approach:'Pousando',braking:'Freando asa'}
 const held=new Map()
 const controls=[...document.querySelectorAll('[data-key]')]
 const available=new Set(controls.map(b=>b.dataset.key))
@@ -17,25 +18,36 @@ function updateReference(hasCamera){
  selector.value=hasCamera?preferredReference:'north'
  selector.disabled=!hasCamera
 }
+function setPerspective(outside){
+ external=outside||!params.load
+ $('outside').setAttribute('aria-pressed',external)
+ $('onboard').setAttribute('aria-pressed',!external)
+ $('onboard').disabled=!params.load
+ $('fpv').setAttribute('aria-label',external?'Visão em terceira pessoa':'Imagem simulada da câmera no gimbal')
+ canvasDirty=true
+}
+function selectedFlight(){
+ return !scenario&&airStart?'air':String(scenario)
+}
 function resetFlight(running=false){
- playing=false;releaseControls();lastTime=performance.now();carry=ticks=0;nextSample=10;home=false;gustAt=-1
+ playing=false;releaseControls();lastTime=performance.now();carry=ticks=groundIdle=0;nextSample=10;home=false;gustAt=-1
  done=false;locked=true
  trial={...schema.Trial,...options,scenario,assist:+assist}
- engine.start(params,scenario===19?{...trial,scenario:0,duration:11.9}:trial)
+ engine.start(params,scenario===19?{...trial,scenario:0,duration:11.9}:trial,scenario?'reference':airStart?'air':'ground')
  s=engine.read()
  p={...params,R:params.radius,m:s.mass,upper:s.upper,lower:s.lower,payload:params.load}
  historyData=[sampleRow(s,trial)]
  playing=running&&!s.end
- $('scenario').value=scenario
+ $('scenario').value=selectedFlight()
  for(const b of document.querySelectorAll('[data-view=close]'))b.disabled=!params.load
  $('seek').max=s.duration
  $('timeline').hidden=!scenario
  $('scenarioInfo').hidden=!!scenario
  $('timeEnd').textContent=fmt(s.duration,0)+' s'
- $('camera').classList.toggle('empty',!params.load)
- $('absent').hidden=!!params.load
- $('fpv').hidden=!params.load
- $('expand').disabled=$('lock').disabled=$('north').disabled=!params.load
+ setPerspective(external)
+ $('lock').disabled=$('north').disabled=!params.load
+ for(const option of $('quantity').options)option.disabled=!s.skid&&['support','gap','compression'].includes(option.value)
+ if($('quantity').selectedOptions[0]?.disabled)$('quantity').value='alt'
  $('movePad').disabled=!assist||s.end>=10
  $('aimPad').disabled=!params.load||s.end>=10
  updateReference(params.load>0)
@@ -45,7 +57,6 @@ function resetFlight(running=false){
  $('design').querySelector('span').textContent=custom?fmt(1000*s.mass,0)+' g · Editar':'Ajustar projeto'
  $('design').setAttribute('aria-label','Ajustar projeto de '+fmt(1000*s.mass,0)+' g')
  if(!params.load&&focus)setView('orbit')
- if(!params.load&&document.body.classList.contains('enlarged'))enlarge(false)
  let notes=[]
  if(scenario===19)notes.push('Sequência de WASD, I/K e setas com referência na câmera. Curso mecânico inferior de '+fmt(params.pitchDown,0)+'°. Cada comando manual assume o voo.')
  if(scenario===18)notes.push('Guinada a '+fmt(trial.pan,0)+'°/s. Elevação a 45°/s até +55° e −78°, com rajada e frenagem.')
@@ -60,9 +71,11 @@ function resetFlight(running=false){
  if(s.end)notes.push(reason[s.end]+'. Revise a massa, a posição dos motores e a geometria.')
  else if(s.share>.85)notes.push('Reserva de potência inferior a 15% no equilíbrio inicial.')
  if(params.mode===0)notes.push('Asa fixa. O motor tangencial faz todo o controle cíclico.')
+ if(s.skid&&!params.load)notes.push('Sem o módulo, o centro de massa muda. Em 100 g, o ajuste padrão perdeu estabilidade no ensaio Dois pousos. Com aro de 22 cm e rampa de 3 s, o ensaio terminou.')
  if(custom&&!eventName)notes.push('Projeto modificado. Os resultados arquivados correspondem ao projeto de referência.')
  notices=notes.join(' ')
  const holder=$('notice');holder.hidden=!notices;holder.textContent=notices
+ if(playing&&!scenario&&s.stage==='parked')startRotor()
  canvasDirty=true;refresh(true)
 }
 function setupFlight(w,mode,test,running=false){
@@ -74,8 +87,9 @@ function setupFlight(w,mode,test,running=false){
 }
 function takeControl(){
  if(!scenario)return
+ airStart=scenario!==20
  locked=!!s.locked;scenario=0;trial.scenario=0;engine.manual()
- $('scenario').value='0'
+ $('scenario').value=selectedFlight()
  $('timeline').hidden=true;$('scenarioInfo').hidden=false
  eventName='';done=false;$('notice').hidden=true
 }
@@ -106,12 +120,16 @@ function applyInput(){
  let x=value('KeyD')-value('KeyA'),y=value('KeyW')-value('KeyS')
  if(!input){x+=moveStick.x;y+=moveStick.y}
  const scale=trial.goal/Math.max(1,hypot(x,y))
- const a=(scenario===19||$('reference').value==='camera')&&params.load?(locked?s.aim:s.heading):0
+ const a=controlHeading()
  const vx=(x*cos(a)-y*sin(a))*scale,vy=(x*sin(a)+y*cos(a))*scale
  const z=(value('KeyI')-value('KeyK'))*verticalSpeed
  let elapsed=s.t-gustAt
  const wind=gustAt>=0?clamp(Math.min(elapsed,.8-elapsed)*10,0,1)*trial.wind:0
  engine.drive(vx,vy,z,pan,tilting,+locked,+assist,1,-wind,0,0,+((scenario===19||$('reference').value==='camera')&&params.load>0&&locked))
+}
+function controlHeading(){
+ if(!params.load||(scenario!==19&&$('reference').value!=='camera'))return 0
+ return (scenario?s.locked:locked)?s.aim:s.heading
 }
 function sample(){
  let row=sampleRow(s,trial,historyData.at(-25))
@@ -125,6 +143,7 @@ function advance(n){
  while(ticks<finish){
   const step=Math.min(finish,nextSample)-ticks
   applyInput()
+  const braking=s.stage==='braking'
   engine.advance(step)
   ticks+=step
   s=engine.read()
@@ -132,13 +151,32 @@ function advance(n){
    sample();nextSample+=10
   }
   if(s.end)break
+  if(!scenario&&s.stage==='parked'){
+   const busy=held.size||home||aimStick.x||aimStick.y||s.t-gustAt<.8
+   groundIdle=busy?0:groundIdle+step
+   if(braking||groundIdle>=400){
+    playing=false;groundIdle=0;releaseControls();break
+   }
+  }
  }
  if(s.end||ticks>=limit){playing=false;done=!s.end;releaseControls()}
  canvasDirty=true
 }
+function startRotor(){
+ groundIdle=0;engine.takeoff();s=engine.read()
+}
+function landingAction(){
+ if(!s.skid||s.end||done||!['flying','starting','approach'].includes(s.stage))return
+ takeControl()
+ if(s.stage==='approach')startRotor()
+ else{engine.land();s=engine.read()}
+ playing=true;lastTime=performance.now()
+ refresh(true)
+}
 function playPause(){
  if(s.end>=10)return
  if(done||s.end)resetFlight(true)
+ else if(!scenario&&s.stage==='parked'){startRotor();playing=true;lastTime=performance.now()}
  else{playing=!playing;lastTime=performance.now();if(!playing)releaseControls()}
  refresh(true)
 }
@@ -147,6 +185,7 @@ function press(source,key){
  if(key.startsWith('Arrow')?!params.load:!assist)return
  if(s.end||done)resetFlight()
  takeControl()
+ if(key==='KeyI'&&(s.stage==='parked'||s.stage==='approach'))startRotor()
  held.set(source,key)
  if(key.startsWith('Arrow')){home=false;locked=true}
  if(!playing){lastTime=performance.now();playing=true}
@@ -162,6 +201,11 @@ function beginManual(){
 function scenarioAction(){
  if(s.end)return reason[s.end]
  if(done)return 'Ensaio concluído'
+ if(s.stage==='parked')return s.stats.landings?fmt(s.stats.landings,0)+(s.stats.landings===1?' pouso':' pousos'):'Apoio '+fmt(s.support)+' N'
+ if(s.stage==='starting'||s.stage==='braking')return fmt(s.rpm,0)+' rpm'
+ if(s.stage==='approach')return s.xy>.35?'Freando':'Folga '+fmt(s.gap)+' m'
+ if(s.stage==='flying'&&s.liftOff>=0&&s.t-s.liftOff<2.3&&s.gap<.86&&s.avg[2]>=0)return 'Subindo'
+ if(scenario===20)return Math.abs(s.pan)>.01?'Girando a câmera':'Mantendo posição'
  if(!scenario)return !assist?'Sem assistência':!playing?'':hypot(...s.wind)>.02?'Rajada lateral':hypot(...s.command)>.1?'Comando manual':s.xy>.16?'Freando':'Mantendo posição'
  if(s.guide)return 'Acelerando na guia'
  if(scenario===5||scenario===13)return s.t>0?'Subida assistida':'Partida'
@@ -206,25 +250,30 @@ function refresh(force=false){
  if(currentTab!=='voo'||!s)return
  if(canvasDirty||force){
   if(!document.body.classList.contains('enlarged'))scene()
-  if(params.load){
-   const el=$('fpv'),[w,h]=size(el)
-   if(w&&h)renderField(el.getContext('2d'),w,h)
-  }
+  const el=$('fpv'),[w,h]=size(el)
+  if(w&&h)renderField(el.getContext('2d'),w,h,false,external)
   canvasDirty=false
  }
  const now=performance.now()
  if(!force&&playing&&now-lastHUD<65)return
  lastHUD=now
  $('play').disabled=$('step').disabled=s.end>=10
- $('play').innerHTML=playing?'<span>Ⅱ</span>Pausar':s.end||done?'<span>↺</span>Repetir':s.t>0?'<span>▶</span>Retomar':'<span>▶</span>Iniciar'
+ const ready=!scenario&&s.stage==='parked'
+ $('play').innerHTML=s.end||done?'<span>↺</span>Repetir':ready?'<span>▲</span>Decolar':playing?'<span>Ⅱ</span>Pausar':s.t>0?'<span>▶</span>Retomar':'<span>▶</span>Iniciar'
+ $('land').hidden=!!scenario||!s.skid
+ $('land').disabled=!!s.end||ready||s.stage==='braking'
+ $('land').textContent=s.stage==='starting'?'Parar':s.stage==='approach'?'Arremeter':'Pousar'
+ $('land').title=$('land').textContent+' (L)'
+ showValue('scenarioInfo',s.skid?'I / K altura · L pouso · V câmera':'WASD para voar · setas para mirar')
  showValue('clock',fmt(s.t)+' s')
  if(scenario)$('seek').value=s.t
  $('badge').className=s.end?'alert':playing?'go':done?'done':''
- showValue('badge',s.end?'Interrompido':done?'Concluído':playing?'Em voo':'Pausado')
+ showValue('badge',s.end?'Interrompido':done?'Concluído':ready||playing?phaseName[s.stage]||'Em voo':'Pausado')
  showValue('liveHint',scenarioAction())
  keyStatus()
- showValue('fpvTilt',params.load?fmt(s.pitch,1)+'°':'')
- showValue('fpvAlt',params.load?fmt(s.pos[2])+' m':'')
+ showValue('fpvTilt',external?fmt(s.rpm,0)+' rpm':fmt(s.pitch,1)+'°')
+ const clearance=s.gap<.1?fmt(s.gap*100,1)+' cm':fmt(s.gap)+' m'
+ showValue('fpvAlt',external&&s.skid?'Aro '+clearance:fmt(s.pos[2])+' m')
  showValue('stickHeight',fmt(s.pos[2])+' m')
  showValue('stickSpeed',fmt(s.xy)+' m/s')
  showValue('aimError',params.load?fmt(s.error)+'°':'—')

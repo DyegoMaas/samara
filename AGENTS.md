@@ -12,6 +12,8 @@ Simulador experimental de um monocóptero. O objetivo é comparar projetos e rep
 ## Fluxo de prototipagem
 
 - Para atualizar o HTML, rode `python3 lab/site.py` na raiz. Abra `index.html` localmente e confira o comportamento alterado. Preserve a operação offline e os controles por toque e teclado.
+- Ao verificar o HTML local com Playwright, o Chromium aceita o contexto offline. No WebKit, abra o arquivo com a configuração padrão e monitore requisições HTTP e HTTPS. Ativar o modo offline antes da navegação pode impedir até a leitura do disco.
 - Ao mudar o motor, consulte a seção de reprodução do README. Em `lab/`, `bash wasm.sh` recompila o WebAssembly e `node check.cjs` compara o resultado com os casos de referência.
+- Para ensaios com o trem de pouso, veja `gear.h`. Após recompilar `batch`, `python3 ground.py` atualiza somente `ground.csv`. A campanha original continua com a geometria sem trem.
 - Versione as saídas correspondentes às mudanças. A campanha completa substitui os CSV e só é necessária quando o experimento a exige. As rodadas anteriores ficam em `history/` no repositório.
 - Mantenha as credenciais, ambientes virtuais e distribuições locais fora do Git. O projeto é privado. Publicação pública e merge dependem do responsável.

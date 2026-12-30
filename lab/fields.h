@@ -193,8 +193,8 @@ inline void decode(const double* src,Params &data){
  data.flapPower=src[92];
  data.camPower=src[93];
 }
-static_assert(sizeof(Trial)==17*sizeof(double));
-constexpr const char* TrialNames[]={"scenario","dt","duration","goal","wind","angle","seed","pan","elevation","lock","assist","start","span","burst","heading0","lean0","rpmBias"};
+static_assert(sizeof(Trial)==19*sizeof(double));
+constexpr const char* TrialNames[]={"scenario","dt","duration","goal","wind","angle","seed","pan","elevation","lock","assist","start","span","burst","heading0","lean0","rpmBias","skid","ramp"};
 inline void encode(const Trial &data,double* dst){
  dst[0]=data.scenario;
  dst[1]=data.dt;
@@ -213,6 +213,8 @@ inline void encode(const Trial &data,double* dst){
  dst[14]=data.heading0;
  dst[15]=data.lean0;
  dst[16]=data.rpmBias;
+ dst[17]=data.skid;
+ dst[18]=data.ramp;
 }
 inline void decode(const double* src,Trial &data){
  data.scenario=src[0];
@@ -232,9 +234,11 @@ inline void decode(const double* src,Trial &data){
  data.heading0=src[14];
  data.lean0=src[15];
  data.rpmBias=src[16];
+ data.skid=src[17];
+ data.ramp=src[18];
 }
-static_assert(sizeof(Metrics)==75*sizeof(double));
-constexpr const char* MetricsNames[]={"end","time","trim","margin","rpm","hoverW","cone","weight","energy","peakW","meanW","meanProp","rpmProp","extrap","windmill","stall","reverse","dz","dr","finalZ","finalV","finalDr","worstTilt","worstLean","camMax","camRms","rollMax","rollRms","camSat","yawPeak","forceMax","sat","flapSat","vmax","vExit","vCruise","acc","brake","stop","dist","cross","rmsV","rmsZ","rmsR","maxVZ","time90","settle","overshoot","liftOff","revZero","revDist","rev90","revExit","revBrake","revStop","maxHinge","maxSlew","minClearance","steadyError","steadyPeak","spinMax","recovery","camTail","rollTail","axialPeak","propMean","climbPeak","drop","tip","battery","armBack","Iz","Iy","flapMax","camSpin"};
+static_assert(sizeof(Metrics)==79*sizeof(double));
+constexpr const char* MetricsNames[]={"end","time","trim","margin","rpm","hoverW","cone","weight","energy","peakW","meanW","meanProp","rpmProp","extrap","windmill","stall","reverse","dz","dr","finalZ","finalV","finalDr","worstTilt","worstLean","camMax","camRms","rollMax","rollRms","camSat","yawPeak","forceMax","sat","flapSat","vmax","vExit","vCruise","acc","brake","stop","dist","cross","rmsV","rmsZ","rmsR","maxVZ","time90","settle","overshoot","liftOff","revZero","revDist","rev90","revExit","revBrake","revStop","landings","peakLoad","maxImpact","maxCompression","maxHinge","maxSlew","minClearance","steadyError","steadyPeak","spinMax","recovery","camTail","rollTail","axialPeak","propMean","climbPeak","drop","tip","battery","armBack","Iz","Iy","flapMax","camSpin"};
 inline void encode(const Metrics &data,double* dst){
  dst[0]=data.end;
  dst[1]=data.time;
@@ -291,26 +295,30 @@ inline void encode(const Metrics &data,double* dst){
  dst[52]=data.revExit;
  dst[53]=data.revBrake;
  dst[54]=data.revStop;
- dst[55]=data.maxHinge;
- dst[56]=data.maxSlew;
- dst[57]=data.minClearance;
- dst[58]=data.steadyError;
- dst[59]=data.steadyPeak;
- dst[60]=data.spinMax;
- dst[61]=data.recovery;
- dst[62]=data.camTail;
- dst[63]=data.rollTail;
- dst[64]=data.axialPeak;
- dst[65]=data.propMean;
- dst[66]=data.climbPeak;
- dst[67]=data.drop;
- dst[68]=data.tip;
- dst[69]=data.battery;
- dst[70]=data.armBack;
- dst[71]=data.Iz;
- dst[72]=data.Iy;
- dst[73]=data.flapMax;
- dst[74]=data.camSpin;
+ dst[55]=data.landings;
+ dst[56]=data.peakLoad;
+ dst[57]=data.maxImpact;
+ dst[58]=data.maxCompression;
+ dst[59]=data.maxHinge;
+ dst[60]=data.maxSlew;
+ dst[61]=data.minClearance;
+ dst[62]=data.steadyError;
+ dst[63]=data.steadyPeak;
+ dst[64]=data.spinMax;
+ dst[65]=data.recovery;
+ dst[66]=data.camTail;
+ dst[67]=data.rollTail;
+ dst[68]=data.axialPeak;
+ dst[69]=data.propMean;
+ dst[70]=data.climbPeak;
+ dst[71]=data.drop;
+ dst[72]=data.tip;
+ dst[73]=data.battery;
+ dst[74]=data.armBack;
+ dst[75]=data.Iz;
+ dst[76]=data.Iy;
+ dst[77]=data.flapMax;
+ dst[78]=data.camSpin;
 }
 inline void decode(const double* src,Metrics &data){
  data.end=src[0];
@@ -368,24 +376,28 @@ inline void decode(const double* src,Metrics &data){
  data.revExit=src[52];
  data.revBrake=src[53];
  data.revStop=src[54];
- data.maxHinge=src[55];
- data.maxSlew=src[56];
- data.minClearance=src[57];
- data.steadyError=src[58];
- data.steadyPeak=src[59];
- data.spinMax=src[60];
- data.recovery=src[61];
- data.camTail=src[62];
- data.rollTail=src[63];
- data.axialPeak=src[64];
- data.propMean=src[65];
- data.climbPeak=src[66];
- data.drop=src[67];
- data.tip=src[68];
- data.battery=src[69];
- data.armBack=src[70];
- data.Iz=src[71];
- data.Iy=src[72];
- data.flapMax=src[73];
- data.camSpin=src[74];
+ data.landings=src[55];
+ data.peakLoad=src[56];
+ data.maxImpact=src[57];
+ data.maxCompression=src[58];
+ data.maxHinge=src[59];
+ data.maxSlew=src[60];
+ data.minClearance=src[61];
+ data.steadyError=src[62];
+ data.steadyPeak=src[63];
+ data.spinMax=src[64];
+ data.recovery=src[65];
+ data.camTail=src[66];
+ data.rollTail=src[67];
+ data.axialPeak=src[68];
+ data.propMean=src[69];
+ data.climbPeak=src[70];
+ data.drop=src[71];
+ data.tip=src[72];
+ data.battery=src[73];
+ data.armBack=src[74];
+ data.Iz=src[75];
+ data.Iy=src[76];
+ data.flapMax=src[77];
+ data.camSpin=src[78];
 }

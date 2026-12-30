@@ -18,18 +18,19 @@ double *trialPtr(){return config;}
 double *metricsPtr(){return metrics;}
 double *statePtr(){return state;}
 
-void restart(){
+void restart(int mode){
  decode(params,input);
  decode(config,trial);
- resetTest(sim,input,trial);
+ resetTest(sim,input,trial,Start(mode));
  if(sim.d.invalid||!sim.t.ok)sim.s.end=sim.d.invalid?10+sim.d.invalid:14;
  rec={};rec.start(sim);rec.m.end=sim.s.end;
  angle[0]=.65;angle[1]=2.1;clockAt=horizon(trial);
- if(!sim.s.guide&&!sim.s.end){
+ if(!sim.s.guide&&!sim.gear.stopped()&&!sim.s.end){
   sim.o.watts=sim.t.watts;
   sim.o.total=sim.t.watts+.75+(input.mode!=0?input.flapPower:0)+(input.load>0?input.camPower:0);
  }else sim.o.air={};
  mission={};
+ mission.lock=trial.lock>.5;
 }
 void manual(double x,double y,double z,double pan,double elevation,int lock,int assist,
             double throttle,double windX,double windY,int cut,int follow){
@@ -43,6 +44,10 @@ void flyFree(){
  trial.scenario=Free;
  mission={};
 }
+void gearCommand(int takeoff){
+ if(sim.s.end||trial.scenario!=Free)return;
+ if(takeoff)depart(sim);else land(sim);
+}
 void advance(int count){
  for(int i=0;i<count&&!sim.s.end;i++){
   if(trial.scenario!=Free){
@@ -51,7 +56,7 @@ void advance(int count){
   }
   step(sim,mission);
   for(int j=0;j<sim.d.count;j++)angle[j]=wrap(angle[j]-spinSign(sim.d,j)*sim.s.e.omega[j]*sim.dt);
-  if(trial.scenario!=Free&&sim.s.t>=clockAt-1e-8&&sim.s.guide&&!sim.s.end)sim.s.end=6;
+  if(trial.scenario!=Free&&sim.s.t>=clockAt-1e-8)finishTest(sim,trial);
   rec.add(sim,trial);
  }
 }
@@ -84,5 +89,9 @@ void snapshot(){
  scalar(o.peakShare);scalar(o.bearingDrive*1000);scalar(s.e.omega[0]*30/pi/d.prop.rpm);
  scalar(sim.in.flap/rad);vec(c.nav.normal);vec(c.desiredAxis);vec(o.cameraOmega);
  scalar(o.air.J[0]);scalar(d.prop.limit);scalar(o.air.force.dot(s.B.local(Z)));scalar(clearance(d,s));scalar(o.shaft*1000);scalar(o.rate/rad);scalar(sim.model.cfg.lead);
+ const Gear& h=sim.gear;
+ scalar(int(h.phase));scalar(d.skid);scalar(h.height(d));scalar(h.azimuth);
+ scalar(max2(0,h.gap(d,s.B,s.pos)));scalar(h.support.load);scalar(h.support.travel);
+ scalar(h.liftOff);scalar(h.touch);scalar(h.impact);scalar(o.spinTorque*1000);
 }
 }

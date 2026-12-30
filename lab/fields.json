@@ -112,7 +112,9 @@
     "burst": 0.12,
     "heading0": 0.0,
     "lean0": 0.0,
-    "rpmBias": 0.0
+    "rpmBias": 0.0,
+    "skid": 0.085,
+    "ramp": 1.8
   },
   "Metrics": {
     "end": 0.0,
@@ -170,6 +172,10 @@
     "revExit": 0.0,
     "revBrake": 0.0,
     "revStop": -1.0,
+    "landings": 0.0,
+    "peakLoad": 0.0,
+    "maxImpact": 0.0,
+    "maxCompression": 0.0,
     "maxHinge": 0.0,
     "maxSlew": 0.0,
     "minClearance": 999.0,

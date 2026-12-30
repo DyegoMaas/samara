@@ -2,13 +2,15 @@
 
 O Sâmara 02 é um simulador de voo de um monocóptero de asa única com passo cíclico e câmera estabilizada. A asa e o módulo da câmera são dois corpos rígidos ligados por uma junta rotacional. Os resultados são simulações numéricas. A aeronave ainda não foi validada em voo.
 
-![Vista 3D da asa e imagem da câmera durante uma rajada lateral](docs/imagens/manobra.png)
+![Sâmara na decolagem, com o aro de pouso, a vista em terceira pessoa e a curva de rotação da asa](docs/imagens/decolagem.png)
 
 ## Como abrir
 
 Abra [index.html](index.html) no navegador após clonar o repositório ou extrair o ZIP. O simulador inclui os dados, o renderizador e o motor WebAssembly. Funciona sem servidor e não carrega bibliotecas pela rede. Os links de fontes levam aos sites dos autores. A versão anterior fica em `anterior.html`.
 
-Para experimentar em um minuto, escolha **Manobra completa** e dê início ao ensaio. Pressione **W** para assumir o voo e **←** ou **→** para girar a câmera. Use **WASD** para voar, **I/K** para subir ou descer e **↑/↓** para inclinar a lente.
+O simulador abre em **Voo livre · solo**, com a asa e a hélice paradas. Toque em **Decolar** ou pressione **I** e solte. O piloto procura manter o centro de massa a 1 m depois da partida. Pressione **L** ou toque em **Pousar** para descer e desacelerar a asa. Quando aparecer **No solo**, decole de novo. A posição, a orientação da câmera, o tempo e a energia consumida continuam do último pouso.
+
+Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo permite rever o contato e a saída do solo. **Voo livre · no ar** inicia em equilíbrio a 1 m. A [manobra com rajada](docs/imagens/manobra.png) e os demais ensaios da campanha original mantêm suas condições de partida.
 
 ## Mapa do projeto
 
@@ -16,7 +18,8 @@ Para experimentar em um minuto, escolha **Manobra completa** e dê início ao en
 |---|---|
 | Origem do projeto | [Imagem do Gyroptère Papin-Rouilly](docs/imagens/papin-rouilly.png) e [queda observada na primeira versão](docs/imagens/queda.png). A publicação que inspirou o projeto serve como referência visual. |
 | Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md). São notas anteriores à escolha do projeto atual. |
-| Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
+| Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [contato do trem](lab/gear.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
+| Operação no solo | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
 | Dados atuais | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
 | Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |
 | Desenvolvimento | [Guia para agentes](AGENTS.md) e [como reconstruir a interface](#reconstrução-da-interface). |
@@ -29,6 +32,10 @@ Arraste o [disco verde](docs/imagens/celular.png) para deslocar o drone e o lara
 
 No seletor de direção, **Câmera** faz o avanço acompanhar o rumo da mira. **Norte** mantém o avanço voltado para o norte. Toque no ícone de ampliar no canto da câmera para pilotar pela imagem. Na horizontal, os dois discos ficam nos cantos inferiores.
 
+**3ª pessoa** acompanha o centro de massa por trás, com o horizonte nivelado. O azimute segue a mira comandada ou o norte, conforme a referência escolhida. **A bordo** usa a posição e a orientação da lente física, inclusive o atraso do gimbal. Em alguns ângulos, o aro e as hastes entram na imagem. **V** alterna entre essas vistas sem mudar a simulação.
+
+Com teclado, use **WASD** para voar, **I/K** para subir e descer e as **setas** para mirar. **L** interrompe a partida, inicia o pouso ou comanda a arremetida durante a aproximação. **Espaço** inicia ou pausa e **R** reinicia. O controle **Rastro** mostra o percurso e o sentido do giro da ponta.
+
 Durante um ensaio, tocar em um disco assume o voo manual. O controle da câmera também reativa a estabilização da guinada. Pausar, mudar a orientação da tela ou sair do simulador solta os comandos ativos.
 
 ## O que testar primeiro
@@ -38,6 +45,23 @@ Durante um ensaio, tocar em um disco assume o voo manual. O controle da câmera 
 3. Em “Arrancada e freada”, compare os perfis na aba Ensaios com a mesma velocidade. Em “Inversão de rumo”, o comando muda diretamente para o sentido contrário aos 4 s. O tempo até cruzar zero difere do tempo até permanecer parado.
 4. No voo livre, use WASD, I/K e as setas. Na referência Câmera, W segue o azimute comandado com a guinada ativa e o azimute real com a guinada livre. No modo Norte, W segue +Y e D segue +X. O botão Campo mostra o percurso visto de cima. Ao assumir um ensaio, o piloto cancela as forças programadas e preserva o movimento que a aeronave já adquiriu.
 5. Consulte as células de velocidade e de geometria. Em “Onde o controle falhou”, reproduza a falta de torque no passo, a falta de velocidade na junta e o maior desvio lateral em um caso extremo.
+
+## Decolagem e pouso no solo
+
+O contrapeso das baterias compensa o primeiro momento da asa e do motor. Para manter o conjunto de pé, um colar de giro livre apoia quatro hastes e um aro abaixo do gimbal. Reservei 4 g dos 26 g do núcleo para o trem. Metade fica no aro e metade nas hastes e no colar. O modelo recalcula o centro de massa, a inércia transversal e o arrasto. O colar tem rotação axial idealizada, sem um terceiro corpo com dinâmica independente.
+
+Em **Ajustar projeto → Trem e partida**, varie o diâmetro de 12 a 22 cm e a rampa da hélice de 0,8 a 3 s. O comando cresce conforme `3u² − 2u³`, com `u` igual à fração do tempo de rampa já decorrida, até 122% da rotação de equilíbrio da hélice. O teto elétrico limita a resposta. A rotação da asa resulta do torque, do arrasto e da inércia. A transição para o controle de altura exige ascensão e 1 mm de folga do aro. O contato permanece ativo durante todo o voo.
+
+O aro fica 65 mm abaixo do centro do módulo e tem 16 pontos de contato, rigidez total de 420 N/m, amortecimento de 10 N·s/m e atrito de 0,48. Em 209 g, o apoio cede 4,9 mm em repouso. A folga do aro é zero e o centro de massa fica a 8,2 cm do chão. No pouso assistido, o piloto freia o deslocamento e reduz a velocidade vertical perto do chão. Ao tocar, corta o motor e usa o atrito disponível para frear o rotor. O contador registra o pouso só depois da desaceleração.
+
+| Massa | Primeira saída do solo | Desvio horizontal máximo | Maior velocidade de descida no toque | Compressão máxima |
+|---|---:|---:|---:|---:|
+| 209 g | 2,168 s | 3,83 cm | 0,155 m/s | 11,19 mm |
+| 150 g | 2,291 s | 4,00 cm | 0,164 m/s | 8,78 mm |
+
+As duas linhas usam o perfil Normal, aro de 17 cm e rampa de 1,8 s. Em 26 s, há partidas nos instantes 0 e 13 s, comandos de pouso aos 6 e 19 s e giro de câmera em cada voo. Na aba **Ensaios**, toque em uma das nove combinações por massa para reproduzi-la. Em ambas as massas, o aro de 12 cm com rampa de 0,8 s permitiu que a estrutura tocasse o piso durante a partida. Sem módulo, com 100 g, o ajuste de 17 cm e 1,8 s perdeu estabilidade. O aro de 22 cm com rampa de 3 s completou os dois ciclos nessa massa.
+
+Os 35 casos adicionais cobrem três massas, três diâmetros e três rampas, mais oito variações de passo do integrador e desalinhamento. Compartilham a mesma semente. A geometria sem trem continua nos 37.233 registros originais, inclusive nos dois ensaios com guia a 18 cm. O piso simulado é plano e rígido. Faltam ensaios físicos de massa, rigidez, freio e atrito. O modelo não contempla água, flutuação, irregularidades do piso nem efeito solo aerodinâmico.
 
 ## Candidato selecionado
 
@@ -111,6 +135,7 @@ cd lab
 export OPENBLAS_NUM_THREADS=1
 python3 fields.py
 g++ -O3 -ffp-contract=off -fopenmp -Wall -std=c++17 batch.cpp -o batch
+python3 ground.py
 ../.venv/bin/python protocol.py
 ../.venv/bin/python longtest.py
 ../.venv/bin/python dashboard.py
@@ -136,11 +161,17 @@ O comando abaixo calcula uma manobra completa a 209 g.
 printf '%s\n' 'load=0.109 scenario=9 angle=90 goal=2.5 watts=52' | ./batch
 ```
 
+Para repetir apenas os dois pousos, use o cenário 20. O lote recebe o **raio** do aro em metros e a rampa em segundos. Na interface, o ajuste usa o diâmetro em milímetros.
+
+```bash
+printf '%s\n' 'load=0.109 scenario=20 skid=0.085 ramp=1.8' | ./batch
+```
+
 Os valores padrão vêm de `fields.json`. As variantes Rápido e Limite acrescentam os parâmetros em `presets.json`. O identificador `id` é local a cada CSV. As entradas são os campos de `Params` e `Trial`. As saídas são os de `Metrics`. As tabelas de geometria usam metros e quilogramas. `weight` é a massa total em gramas. Abaixo estão as principais saídas.
 
 | Campo | Interpretação |
 |---|---|
-| end | 0 para execução completa, 1 para solo, 2 para atitude, 3 para estado fora do domínio, 4 para batente, 5 para rotação insuficiente, 6 para falta de decolagem. De 11 a 15 indicam configuração inicial rejeitada. |
+| end | 0 para execução completa, 1 para colisão da estrutura com o solo, 2 para atitude, 3 para estado fora do domínio, 4 para batente, 5 para rotação insuficiente, 6 para falta de decolagem, 7 para compressão acima de 18 mm e 8 para circuito incompleto. De 11 a 15 indicam configuração inicial rejeitada. |
 | rpm, propMean, rpmProp | Rotação de equilíbrio da asa, rotação média e máxima da hélice. |
 | hoverW, peakW, meanW, energy | Propulsão em equilíbrio e no pico, potência total média e energia em Wh. |
 | acc, brake, vExit, stop, dist | Picos em m/s², velocidade ao soltar em m/s, parada em s e deslocamento em m. |
@@ -148,7 +179,8 @@ Os valores padrão vêm de `fields.json`. As variantes Rápido e Limite acrescen
 | camRms, camMax, rollRms, recovery | Desvio óptico RMS, pico de mira, rolagem RMS em graus e recuperação em segundos. |
 | maxHinge, yawPeak, spinMax | Picos de torque do servo e do motor de guinada em mN·m e rotação relativa máxima em rpm. |
 | revZero, revDist, rev90 | Tempo até cruzar zero, distância projetada e tempo até 90% do pedido oposto. |
-| liftOff | Instante da soltura da guia em segundos. |
+| liftOff | Instante da primeira decolagem ou da soltura da guia, em segundos. |
+| landings, maxImpact, peakLoad, maxCompression | Número de pousos, maior velocidade vertical descendente do centro de massa no toque em m/s, pico de força normal em N e compressão máxima em m. |
 
 Algumas métricas não se aplicam a todos os cenários. Tempos e distâncias sentinela de −1 significam que o evento não foi registrado. Consulte `tests.h` para o cronograma exato e `robust.py` para os critérios.
 

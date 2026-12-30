@@ -53,6 +53,13 @@ td .text-btn{font-family:var(--sans);padding:4px;min-height:23px}
 .replays button{display:flex;justify-content:space-between;white-space:normal;line-height:1.5;align-items:center;text-align:left;font-size:.9rem;padding:12px 14px;color:var(--sea2)}
 .replays button span{margin-left:10px}
 .reference{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px}
+.ground-study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:34px}
+#groundTable .scroll-table{margin:0}
+#groundTable th,#groundTable td{text-align:center;padding:5px 3px}
+#groundTable button{background:#e7f5f1;color:#09685e;width:100%;min-width:56px;padding-inline:4px;font-size:.85rem;border-color:transparent}
+#groundTable button.reference-run{border-color:#0b786d;font-weight:700}
+#groundTable button.collision{background:#fff1e9;color:#aa411c}
+#groundTable button:hover{border-color:currentColor}
 #technical{width:100%;height:auto;display:block}
 .reference p{max-width:65ch}
 .doc-grid a{font-weight:550;font-size:.9rem}
@@ -60,7 +67,7 @@ td .text-btn{font-family:var(--sans);padding:4px;min-height:23px}
 .doc-grid .downloads a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:960px){
  .doc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
- .reference{grid-template-columns:1fr;gap:14px}
+ .reference,.ground-study{grid-template-columns:1fr;gap:14px}
  #technical{max-height:360px}
 }
 @media(max-width:640px){

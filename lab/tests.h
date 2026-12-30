@@ -1,14 +1,16 @@
 #pragma once
 #include "pilot.h"
 
-enum Test {Free, Hover, Scan, Sprint, Wind, Launch, Climb, Orbit, Coast, Stress, LongRun, Brake, Release, TiltedLaunch, SteadyWind, FreeSprint, Reversal, Chase, FullView};
+enum Test {Free, Hover, Scan, Sprint, Wind, Launch, Climb, Orbit, Coast, Stress, LongRun, Brake, Release, TiltedLaunch, SteadyWind, FreeSprint, Reversal, Chase, FullView, Circuit=20};
 struct Trial{
  double scenario=3,dt=.001,duration=0,goal=2.5,wind=2,angle=0,seed=31,pan=90,elevation=45,lock=1,assist=1;
  double start=1,span=3,burst=.12,heading0=0,lean0=0,rpmBias=0;
+ double skid=.085,ramp=1.8;
 };
 inline double horizon(const Trial& t){
  if(t.duration>0)return t.duration;
  switch(int(t.scenario)){
+ case Circuit:return 26;
  case LongRun:return 60;
  case Scan:case Stress:return 10;
  case SteadyWind:return 24;
@@ -21,20 +23,37 @@ inline double horizon(const Trial& t){
  default:return 8;
  }
 }
-inline void resetTest(Simulation& a,Params p,Trial t){
- bool ground=t.scenario==Launch||t.scenario==TiltedLaunch;
- init(a,p,ground,t.scenario==TiltedLaunch,t.dt,unsigned(t.seed));
+enum class Start { Reference, Ground, Air };
+inline void resetTest(Simulation& a,Params p,Trial t,Start mode=Start::Reference){
+ const bool rest=t.scenario==Circuit||mode==Start::Ground;
+ const double skid=rest||mode==Start::Air?t.skid:0;
+ bool ground=rest||t.scenario==Launch||t.scenario==TiltedLaunch;
+ init(a,p,ground,rest||t.scenario==TiltedLaunch,t.dt,unsigned(t.seed),skid);
+ a.gear.ramp=t.ramp;
  if(t.heading0!=0){
   a.s.B=a.s.B.turn(Z*(t.heading0*rad));a.s.vel=a.s.vel.rotate(t.heading0*rad);
   a.s.r.phase-=t.heading0*rad;
  }
  if(t.lean0!=0)a.s.B=a.s.B.turn(X*(t.lean0*rad));
  a.s.r.w*=1+t.rpmBias;
+ if(rest)park(a);
+}
+inline void finishTest(Simulation& a,const Trial& t){
+ if(a.s.end)return;
+ if(a.s.guide)a.s.end=6;
+ if(t.scenario==Circuit&&t.duration==0&&a.gear.landings<2)a.s.end=8;
 }
 inline Mission schedule(const Trial& t,double time){
  Mission m;
  Vec f=X.rotate(t.angle*rad),side=Z.cross(f);
  m.assist=t.assist>.5;m.lock=t.lock>.5;
+ if(t.scenario==Circuit){
+  const double lap=time<13?time:time-13;
+  m.depart=lap<.05;
+  m.land=lap>=6&&lap<6.05;
+  if(lap>=3.8&&lap<4.8)m.pan=(time<13?1:-1)*t.pan*rad;
+  return m;
+ }
  double u=time-t.start+1e-8;
  if(u<0)return m;
  int test=int(t.scenario);
@@ -98,6 +117,7 @@ struct Metrics{
  double sat=0,flapSat=0,vmax=0,vExit=0,vCruise=0,acc=0,brake=0,stop=-1,dist=-1;
  double cross=0,rmsV=0,rmsZ=0,rmsR=0,maxVZ=0,time90=-1,settle=0,overshoot=0;
  double liftOff=-1,revZero=-1,revDist=-1,rev90=-1,revExit=0,revBrake=0,revStop=-1;
+ double landings=0,peakLoad=0,maxImpact=0,maxCompression=0;
  double maxHinge=0,maxSlew=0,minClearance=999,steadyError=0,steadyPeak=0,spinMax=0,recovery=-1,camTail=0,rollTail=0,axialPeak=0,propMean=0,climbPeak=0,drop=0,tip=0,battery=0,armBack=0,Iz=0,Iy=0,flapMax=0,camSpin=0;
 };
 struct Recorder{
@@ -145,6 +165,13 @@ struct Recorder{
    m.overshoot=max2(m.overshoot,(s.pos-brakePos).dot(axis));
   }
   if((t.scenario==Launch||t.scenario==TiltedLaunch)&&!s.guide&&m.liftOff<0)m.liftOff=s.t;
+  if(a.gear.enabled()){
+   if(m.liftOff<0)m.liftOff=a.gear.liftOff;
+   m.landings=a.gear.landings;
+   m.peakLoad=max2(m.peakLoad,a.gear.support.load);
+   m.maxImpact=max2(m.maxImpact,a.gear.impact);
+   m.maxCompression=max2(m.maxCompression,a.gear.support.travel);
+  }
   if(t.scenario==Reversal&&m.stop>=0)m.revStop=m.stop-t.span;
   m.end=s.end;m.time=s.t;
   if(after>=-1e-8&&(t.scenario==Release||t.scenario==FreeSprint)){

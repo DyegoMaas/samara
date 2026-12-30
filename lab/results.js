@@ -22,7 +22,7 @@ function replay(config,mission,description='',customized=true,mode='standard',me
 function retryCase(idx){
  const d=report.falls[idx],config={},mission={}
  for(const k in schema.Params)config[k]=d[k]
- for(const k in schema.Trial)mission[k]=d[k]
+ for(const k in schema.Trial)mission[k]=d[k]??schema.Trial[k]
  const labels=['Servo de passo limitado a 8 mN·m.','Motor da junta limitado a 700 rpm em vazio.','Maior desvio lateral do perfil limite a 209 g.']
  const data=report.failData[idx]
  const outcome=data.end?reason[data.end]+' aos '+fmt(data.time,3)+' s.':'Desvio de '+fmt(data.cross)+' m.'
@@ -47,6 +47,25 @@ function drawComparison(){
  if(!curves.length||currentTab!=='ensaios')return
  $('compUnit').textContent=columns[compareKey][1]
  mapPlot($('comparePlot'),curves.map(item=>({...item,key:compareKey,width:2.2})),{start:0,end:8,zero:compareKey!=='alt',hover:compareHover,unit:columns[compareKey][1],phases:true})
+}
+function groundSummary(){
+ const rows=groundRuns.filter(r=>r.weight===studyWeight&&r.dt===.001&&r.imbalance===0)
+ const reference=rows.find(r=>r.skid===schema.Trial.skid&&r.ramp===schema.Trial.ramp)
+ const radii=[...new Set(rows.map(r=>r.skid))],ramps=[...new Set(rows.map(r=>r.ramp))]
+ const header=['Aro',...ramps.map(t=>fmt(t,1)+' s')]
+ table('groundTable',header,radii.map(r=>[fmt(200*r,0)+' cm',...ramps.map(t=>{
+  const row=rows.find(d=>d.skid===r&&d.ramp===t)
+  const outcome=row.end===1?'Colisão':row.end?'Incompleto':fmt(row.worstLean,1)+'°'
+  const label='Reproduzir aro de '+fmt(200*r,0)+' cm com rampa de '+fmt(t,1)+' s · '+outcome
+  return '<button data-circuit="'+rows.indexOf(row)+'" aria-label="'+label+'" class="'+(row.end?'collision':row===reference?'reference-run':'')+'">'+outcome+'</button>'
+ })]))
+ showValue('groundSummary','Em '+studyWeight+' g, o aro de 17 cm com rampa de 1,8 s saiu do solo em '+fmt(reference.liftOff)+' s. O maior desvio horizontal foi de '+fmt(reference.dr*100,1)+' cm. No toque mais rápido, o centro de massa descia a '+fmt(reference.maxImpact,3)+' m/s.')
+ for(const button of document.querySelectorAll('[data-circuit]'))button.onclick=()=>{
+  const row=rows[+button.dataset.circuit]
+  const description='Aro de '+fmt(200*row.skid,0)+' cm · rampa de '+fmt(row.ramp,1)+' s · '+studyWeight+' g.'
+  setPerspective(true)
+  replay(preset(studyWeight,'standard'),{scenario:20,skid:row.skid,ramp:row.ramp,seed:row.seed},description,row!==reference,'standard','lean')
+ }
 }
 function flightSummary(){
  const offset=studyWeight===150?0:1
@@ -157,5 +176,5 @@ function loadStudy(){
   studyReady=true
  }
  for(let b of document.querySelectorAll('[data-compare]'))b.classList.toggle('on',studyWeight===+b.dataset.compare)
- flightSummary();massPlot();wingPlot();spanTable();powerTables();extraComparisons();speedEnvelope();studyPlot()
+ groundSummary();flightSummary();massPlot();wingPlot();spanTable();powerTables();extraComparisons();speedEnvelope();studyPlot()
 }

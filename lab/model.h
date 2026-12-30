@@ -21,18 +21,22 @@ struct Params{
  double trackGain=1.6,windGain=0,sections=24,imbalance=0,flapPower=1.2,camPower=2.5;
 };
 struct Blade{double r,area,pitch;};
+constexpr double gearDrop=.065,gearMass=.004;
 struct Geometry{
  Params cfg;
  double m,upper,lower,K,camI,hingeI,area,disc,arm,span,wingMass,battery,bx,motorMass,hubMass;
  Vec inertia,rotorI;
  Prop prop;
  int count,N;
- double axle[2],rpmLimit;
+ double axle[2],rpmLimit,skid;
  Blade blade[64];
  int invalid=0;
 };
-inline Geometry geometry(Params p){
- Geometry d={};d.cfg=p;d.m=p.rotor+p.load;d.upper=p.gap*p.load/d.m;d.lower=p.gap-d.upper;
+// With the skid, 4 g of the hub budget move to a free collar, struts and hoop.
+inline Geometry geometry(Params p,double skid=0){
+ Geometry d={};d.cfg=p;d.m=p.rotor+p.load;d.skid=skid;
+ const double gear=skid>0?gearMass:0,ringZ=p.gap+gearDrop,legZ=(.025+ringZ)*.5;
+ d.upper=(p.gap*p.load+gear*.5*(ringZ+legZ))/d.m;d.lower=p.gap-d.upper;
  d.K=p.load*sq(p.yawRadius)*p.bearingScale;d.camI=min2(.00000165,d.K*.12);
  d.prop=props[int(p.prop)]; d.prop.inertia*=p.propI;
  d.count=p.mode>=2?2:1;d.arm=p.radius*p.arm;d.span=p.radius-.05;
@@ -57,11 +61,12 @@ inline Geometry geometry(Params p){
  }
  d.hingeI=p.shaftModel>.5&&p.mode!=0?yy*p.hingeMass:0;
  d.bx=mx/max2(.001,d.battery);
- xx+=d.battery*(sq(d.bx)+.00014)+d.hubMass*.00042;
- yy+=d.battery*(sq(p.spread)+.00011)+d.hubMass*.00042;
- const double zz=p.rotor*sq(.009);
+ xx+=d.battery*(sq(d.bx)+.00014)+(d.hubMass-gear)*.00042;
+ yy+=d.battery*(sq(p.spread)+.00011)+(d.hubMass-gear)*.00042;
+ const double zz=(p.rotor-gear)*sq(.009);
  d.rotorI=Vec{yy+zz,xx+zz,xx+yy}*p.inertiaScale;
- const double shift=p.rotor*sq(d.upper)+p.load*(sq(d.lower)+sq(.016));
+ const double supportI=gear*.5*(sq(ringZ-d.upper)+sq(legZ-d.upper)+.5*(sq(skid)+sq(skid*.55)));
+ const double shift=(p.rotor-gear)*sq(d.upper)+p.load*(sq(d.lower)+sq(.016))+supportI;
  d.inertia=d.rotorI+Vec{shift,shift,0};
  if(d.battery<.026||d.bx>.175||root(sq(d.bx)+sq(p.spread))>p.radius*.76)d.invalid=1;
  if(d.axle[0]<.026+.5*d.prop.d||d.axle[d.count-1]+.5*d.prop.d>p.radius)d.invalid=2;
@@ -164,6 +169,10 @@ inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
   drag(pod,air+r.w.cross(pod),.00030);
  }
  drag(Z*d.upper,hub,.0018);
+ if(d.skid>0){
+  Vec at=-Z*(d.lower+gearDrop*.5);
+  drag(at,air+r.w.cross(at),.0012*d.skid/.085);
+ }
  if(p.load>0){
   Vec at=-Z*d.lower;
   drag(at,air+r.w.cross(at),.00155+.011*p.load);

@@ -117,6 +117,9 @@
  .transport{padding-block:6px}
 }
 @media(max-width:360px){
+ .floating.top{left:6px;right:6px;gap:4px}
+ .viewmode button{padding-inline:4px}
+ .scene-tools button{padding-inline:4px}
  .transport{padding-inline:5px;gap:4px}
  .transport button,.transport select{padding-inline:5px}
  #clock{font-size:.71rem;margin:0}
@@ -263,4 +266,23 @@
 }
 @media(orientation:landscape) and (min-width:900px) and (max-height:790px){
  .cam-title #camState{display:inline}
+}
+@media(max-width:740px){
+ #perspective button{font-size:.75rem;padding-inline:9px}
+}
+@media(max-width:445px){
+ .transport:has(#land:not([hidden])) #step{display:none}
+ .chart .section-head select{width:100%;flex-basis:100%}
+}
+@media(orientation:landscape) and (max-height:550px) and (max-width:1024px),
+       (orientation:landscape) and (max-height:790px) and (any-pointer:coarse){
+ .cockpit .transport #land{color:#b2eee6;border-color:#408279;background:#194744}
+ .cockpit:has(#land:not([hidden])) #step{display:none}
+ .camera .cam-title #camState{display:none}
+ #perspective button{font-size:.71rem;padding:4px 6px}
+}
+@media(orientation:landscape) and (max-width:720px) and (max-height:550px){
+ body:not(.enlarged) .cam-title{padding-left:4px}
+ body:not(.enlarged) #perspective button[aria-pressed=true]{display:none}
+ body:not(.enlarged) #perspective button{padding-inline:5px;background:#2b535d}
 }

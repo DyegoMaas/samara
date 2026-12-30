@@ -1,5 +1,6 @@
 #pragma once
 #include "trim.h"
+#include "gear.h"
 
 struct Output{
  Flow air;
@@ -7,7 +8,7 @@ struct Output{
  Frame lens;
  double shaft=0,bearingDrive=0,rate=0,aTilt=0,jointTilt=0,joint=0,reaction=0;
  double watts=0,total=0,peakShare=0,wh=0,tSat=0,tFlap=0,tCamera=0,pointError=0,rollError=0;
- double relative=0,alt=0;
+ double relative=0,alt=0,spinTorque=0;
 };
 
 inline Vec servo(const Geometry& d,const State& s,const Input& in,Vec disturbance={},Vec angularAccel={}){
@@ -45,7 +46,7 @@ inline Vec direction(const Geometry& d,const State& s){
  return s.B.global(momentum(d,s.r,spinVector(d,s.e))).unit();
 }
 inline void measure(const Geometry& d,const State& s,const Input& in,Output &out){
- out.axis=direction(d,s);
+ out.axis=d.skid>0&&mag(s.r.w.z)<2?s.B.z:direction(d,s);
  out.aTilt=safeAngle(out.axis.z);
  out.jointTilt=safeAngle(s.B.z.z);
  auto o=optical(d,s.r);
@@ -104,8 +105,9 @@ inline Drive actuate(const Geometry& d,const State& s,const Input& in,const Flow
 inline double clearance(const Geometry& d,const State& s){
  const Params& p=d.cfg;
  auto B=s.B;
- double z=s.pos.z+d.upper*B.z.z;
- double h=d.K>0?s.pos.z-d.lower*B.z.z-.023:z-.032;
+ double offset=d.skid>0?p.imbalance*B.x.z:0;
+ double z=s.pos.z+d.upper*B.z.z-offset;
+ double h=d.K>0?s.pos.z-d.lower*B.z.z-offset-.023:z-.032;
  h=min2(h,z-.031);
  h=min2(h,z-d.bx*B.x.z-p.spread*mag(B.y.z)-.018);
  for(int i=0;i<d.count;i++){
@@ -120,7 +122,7 @@ inline double clearance(const Geometry& d,const State& s){
  }
  return h;
 }
-inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,Vec servoTorque,double dt,Output& out){
+inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,Vec servoTorque,double dt,Output& out,Gear& gear){
  const Params& p=d.cfg;
  Vec velocity=s.B.local(s.vel-in.wind);
  Flow f=loads(d,s.r,s.e,velocity);
@@ -131,6 +133,10 @@ inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,V
   if(p.imbalance!=0)flow.moment-=X.cross(flow.force)*p.imbalance;
  };
  push(f,s.B);
+ if(gear.enabled()){
+  auto skid=gear.contact(d,s.B,s.r,s.pos,s.vel);
+  f.force+=skid.force;f.moment+=skid.moment;
+ }
  auto k1=dynamics(d,s.r,f,drv);
  if(s.guide){
   k1.deriv.w.x=s.flat?0:k1.deriv.w.z*t.state.r.w.x/t.state.r.w.z;
@@ -145,7 +151,14 @@ inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,V
  Vec a1=s.guide?Vec{}:s.B.global(f.force)/d.m-Z*g;
  Flow fm=loads(d,mid,e,B.local(s.vel-in.wind+a1*half));
  push(fm,B);
+ out.air=fm;
+ if(gear.enabled()){
+  gear.support=gear.contact(d,B,mid,s.pos+s.vel*half,s.vel+a1*half,half);
+  fm.force+=gear.support.force;fm.moment+=gear.support.moment;
+ }
  auto k2=dynamics(d,mid,fm,drv);
+ if(gear.enabled())gear.azimuth=wrap(gear.azimuth-mid.w.z*dt);
+ out.spinTorque=k2.deriv.w.z*d.inertia.z;
  Vec force=B.global(fm.force);
  out.acc=force/d.m-Z*g;
  if(s.guide){
@@ -174,7 +187,7 @@ inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,V
   out.reaction=d.K>0?((fm.force/d.m-curvature*d.lower)*p.load-bottomDrag).norm():0;
   if(s.pos.z<d.cfg.radius+.15&&clearance(d,s)<=0)s.end=1;
  }
- s.t+=dt;out.air=fm;out.joint=k2.joint;
+ s.t+=dt;out.joint=k2.joint;
  double camW=max2(0,drv.gimbal.z*(mid.q-mid.w.z))+max2(0,servoTorque.x*mid.pitchRate)+max2(0,servoTorque.y*mid.rollRate);
  out.total=out.watts+max2(0,drv.hinge*e.flapRate)/.55+(d.K>0?p.camPower+camW/.65:0)+(p.mode!=0?p.flapPower:0)+.75;
  out.wh+=out.total*dt/3600;
@@ -184,7 +197,7 @@ inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,V
  if(s.B.z.z<.25)s.end=2;
  if(!(s.r.w.norm2()<350*350&&s.vel.norm2()<18*18&&mag(s.r.q)<400&&s.pos.norm2()<1e6))s.end=3;
  if(d.K>0&&(s.r.pitch < -p.pitchDown*rad||s.r.pitch>110*rad||mag(s.r.roll)>65*rad))s.end=4;
- if(!s.guide&&s.r.w.z<2)s.end=5;
+ if(!s.guide&&s.r.w.z<2&&(!gear.enabled()||gear.phase==GroundPhase::Flying||gear.phase==GroundPhase::Approach))s.end=5;
 }
 
 inline State initial(const Geometry& d,const Trim& t,bool ground=false,bool flat=false){
