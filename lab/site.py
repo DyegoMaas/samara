@@ -3,8 +3,7 @@ from pathlib import Path
 import base64,sys,json,csv
 root=Path(__file__).resolve().parent
 def get(name):
- p=root/name
- return p.read_text() if p.exists() else ''
+ return (root/name).read_text()
 def manual_replay():
  data=json.loads(get('controls.json'))
  with (root/'runs/eval_rapid.csv').open() as rows:
@@ -17,12 +16,15 @@ def bundle():
             SCRIPT='\n'.join(get(name+'.js') for name in scripts),DATA_PAGE=get('results.html'),METHOD=get('method.html'))
  text=get('page.html')
  for name,value in parts.items():text=text.replace('{{'+name+'}}',value)
+ original=get('original.html')
  (root/'index.html').write_text(text)
+ (root.parent/'index.html').write_text(text)
+ (root.parent/'anterior.html').write_text(original)
  print(len(text),'chars')
  if '--install' in sys.argv:
   dst=root.parent/'prototypes'/'samara'
   dst.mkdir(parents=True,exist_ok=True)
-  (dst/'anterior.html').write_text(get('original.html'))
+  (dst/'anterior.html').write_text(original)
   (dst/'.next').write_text(text)
   (dst/'.next').replace(dst/'index.html')
 if __name__=='__main__':bundle()

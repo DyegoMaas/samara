@@ -83,7 +83,7 @@ Para atualizar a interface com o motor e os dados já disponíveis, execute na r
 python3 lab/site.py
 ```
 
-O comando escreve `lab/index.html`. Use `python3 lab/site.py --install` e depois `python3 lab/package.py` para montar a distribuição local em `prototypes/samara/` com as duas versões do simulador e o ZIP do laboratório.
+O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Use `python3 lab/site.py --install` e depois `python3 lab/package.py` para montar a distribuição local em `prototypes/samara/` com as duas versões do simulador e o ZIP do laboratório.
 
 ## Reprodução
 
@@ -106,7 +106,7 @@ node delay.cjs
 python3 site.py
 ```
 
-O último comando monta `lab/index.html`. As duas verificações abaixo usam a mesma pasta `lab/` e conferem a mecânica e o ponto publicado.
+O último comando atualiza as páginas na raiz e em `lab/`. As duas verificações abaixo usam a mesma pasta `lab/` e conferem a mecânica e o ponto publicado.
 
 ```bash
 g++ -O3 -ffp-contract=off -Wall -std=c++17 audit.cpp -o audit
