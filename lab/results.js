@@ -12,6 +12,7 @@ function replay(config,mission,description='',customized=true,mode='standard',me
  $('voo').hidden=false;$('ensaios').hidden=true;$('modelo').hidden=true
  weight=1000*config.load>80?209:150
  profile=mode;scenario=mission.scenario||3;custom=customized;assist=mission.assist!==0
+ replayingGround=scenario===20
  params={...schema.Params,...config}
  options={...schema.Trial,angle:90,...mission};eventName=description
  $('quantity').value=metric

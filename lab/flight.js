@@ -1,6 +1,6 @@
 let p,s,playing=false,historyData=[],weight=150,profile='standard',params=preset(150,'standard'),options={goal:2.5,wind:2,pan:90,elevation:45,angle:90},trial
 let scenario=0,airStart=false,external=true,custom=false,done=false,locked=true,assist=true,home=false,gustAt=-1,pausedByPage=false
-let verticalSpeed=1,canvasDirty=true,currentTab='voo',eventName='',notices='',activeFlight=null
+let verticalSpeed=1,canvasDirty=true,currentTab='voo',eventName='',notices='',replayingGround=false
 let ticks=0,lastTime=0,carry=0,lastHUD=0,nextSample=10,groundIdle=0
 const reason={1:'Estrutura tocou o solo',2:'Inclinação fora do limite',3:'Fora do modelo',4:'Fim de curso do gimbal',5:'Rotação insuficiente',6:'Sem decolagem',7:'Curso do trem esgotado',8:'Dois pousos incompletos',11:'Sem espaço para o contrapeso',12:'Hélice fora da asa',13:'Inércia incompatível',14:'Sem equilíbrio calculável',15:'Módulo sem folga para girar'}
 const phaseName={parked:'No solo',starting:'Partida',flying:'Em voo',approach:'Pousando',braking:'Freando asa'}
@@ -80,7 +80,7 @@ function resetFlight(running=false){
 }
 function setupFlight(w,mode,test,running=false){
  weight=w;profile=mode;params=preset(w,mode);scenario=+test
- custom=false;assist=true;eventName='';activeFlight=null
+ custom=false;assist=true;eventName='';replayingGround=false
  options={...schema.Trial,angle:90,goal:mode==='standard'?2.5:3.5}
  verticalSpeed=1
  resetFlight(running)

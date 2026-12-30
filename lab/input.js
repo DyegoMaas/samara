@@ -120,6 +120,7 @@ function bindInput(){
   scenario=airStart?0:Number(e.target.value);e.target.blur()
   eventName=''
   $('quantity').value=({0:airStart?'alt':'rpm',2:'drift',3:'along',6:'vs',7:'xy',9:'along',12:'camRate',14:'drift',15:'error',16:'along',17:'xy',18:'elevation',19:'mount',20:'gap'})[scenario]||'alt'
+  if(replayingGround)return setupFlight(weight,profile,scenario)
   resetFlight()
  }
  for(const sel of document.querySelectorAll('#voo select'))sel.addEventListener('change',e=>e.target.blur())

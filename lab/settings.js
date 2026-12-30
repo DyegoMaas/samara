@@ -100,7 +100,7 @@ function buildDrawer(){
    else if(original===0)params.ki=preset(weight,profile).ki
   }
   custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||options.skid!==schema.Trial.skid||options.ramp!==schema.Trial.ramp||!assist||custom
-  eventName='';activeFlight=null
+  eventName='';replayingGround=false
   $('drawer').close();resetFlight()
  }
  for(const el of form.querySelectorAll('input,select'))el.addEventListener('input',()=>{el.dataset.touched='1'})

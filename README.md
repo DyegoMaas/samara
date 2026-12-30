@@ -36,6 +36,8 @@ No seletor de direção, **Câmera** faz o avanço acompanhar o rumo da mira. **
 
 Com teclado, use **WASD** para voar, **I/K** para subir e descer e as **setas** para mirar. **L** interrompe a partida, inicia o pouso ou comanda a arremetida durante a aproximação. **Espaço** inicia ou pausa e **R** reinicia. O controle **Rastro** mostra o percurso e o sentido do giro da ponta.
 
+Na descida manual com **K** ou **Descer**, o piloto assistido começa a frear o avanço quando a folga do aro cai abaixo de 35 cm. Enquanto a velocidade horizontal estimada passa de 0,35 m/s, o piloto pede velocidade vertical zero. Ao soltar o comando de descida, você retoma o controle horizontal. Com **L**, a frenagem começa assim que você pede o pouso.
+
 Durante um ensaio, tocar em um disco assume o voo manual. O controle da câmera também reativa a estabilização da guinada. Pausar, mudar a orientação da tela ou sair do simulador solta os comandos ativos.
 
 ## O que testar primeiro
@@ -62,6 +64,8 @@ O aro fica 65 mm abaixo do centro do módulo e tem 16 pontos de contato, rigidez
 As duas linhas usam o perfil Normal, aro de 17 cm e rampa de 1,8 s. Em 26 s, há partidas nos instantes 0 e 13 s, comandos de pouso aos 6 e 19 s e giro de câmera em cada voo. Na aba **Ensaios**, toque em uma das nove combinações por massa para reproduzi-la. Em ambas as massas, o aro de 12 cm com rampa de 0,8 s permitiu que a estrutura tocasse o piso durante a partida. Sem módulo, com 100 g, o ajuste de 17 cm e 1,8 s perdeu estabilidade. O aro de 22 cm com rampa de 3 s completou os dois ciclos nessa massa.
 
 Os 35 casos adicionais cobrem três massas, três diâmetros e três rampas, mais oito variações de passo do integrador e desalinhamento. Compartilham a mesma semente. A geometria sem trem continua nos 37.233 registros originais, inclusive nos dois ensaios com guia a 18 cm. O piso simulado é plano e rígido. Faltam ensaios físicos de massa, rigidez, freio e atrito. O modelo não contempla água, flutuação, irregularidades do piso nem efeito solo aerodinâmico.
+
+Ao sair de uma reprodução da tabela pelo seletor de voo, o diâmetro e a rampa voltam ao padrão da massa escolhida. Alterações aplicadas em **Ajustar projeto** continuam ativas ao trocar de voo.
 
 ## Candidato selecionado
 

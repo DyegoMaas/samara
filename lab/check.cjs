@@ -43,6 +43,20 @@ function checkTakeover(load,scenario,ms){
  assert.equal(hypot(...engine.read().push),0)
  takeovers++
 }
+function checkMovingDescent(load,speed,profile={}){
+ engine.start({...profile,load},{scenario:0},'ground')
+ engine.takeoff()
+ engine.advance(5000)
+ engine.drive(0,speed,0,0,0,1,1,1,0,0,0,1)
+ engine.advance(1500)
+ assert.ok(engine.read().xy>2)
+ engine.drive(0,speed,-1,0,0,1,1,1,0,0,0,1)
+ engine.advance(7500)
+ const landing=engine.read()
+ assert.equal(landing.end,0,'Descending while moving exceeded the landing envelope')
+ assert.equal(landing.stage,'parked')
+ assert.equal(landing.stats.landings,1)
+}
 function checkGround(load){
  engine.start({load},{scenario:0},'ground')
  const rest=engine.read()
@@ -94,9 +108,11 @@ function checkGround(load){
 }
 for(const load of [.05,.109]){
  checkGround(load)
+ checkMovingDescent(load,2.5)
  for(const scenario of [2,4,9,10,15,18])checkTakeover(load,scenario,4800)
  checkTakeover(load,10,14800)
 }
+checkMovingDescent(.05,5,JSON.parse(fs.readFileSync('presets.json')).edge['150'])
 for(const file of files){
  const lines=fs.readFileSync('runs/eval_'+file+'.csv','utf8').trimEnd().split('\n')
  const header=lines.shift().split(',')
@@ -122,4 +138,4 @@ for(const line of groundCases){
   assert.ok(delta<.0001,'Circuit '+line+': '+key+' differed by '+delta)
  }
 }
-console.log({groundCases:groundCases.length,manualMasses:2})
+console.log({groundCases:groundCases.length,manualMasses:2,movingDescents:3})

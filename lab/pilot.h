@@ -39,7 +39,7 @@ struct Pilot{
  Vec posBuffer[40],velBuffer[40];int navCursor=0;
  Vec iv,acc,anchor,lastCommand,linePoint;
  double filteredPan=0,capture=1,yawInt=0,vzInt=0,alt=1,holdTime=0,targetHeading=0,targetElevation=0;
- bool holding=true,vertical=true;
+ bool holding=true,vertical=true,brakingDescent=false;
  unsigned rng=31;
  double updateAt=0,navAt=0;
  Input command;
@@ -128,7 +128,7 @@ inline void depart(Simulation& a){
  if(h.phase==GroundPhase::Parked){
   h.change(GroundPhase::Starting,a.s.t);
   h.liftOff=-1;h.touch=-1;h.impact=0;
-  a.c.iv={};a.c.vzInt=0;a.c.capture=1;a.c.holding=true;
+  a.c.iv={};a.c.vzInt=0;a.c.capture=1;a.c.holding=true;a.c.brakingDescent=false;
   a.c.vi=a.ref.state.e.vi;
  }else if(h.phase==GroundPhase::Approach)h.change(GroundPhase::Flying,a.s.t);
  else return;
@@ -222,7 +222,9 @@ inline void guidance(Simulation& a,const Mission& m){
  }
  Vec desired=m.command(p).plane();
  const double height=gear.gap(d,s.B,s.pos);
- if(gear.enabled())desired*=landing?0:bound((height-.06)/.18,0,1);
+ c.brakingDescent=gear.enabled()&&m.velocity.z<-.01&&(c.brakingDescent||height<.35);
+ const bool brakeForTouchdown=landing||c.brakingDescent;
+ if(gear.enabled())desired*=brakeForTouchdown?0:bound((height-.06)/.18,0,1);
  if(desired.norm2()>.0001){
   if((desired-c.lastCommand).norm2()>1e-10||c.holding)c.linePoint=nav.position;
   c.lastCommand=desired;c.holding=false;c.holdTime=0;
@@ -252,7 +254,7 @@ inline void guidance(Simulation& a,const Mission& m){
   double climb=.23+1.25*(s.t-gear.liftOff);
   if(gear.liftOff>=0)vz=min2(vz,climb);
   double descent=.14+1.55*max2(0,height);
-  if(landing&&nav.velocity.plane().norm()>.35)descent=0;
+  if(brakeForTouchdown&&nav.velocity.plane().norm()>.35)descent=0;
   vz=max2(vz,-descent);
  }
  double ez=vz-nav.velocity.z;
