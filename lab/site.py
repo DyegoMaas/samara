@@ -11,8 +11,10 @@ def manual_replay():
  return json.dumps(data)
 def bundle():
  scripts=['render','engine','flight','plots','sticks','input','settings','results','extras','main']
+ with (root/'ground.csv').open() as stream:
+  ground=[{k:float(v) for k,v in row.items()} for row in csv.DictReader(stream)]
  parts=dict(CSS=get('app.css')+get('docs.css')+get('touch.css'),SCHEMA=get('fields.json'),PRESETS=get('presets.json'),KEYS=manual_replay(),REPORT=get('report.json') or '{}',
-            BINARY=base64.b64encode((root/'engine.wasm').read_bytes()).decode('ascii'),
+            GROUND=json.dumps(ground),BINARY=base64.b64encode((root/'engine.wasm').read_bytes()).decode('ascii'),
             SCRIPT='\n'.join(get(name+'.js') for name in scripts),DATA_PAGE=get('results.html'),METHOD=get('method.html'))
  text=get('page.html')
  for name,value in parts.items():text=text.replace('{{'+name+'}}',value)

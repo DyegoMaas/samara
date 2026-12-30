@@ -7,6 +7,10 @@ const menus=[
   ['yawRadius','Raio de giração do módulo',10,45,1,'mm',1000],
   ['imbalance','Desalinhamento',-3,3,.1,'mm',1000]
  ],'A massa superior inclui asa, motores, eletrônica e duas baterias. Abaixo de 26 g disponíveis para as baterias, o modelo rejeita o equilíbrio. Módulo zero remove a câmera.'],
+ ['Trem e partida',[
+  ['skid','Diâmetro do aro',120,220,5,'mm',2000],
+  ['ramp','Rampa da hélice',.8,3,.1,'s']
+ ],'Voo livre e Dois pousos usam um aro com 18 mm de curso. Os 4 g do conjunto saem da massa do cubo. A rampa define o tempo para atingir o comando máximo de partida. A asa pode demorar mais para sair do solo.'],
  ['Asa única',[
   ['radius','Raio até a ponta',260,510,1,'mm',1000],
   ['chord','Corda média',45,125,1,'mm',1000],
@@ -95,8 +99,8 @@ function buildDrawer(){
    if(params.mode===0)Object.assign(params,selected.fixed)
    else if(original===0)params.ki=preset(weight,profile).ki
   }
-  custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||!assist||custom
-  eventName='';activeFlight=null
+  custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||options.skid!==schema.Trial.skid||options.ramp!==schema.Trial.ramp||!assist||custom
+  eventName='';replayingGround=false
   $('drawer').close();resetFlight()
  }
  for(const el of form.querySelectorAll('input,select'))el.addEventListener('input',()=>{el.dataset.touched='1'})

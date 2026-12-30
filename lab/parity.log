@@ -5,3 +5,4 @@
   divergences: 0,
   takeovers: 14
 }
+{ groundCases: 35, manualMasses: 2, movingDescents: 3 }

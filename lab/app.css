@@ -33,7 +33,7 @@ nav a{height:100%;display:flex;align-items:center;font-weight:600;font-size:.92r
 nav a.active{color:var(--sea);border-bottom-color:var(--sea)}
 .brand-side{gap:17px}
 .local{color:var(--mid);font-size:.8rem;font-weight:500}
-.local i,.cam-dot,#badge:before,.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#15a083;flex-shrink:0}
+.local i,#badge:before,.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#15a083;flex-shrink:0}
 #help{border-radius:50%;width:29px;padding:0;height:29px;min-height:0;font-size:.94rem;color:var(--mid)}
 #startup{padding:30px 0;color:var(--mid)}
 .toolbar{gap:25px;padding:20px 0;align-items:flex-end}
@@ -71,7 +71,10 @@ canvas{display:block;width:100%;height:100%}
 #liveHint{line-height:1.25;background:#f6fafabd;border-radius:4px}
 .camera{display:flex;flex-direction:column;background:var(--night);color:#f6fcfd}
 .cam-title{font-size:.9rem;min-height:42px;padding:0 13px 0 18px;gap:13px}
-.cam-dot{background:#48cab0;margin:0 4px 1px 0}
+#perspective{display:flex;gap:2px;padding:2px;border-radius:7px;background:#0d252e}
+#perspective button{font:600 .78rem var(--sans);background:transparent;border:0;color:#c2d8dd;border-radius:5px;min-height:28px;padding:4px 10px;white-space:nowrap}
+#perspective button[aria-pressed=true]{background:#2b535d;color:#fff}
+#perspective button:enabled:hover{background:#3a6470}
 #camState{font:500 .75rem var(--mono);color:#9ed4cc}
 #expand{border:none;margin-left:auto;min-height:28px;padding:4px;background:transparent}
 #expand:hover{background:#2b4650}
@@ -79,7 +82,7 @@ canvas{display:block;width:100%;height:100%}
 #fpv{position:absolute;inset:0;cursor:crosshair}
 #lensArea span{position:absolute;left:15px;bottom:12px;font:600 .79rem var(--mono);text-shadow:0 1px 4px #112936;pointer-events:none}
 #lensArea #fpvAlt{left:auto;right:15px}
-#absent{position:absolute;inset:0;display:grid;place-content:center;color:#abc1c8}
+#land{color:var(--sea2);border-color:#94bcb7;font-weight:600}
 .camfoot{padding:13px 18px 14px}
 .optics{display:grid;grid-template-columns:1fr 1.14fr 1.25fr;gap:8px;font-size:.76rem;color:#acc3c8}
 .optics b{display:block;color:#fff;font:600 .95rem var(--mono);margin-top:4px}
@@ -269,7 +272,7 @@ body.enlarged{overflow:hidden}
  .section-head{gap:4px}
  .section-head select{max-width:55%;font-size:.78rem}
  .section-head h2{font-size:1rem}
- .chart .section-head select{max-width:48%}
+ .chart .section-head select{min-width:0;flex:1 1 45%;max-width:none}
  .instruments{gap:10px}
  footer.shell{gap:13px}
  footer span{width:100%}

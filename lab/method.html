@@ -1,20 +1,23 @@
 <div class="doc-title"><div><div class="eyebrow">Projeto de referência · Sâmara 02</div><h1>Uma asa, dois corpos</h1></div><a href="samara-laboratorio.zip" download class="btn">↓ Código e dados</a></div>
-<p class="intro">O rotor de 100 g leva a asa, a propulsão e as baterias. Abaixo dele, uma junta de giro contínuo sustenta o módulo de 50 ou 109 g. A câmera pode olhar em outra direção enquanto a asa gira centenas de vezes por minuto.</p>
+<p class="intro">A asa, a propulsão, as baterias e o trem ocupam um orçamento de 100 g. Abaixo do cubo, uma junta de giro contínuo sustenta o módulo de 50 ou 109 g. A câmera pode olhar em outra direção enquanto a asa gira centenas de vezes por minuto.</p>
 <div class="doc-grid">
 <article class="card span2 reference">
-<svg id="technical" viewBox="0 0 648 438" role="img" aria-labelledby="planTitle planDesc" xmlns="http://www.w3.org/2000/svg">
+<svg id="technical" viewBox="0 0 648 522" role="img" aria-labelledby="planTitle planDesc" xmlns="http://www.w3.org/2000/svg">
 <title id="planTitle">Geometria do Sâmara 02</title>
-<desc id="planDesc">Vista de cima com duas massas atrás do centro, uma asa de 345 milímetros e motor de avanço tangencial a 209 milímetros do eixo. A vista lateral mostra a junta rotacional, com 50 milímetros entre os centros.</desc>
+<desc id="planDesc">Vista de cima com duas baterias de contrapeso, asa de 345 mm e motor a 209 mm do eixo. Vista lateral com 50 mm entre os centros do rotor e do módulo. Quatro hastes ligam o colar ao aro de 170 mm, que passa 65 mm abaixo do centro da câmera.</desc>
 <defs>
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#c5d5d8" opacity=".56" stroke-width=".9" fill="none"/></pattern>
-<clipPath id="clip"><rect x="1" y="1" width="646" height="436" rx="12"/></clipPath>
+<clipPath id="topPlan"><rect width="648" height="294"/></clipPath>
+<clipPath id="clip"><rect x="1" y="1" width="646" height="520" rx="12"/></clipPath>
 <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#446978"/></marker>
 </defs>
 <g clip-path="url(#clip)">
-<rect width="648" height="438" fill="#f1f6f6"/><rect width="648" height="438" fill="url(#grid)"/>
-<g transform="translate(0 18)">
+<rect width="648" height="522" fill="#f1f6f6"/><rect width="648" height="522" fill="url(#grid)"/>
+<g transform="translate(0 18)" clip-path="url(#topPlan)">
 <path d="M24 153H623 M181 20V275" stroke="#8babb1" stroke-dasharray="9 5"/>
 <circle cx="181" cy="153" r="395" fill="none" stroke="#6b949c" stroke-width="1.2" stroke-dasharray="5 6"/>
+<circle cx="181" cy="153" r="85" fill="none" stroke="#488580" stroke-width="5" stroke-dasharray="8 4"/>
+<path d="M121 93L241 213M121 213L241 93" stroke="#488580" stroke-width="4" opacity=".8"/>
 <path d="M65 63L181 153 65 243" stroke="#344955" fill="none" stroke-width="11" stroke-linejoin="round"/>
 <path d="M65 63L181 153 65 243" stroke="#91a9ac" fill="none" stroke-width="3"/>
 <g fill="#1e3946" stroke="#526b75" stroke-width="2"><rect x="38" y="48" width="54" height="30" rx="6"/><rect x="38" y="228" width="54" height="30" rx="6"/></g>
@@ -35,24 +38,33 @@
 <circle cx="390" cy="92" r="6" fill="#f37031"/>
 <g stroke="#446978" stroke-width="1.3" fill="none"><path d="M181 31H576M181 24V119M576 24V94M181 240H390M390 157V247M231 266H576M231 191V273M576 214V273" stroke-width="1"/>
 <path d="M183 31H574M183 240H388M233 266H574" marker-start="url(#arr)" marker-end="url(#arr)"/>
-<path d="M390 79V52" marker-end="url(#arr)"/><path d="M65 82V96H122M304 178L318 205H482"/></g>
+<path d="M390 79V52" marker-end="url(#arr)"/><path d="M65 82V96H122M436 188L449 208H550"/></g>
 <g font-family="Arial,sans-serif" font-size="17" fill="#254654">
 <text x="380" y="23" text-anchor="middle" font-weight="bold">Raio de 395 mm</text>
 <text x="284" y="233" text-anchor="middle">209 mm</text><text x="403" y="258" text-anchor="middle">345 mm de asa</text>
 <text x="28" y="116">Baterias</text><text x="402" y="69">Empuxo</text>
-<text x="324" y="224">Corda de 57 a 107 mm</text>
+<text x="403" y="228">Corda 57–107 mm</text>
 </g></g>
 <path d="M0 312H648" stroke="#c2d4d7"/>
 <g transform="translate(55 352)">
+<path d="M-22 115H226" stroke="#81999f" stroke-width="2"/>
+<path d="M96 24L49 110M122 24L169 110" stroke="#274651" stroke-width="8"/>
+<path d="M96 24L49 110M122 24L169 110" stroke="#6d9296" stroke-width="2"/>
+<rect x="24" y="106" width="170" height="9" rx="4.5" fill="#23505b"/>
+<path d="M45 110.5H57 M103 110.5H115 M161 110.5H173" stroke="#fc7a31" stroke-width="9"/>
 <rect x="52" y="-10" width="148" height="20" fill="#8da5ab" rx="4"/>
 <rect x="69" y="-15" width="80" height="30" rx="10" fill="#243e49"/>
 <rect x="103" y="15" width="12" height="20" fill="#778b91"/>
+<rect x="89" y="20" width="40" height="8" rx="2" fill="#1e645f"/>
 <rect x="86" y="29" width="46" height="14" rx="3" fill="#e96526"/>
 <circle cx="109" cy="50" r="19" fill="#1f3640"/><circle cx="109" cy="50" r="11" fill="#218684" stroke="#dceff0" stroke-width="2"/>
 <path d="M0 0H60M0 50H86" stroke="#446978"/><path d="M17 2V48" stroke="#446978" marker-end="url(#arr)" marker-start="url(#arr)"/>
-<path d="M150 0H235 M130 36H235 M130 52L155 64H235" stroke="#446978" fill="none"/>
+<path d="M150 0H235 M130 36H235 M130 52L155 64H235 M174 110L202 98H235 M24 120V141 M194 120V141" stroke="#446978" fill="none"/>
+<path d="M26 132H192" stroke="#446978" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <g font-family="Arial,sans-serif" font-size="17" fill="#254654">
-<text x="25" y="32">50 mm</text><text x="246" y="5">Rotor superior · 100 g</text><text x="246" y="40">Junta de guinada contínua</text><text x="246" y="69">Módulo · 50 ou 109 g</text></g>
+<text x="25" y="32">50 mm</text><text x="246" y="5">Rotor e trem · 100 g</text><text x="246" y="40">Junta de guinada contínua</text><text x="246" y="69">Módulo · 50 ou 109 g</text>
+<text x="246" y="103" font-weight="bold">Aro de pouso · 4 g com as hastes</text>
+<text x="246" y="129">65 mm abaixo do centro da câmera</text><text x="109" y="155" text-anchor="middle">Ø 170 mm</text></g>
 </g></g>
 </svg>
 <div><div class="kicker">Candidato principal · 209 g</div>
@@ -60,13 +72,21 @@
 <p>O motor tangencial mantém a rotação. O servo varia o ângulo da asa em cada volta. A sustentação fica maior numa parte do ciclo e menor em outra. O momento resultante inclina a trajetória da ponta e cria aceleração horizontal. Para frear, o piloto inverte essa ação.</p>
 <p>O passo médio e a potência compensam a perda de sustentação vertical na inclinação. A fase do passo muda com a massa. Em curvas seguidas pela câmera, a velocidade respeita o limite de 2,7 m/s² de aceleração centrípeta solicitada.</p>
 <p><b>Área de 282,9 cm².</b> A asa começa a 50 mm do eixo. Incidência de 13,4° na raiz e 10,4° na ponta. Passo adicional de até ±8°. As baterias fazem o contrapeso a 116 mm atrás do eixo e a ±90 mm da linha central.</p>
-<p class="small">Estimativa de massa superior de 13,2 g de asa, 12 g de propulsão, 26 g de núcleo com servo e 48,8 g disponíveis para os dois conjuntos de baterias. Vista lateral esquemática.</p>
+<p class="small">Estimativa de 13,2 g de asa, 12 g de propulsão, 22 g de núcleo com servo, 4 g de trem e 48,8 g para as baterias. Vista lateral esquemática com o aro sem compressão.</p>
 </div></article>
+<article class="card"><div class="kicker">Do repouso até o pairado</div><h2>O que faz a asa sair do chão?</h2>
+<p>O contrapeso equilibra a asa em torno do eixo. O aro mantém o módulo suspenso enquanto a hélice acelera. O motor tangencial produz torque em relação ao centro. A inércia determina a rapidez com que a asa ganha rotação.</p>
+<p>A referência da hélice cresce suavemente por 1,8 s. A força do chão cai à medida que a sustentação aumenta. Quando o aro sobe com mais de 1 mm de folga, o piloto assume o controle da altura. A posição e a velocidade continuam sendo integradas durante toda a partida.</p>
+<p class="small">O aro usa metade dos 4 g e o conjunto das hastes e do colar usa a outra metade. O cálculo inclui a distribuição vertical dessa massa e a inércia transversal. O colar tem giro livre idealizado. A massa, o arrasto e o atrito ainda são estimativas.</p></article>
+<article class="card"><div class="kicker">Contato com o chão</div><h2>Por que usar um aro?</h2>
+<p>O aro oferece apoio em qualquer direção. Com o conjunto nivelado, os 209 g comprimem a suspensão em 4,9 mm. O centro de massa fica a 8,2 cm do chão. Se a aeronave inclina, a carga se concentra de um lado e cria um momento que tende a corrigir a inclinação.</p>
+<p>O modelo distribui uma rigidez total de 420 N/m e amortecimento de 10 N·s/m por 16 pontos. A força normal em cada ponto só empurra. O coeficiente de atrito é 0,48. No pouso, o piloto reduz a velocidade de descida e o freio do colar atua enquanto existe carga no aro.</p>
+<p class="small">A compressão máxima admitida é 18 mm. Se o curso acabar ou outra peça tocar o solo, a simulação para. O piso é plano e rígido. Ainda faltam água, flutuação, terreno irregular, deformação real do aro e efeito solo.</p></article>
 <article class="card"><div class="kicker">Junta rotacional</div><h2>O que a câmera realmente vê</h2>
 <p>A asa e o módulo compartilham o eixo da junta. A guinada é independente e contínua. O motor e o atrito aplicam torques iguais e opostos. A câmera interna, balanceada, tem mais dois eixos com inércia, atraso, torque limitado e batentes. O suporte aberto por baixo admite de −130° a +110° de elevação mecânica e ±65° de rolagem.</p>
-<p>A imagem é projetada da posição e orientação da lente. A mira pode atrasar e o horizonte pode inclinar. <b>Liberar giro</b> corta o torque ativo de guinada. A rolagem, a elevação e o piloto de voo continuam funcionando.</p>
+<p>Em <b>A bordo</b>, a imagem parte da posição e orientação da lente. A mira pode atrasar e o horizonte pode inclinar. <b>Liberar giro</b> corta o torque ativo de guinada. A rolagem, a elevação e o piloto de voo continuam funcionando.</p>
 <p>A hipótese é um acionamento sem escovas com sensor de ângulo, motor de 38 mN·m em bloqueio e 1.900 rpm sem carga. O conjunto inferior tem energia própria e comunicação sem cabo atravessando a junta. O raio de giração de 17 mm exige manter a massa perto do eixo.</p>
-<p class="small">Elevação comandada de −78° a +55°. A lente não simula desfoque, obturador, vibrações da estrutura ou obstrução pela própria aeronave.</p></article>
+<p class="small">Elevação comandada de −78° a +55°. O aro e as hastes podem aparecer na imagem. O visor desconsidera oclusão pela asa, desfoque, obturador e vibrações estruturais. A <b>3ª pessoa</b> usa um observador externo com horizonte nivelado.</p></article>
 <article class="card"><div class="kicker">Comparação de estabilidade</div><h2>Pairado com rajadas</h2>
 <p id="marathon"></p>
 <div id="enduranceTable"></div>
@@ -75,7 +95,7 @@
 <article class="card"><div class="kicker">Modelo físico</div><h2>De onde vêm as forças</h2>
 <p>O cálculo parte do equilíbrio de rotação, cone e potência. Em cada passo, 24 faixas da asa recebem o vento relativo local. A sustentação e o arrasto variam com o ângulo de ataque. A velocidade induzida uniforme responde com atraso de 90 ms. O estol e o fluxo reverso são aproximações.</p>
 <p>As forças e os momentos incluem o arrasto do núcleo e dos contrapesos, a reação da hélice, o efeito giroscópico e a aceleração do mecanismo de passo. A integração usa o ponto médio em 1 ms e orientação por matrizes de rotação. O piloto atualiza a 500 Hz e a posição, a 50 Hz.</p>
-<p>Na partida, uma guia ideal a 18 cm impõe a orientação até superar o peso em 5%. Se ainda houver apoio depois de 1,5 s, a referência de rotação sobe gradualmente. O contato do conjunto com o solo interrompe o voo. Árvores e prédios são referências visuais.</p>
+<p>O voo livre e o ensaio <b>Dois pousos</b> usam o trem. A campanha original de 37.233 registros preserva a geometria sem trem. Apenas as duas partidas na guia impõem a orientação a 18 cm até superar o peso em 5%. Árvores e prédios servem como referências visuais.</p>
 <p class="small">A massa e a geometria são conhecidas pelo piloto. Os ensaios perturbados mantêm no controlador os parâmetros aerodinâmicos e de resposta nominais. O estimador usa estados da simulação com atraso e ruído parciais. Ainda faltam a fusão de sensores reais, flexão da asa, vibrações, escoamento da hélice sobre a asa e efeito solo.</p></article>
 <article class="card"><div class="kicker">Auditoria numérica</div><h2>Como conferir os resultados</h2>
 <p id="methodCases"></p>

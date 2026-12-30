@@ -1,5 +1,6 @@
 const columns={
- alt:['Altura','m',3],xy:['Velocidade horizontal','m/s'],vs:['Velocidade vertical','m/s'],along:['Velocidade no rumo','m/s'],acc:['Aceleração no rumo','m/s²'],
+ alt:['Altura do centro de massa','m',3],gap:['Folga do aro','m',3],support:['Reação do solo','N'],compression:['Compressão do aro','mm'],spinTorque:['Torque resultante da asa','mN·m'],
+ xy:['Velocidade horizontal','m/s'],vs:['Velocidade vertical','m/s'],along:['Velocidade no rumo','m/s'],acc:['Aceleração no rumo','m/s²'],
  drift:['Distância à origem','m'],x:['Posição leste','m'],y:['Posição norte','m'],rpm:['Rotação da asa','rpm',0],prop:['Rotação da hélice','rpm',0],
  actuator:['Passo adicional','°'],hinge:['Torque de passo','mN·m'],slew:['Velocidade do passo','°/s'],lean:['Inclinação do eixo','°'],lift:['Força vertical','N'],motor:['Potência de propulsão','W'],total:['Potência total','W'],heading:['Azimute da lente','°'],elevation:['Elevação da lente','°'],
  mount:['Elevação mecânica','°'],error:['Erro de mira','°',3],roll:['Rolagem da câmera','°',3],camRate:['Giro axial do módulo','rpm'],torque:['Torque do motor da junta','mN·m'],
@@ -72,9 +73,14 @@ function drawHistory(){
  const key=$('quantity').value||'alt',info=columns[key]
  const end=Math.max(scenario?s.duration:10,s.t),start=scenario?0:Math.max(0,end-16)
  const data=historyData.slice(-Math.ceil((end-start)*100+2))
- mapPlot($('history'),[{data,key,color:key==='acc'?'#b54c10':colors[0]}],{start,end,hover:pointX,digits:info[2],unit:info[1],zero:['xy','error','acc','along','motor','drift'].includes(key),minSpan:['alt','drift','roll','error'].includes(key)?.02:.12,phases:[3,6,9].includes(scenario)})
+ const zero=['xy','error','acc','along','motor','drift','rpm','prop','gap','support','compression'].includes(key)
+ const minSpan=key==='rpm'||key==='prop'?50:['alt','drift','roll','error'].includes(key)?.02:.12
+ mapPlot($('history'),[{data,key,color:key==='acc'?'#b54c10':colors[0]}],{start,end,hover:pointX,digits:info[2],unit:info[1],zero,minSpan,phases:[3,6,9].includes(scenario)})
  const value=historyData.at(-1)[key]
  let hint=key==='acc'?'Δv em 250 ms, após média de 100 ms.':key==='along'?'Componente no rumo de referência.':key==='error'?'Ângulo entre a mira solicitada e a lente.':key==='alt'?'Altura do centro de massa.':''
+ if(key==='rpm'&&s.skid)hint='Asa · hélice a '+fmt(s.propRpm,0)+' rpm.'
+ if(key==='gap')hint='Distância mínima entre o aro e o solo.'
+ if(key==='support')hint='Apoio total nos 16 pontos do aro.'
  showValue('chartHint',fmt(value,info[2]??2)+' '+info[1]+' · '+(hint||'Mova o cursor para ler um instante.'))
 }
 const indicator=(key,val)=>'<div class="indicator">'+key+'<b>'+val+'</b></div>'
@@ -82,7 +88,16 @@ const entry=(name,x,unit,d=2)=>indicator(name,Number.isFinite(x)?fmt(x,d)+' '+un
 function updateLog(){
  let d=s.stats,body=[],tip=''
  const dash=[3,9,6].includes(scenario)
- if(scenario===19){
+ if(s.skid){
+  body=[entry('Folga do aro',s.gap*100,'cm',1),entry('Reação do solo',s.support,'N'),
+   entry('Último toque',s.touch>=0?s.impact:null,'m/s'),indicator('Pousos',fmt(d.landings,0))]
+  if(scenario===20)tip='Duas partidas do repouso e dois pousos. A câmera gira 90° em cada voo com o ajuste padrão.'
+  else if(s.stage==='parked')tip='Aro de '+fmt(s.skid*200,1)+' cm · compressão de '+fmt(s.compression*1e3,1)+' mm. Decole com I ou Decolar.'
+  else if(s.stage==='starting')tip='Rampa da hélice de '+fmt(trial.ramp,1)+' s. À medida que a asa ganha sustentação, o solo sustenta uma parte menor do peso.'
+  else if(s.stage==='braking')tip='A propulsão foi desligada. O freio do aro desacelera a asa até o repouso.'
+  else if(s.stage==='approach')tip='O piloto freia antes de descer. Use Arremeter ou I para voltar a subir.'
+  else tip='WASD ou controle esquerdo para voar. Use Pousar ou L para descer até o solo.'
+ }else if(scenario===19){
   body=[entry('Curso relativo',params.load?s.tilt/rad:null,'°',1),entry('Elevação da lente',params.load?s.pitch:null,'°',1),entry('Pico de mira',params.load?d.camMax:null,'°'),entry('Altura',s.pos[2],'m')]
   tip='Posição mecânica da lente relativa ao suporte. O comando de mira usa o horizonte como referência.'
  }else if(scenario===18){
@@ -111,19 +126,21 @@ function updateLog(){
   tip='Apoio a 18 cm. A potência sobe progressivamente após 1,5 s na guia. A liberação exige 105% do peso.'
  }else if(scenario===0){
   body=[entry('Massa total',s.mass*1000,'g',0),entry('Módulo inferior',params.load*1000,'g',0),entry('Raio da asa',params.radius*100,'cm',1),entry('Motor no pairado',s.hoverW,'W',1)]
-  tip='Meta de '+fmt(trial.goal,1)+' m/s na horizontal e '+fmt(verticalSpeed,2)+' m/s na vertical. '+(params.load?($('aimPad').offsetWidth?'Arraste o controle da direita para mirar.':'Setas para mirar.'):'Módulo ausente.')
+  tip='Você assumiu um ensaio sem trem de pouso. Reinicie o voo livre para carregar o modelo com aro.'
  }else{
   body=[entry('Distância à origem · máx.',d.dr,'m',3),entry(scenario===5||scenario===13?'Acima do alvo':'Desvio de altura',d.dz*100,'cm',1),entry('Erro RMS da lente',params.load?d.camRms:null,'°',3),entry('Inclinação máxima',d.worstLean,'°',1)]
   tip=scenario===14?'Vento de '+fmt(trial.wind,1)+' m/s entre 1 e 18 s, com rampas de 1 s.':scenario===2||scenario===10?'Vento de '+fmt(trial.wind,1)+' m/s e impulso de '+fmt(trial.burst)+' N durante a varredura.':scenario===5||scenario===13?'Apoio a 18 cm. Liberação com 105% do peso.':scenario===8?'A propulsão desliga após 1 s.':scenario===7?'A curva em oito usa dois comandos senoidais.':'O controle tenta manter a posição inicial.'
  }
  $('logBody').innerHTML=body.join('')
- showValue('windowTitle',names[scenario])
+ showValue('windowTitle',names[selectedFlight()])
  showValue('logHint',s.end?reason[s.end]+' em '+fmt(s.t,3)+' s.':tip)
 }
 function updateReadings(){
  const r=s.stats
  $('readings').innerHTML=[
- entry('Posição leste',s.pos[0],'m',3),entry('Posição norte',s.pos[1],'m',3),entry('Folga do solo',s.clearance*100,'cm',1),entry('Incidência adicional',s.flap,'°'),
+ entry('Posição leste',s.pos[0],'m',3),entry('Posição norte',s.pos[1],'m',3),entry('Folga da estrutura',s.clearance*100,'cm',1),entry('Incidência adicional',s.flap,'°'),
+ ...(s.skid?[entry('Primeira decolagem',r.liftOff>=0?r.liftOff:null,'s',3),entry('Compressão do aro',s.compression*1000,'mm',1),entry('Pico de apoio',r.peakLoad,'N'),entry('Toque mais rápido',s.touch>=0||r.landings?r.maxImpact:null,'m/s')]:[]),
+ entry('Torque resultante da asa',s.spinTorque,'mN·m',1),
  entry('Pico de torque do passo',r.maxHinge,'mN·m',1),entry('Pico de velocidade do passo',r.maxSlew,'°/s',0),
  entry('Maior giro na junta',r.spinMax,'rpm',0),entry('Menor altura livre',s.t>.2?r.minClearance*100:null,'cm',1),
  entry('Peso',s.mass*9.81,'N'),entry('Força vertical',s.vertical,'N'),entry('Empuxo tangencial',s.thrust,'N'),entry('Reação da junta',s.reaction,'N'),
@@ -138,11 +155,12 @@ function updateReadings(){
 }
 function initPlots(){
  $('quantity').innerHTML=Object.entries(columns).map(([k,[display,unit]])=>'<option value="'+k+'">'+display+' ('+unit+')</option>').join('')
+ $('quantity').value='rpm'
  $('quantity').onchange=drawHistory
  $('history').onpointermove=e=>{pointX=e.offsetX;drawHistory()}
  $('history').onpointerleave=()=>{pointX=null;drawHistory()}
  $('csv').onclick=()=>{
-  const keys=Object.keys(columns)
+  const keys=Object.keys(columns).filter(k=>!$('quantity').querySelector('option[value="'+k+'"]').disabled)
   let csv=['time_s;'+keys.map(k=>k+' ['+columns[k][1]+']').join(';'),...historyData.map(d=>[d.t,...keys.map(k=>d[k])].map(v=>fmt(v,6)).join(';'))].join('\n')
   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
   let a=document.createElement('a');a.href=url;a.download='samara-'+Math.round(s.mass*1000)+'g-'+scenario+'.csv';a.click()

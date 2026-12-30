@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 export_flags=()
-for func in __wasm_call_ctors paramsPtr trialPtr metricsPtr statePtr restart manual flyFree advance snapshot; do
+for func in __wasm_call_ctors paramsPtr trialPtr metricsPtr statePtr restart manual flyFree gearCommand advance snapshot; do
  export_flags+=("-Wl,--export=$func")
 done
 python3 fields.py

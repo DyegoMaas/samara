@@ -4,6 +4,7 @@
 struct Mission{
  Vec velocity,wind,push;
  double pan=0,elev=0;
+ bool depart=false,land=false;
  bool lock=true,assist=true,off=false,follow=false;
  double throttle=1;
  Vec command(const Params& p) const{
@@ -38,7 +39,7 @@ struct Pilot{
  Vec posBuffer[40],velBuffer[40];int navCursor=0;
  Vec iv,acc,anchor,lastCommand,linePoint;
  double filteredPan=0,capture=1,yawInt=0,vzInt=0,alt=1,holdTime=0,targetHeading=0,targetElevation=0;
- bool holding=true,vertical=true;
+ bool holding=true,vertical=true,brakingDescent=false;
  unsigned rng=31;
  double updateAt=0,navAt=0;
  Input command;
@@ -51,6 +52,7 @@ struct Pulse{
  Vec cam;
 };
 struct Simulation{
+ Gear gear;
  Geometry d;
  Trim t,ref;
  Geometry model;
@@ -67,9 +69,9 @@ inline Vec normal(const Geometry& d,const Trim& t,const Gains& k,const State& s)
  Vec h=momentum(d,s.r,spinVector(d,s.e));
  return s.B.global(h-k.offset*(s.r.w.z/t.state.r.w.z)).unit();
 }
-inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double dt=.001,unsigned seed=31){
+inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double dt=.001,unsigned seed=31,double skid=0){
  a={};
- a.d=geometry(p);a.t=trim(a.d);
+ a.d=geometry(p,skid);a.t=trim(a.d);
  a.model=a.d;a.ref=a.t;
  if(p.mismatch>.5){
   Params design;
@@ -77,7 +79,7 @@ inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double
   p.polar=design.polar;p.motorMs=design.motorMs;p.servoMs=design.servoMs;p.delay=design.delay;
   p.hingeOffset=design.hingeOffset;p.hingeMass=design.hingeMass;
   p.jointFriction=design.jointFriction;p.efficiency=design.efficiency;
-  a.model=geometry(p);a.ref=trim(a.model);
+  a.model=geometry(p,skid);a.ref=trim(a.model);
  }
  if(p.autoGains>.5&&p.mode!=0){
   double blend=bound((.109-p.load)/.059,0,1);
@@ -96,6 +98,7 @@ inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double
  }
  a.k=gains(a.model,a.ref);
  a.s=initial(a.d,a.t,ground,flat);
+ if(skid>0)a.gear.phase=GroundPhase::Flying;
  a.dt=dt;a.c.rng=seed;
  a.c.prevW=a.s.r.w;a.c.nav.normal=Z;a.c.nav.spin=a.ref.state.r.w.z;
  a.c.nav.position=a.s.pos;a.c.vi=a.ref.state.e.vi;
@@ -106,6 +109,35 @@ inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double
  for(auto& r:a.history)r={ground?0.:a.c.command.power,0,{}};
  a.in=a.c.command;a.o.air=a.t.flow;
  measure(a.d,a.s,a.in,a.o);
+}
+// Initialize rest only once. Later launches keep the current pose, time and motor state.
+inline void park(Simulation& a){
+ auto &gear=a.gear;
+ gear.phase=GroundPhase::Parked;
+ a.s.guide=false;
+ a.s.pos=Z*(gear.height(a.d)-a.d.m*g/gear.stiffness);
+ a.c.anchor=a.c.nav.position=a.s.pos;
+ for(auto& pos:a.c.posBuffer)pos=a.s.pos;
+ a.c.nav.spin=0;a.c.command.power=0;a.in=a.c.command;
+ a.o.air={};a.o.total=.75+(a.d.cfg.mode!=0?a.d.cfg.flapPower:0)+(a.d.K>0?a.d.cfg.camPower:0);
+ gear.support=gear.contact(a.d,a.s.B,a.s.r,a.s.pos,a.s.vel);
+ a.o.reaction=a.d.cfg.load*g;
+}
+inline void depart(Simulation& a){
+ auto& h=a.gear;
+ if(h.phase==GroundPhase::Parked){
+  h.change(GroundPhase::Starting,a.s.t);
+  h.liftOff=-1;h.touch=-1;h.impact=0;
+  a.c.iv={};a.c.vzInt=0;a.c.capture=1;a.c.holding=true;a.c.brakingDescent=false;
+  a.c.vi=a.ref.state.e.vi;
+ }else if(h.phase==GroundPhase::Approach)h.change(GroundPhase::Flying,a.s.t);
+ else return;
+ a.c.anchor=a.s.pos;a.c.vertical=true;a.c.alt=max2(1,a.s.pos.z);
+}
+inline void land(Simulation& a){
+ auto& h=a.gear;
+ if(h.phase==GroundPhase::Flying)h.change(GroundPhase::Approach,a.s.t);
+ else if(h.phase==GroundPhase::Starting)h.change(GroundPhase::Braking,a.s.t);
 }
 inline Vec noise(unsigned& n){return {randomSigned(n),randomSigned(n),randomSigned(n)};}
 inline void guidance(Simulation& a,const Mission& m){
@@ -167,12 +199,32 @@ inline void guidance(Simulation& a,const Mission& m){
  c.gimbal=direct;
  double omega0=t.state.e.omega[0];
  cmd.power=omega0*m.throttle;cmd.flap=t.state.e.flap;
- if(!m.assist||m.off)return;
+ const auto &gear=a.gear;
+ if(gear.stopped()){
+  cmd.power=0;
+  if(gear.phase==GroundPhase::Braking){
+   const double blend=bound((s.r.w.z-2)/10,0,1);
+   cmd.flap+=(-p.travel*rad-cmd.flap)*blend;
+  }
+  return;
+ }
+ if(gear.phase==GroundPhase::Starting){
+  double u=bound((s.t-gear.changed)/gear.ramp,0,1);
+  c.alt=1;nav.spin=s.r.w.z;
+  cmd.power=omega0*1.22*u*u*(3-2*u);
+  return;
+ }
+ const bool landing=gear.phase==GroundPhase::Approach;
+ if((!m.assist&&!landing)||m.off)return;
  if(s.guide){
   c.alt=1;c.nav.spin=s.r.w.z;c.nav.velocity={};
   cmd.power=omega0*min2(1.5,1.12+p.launchRamp*max2(0,s.t-1.5));return;
  }
  Vec desired=m.command(p).plane();
+ const double height=gear.gap(d,s.B,s.pos);
+ c.brakingDescent=gear.enabled()&&m.velocity.z<-.01&&(c.brakingDescent||height<.35);
+ const bool brakeForTouchdown=landing||c.brakingDescent;
+ if(gear.enabled())desired*=brakeForTouchdown?0:bound((height-.06)/.18,0,1);
  if(desired.norm2()>.0001){
   if((desired-c.lastCommand).norm2()>1e-10||c.holding)c.linePoint=nav.position;
   c.lastCommand=desired;c.holding=false;c.holdTime=0;
@@ -194,10 +246,17 @@ inline void guidance(Simulation& a,const Mission& m){
  Vec lateral=(c.acc/g).limit(sin(p.tiltMax*rad));
  c.desiredAxis=lateral+Z*root(max2(.1,1-lateral.norm2()));
  Vec dn=(c.desiredAxis-nav.normal)*p.kAtt;
- double vz=m.velocity.z;
+ double vz=landing?-.8:m.velocity.z;
  if(mag(vz)>.01)c.vertical=false;
  else if(!c.vertical){c.alt=max2(.08,nav.position.z+nav.velocity.z*.18);c.vertical=true;}
  if(c.vertical)vz=clip((c.alt-nav.position.z)*p.heightK,.95);
+ if(gear.enabled()){
+  double climb=.23+1.25*(s.t-gear.liftOff);
+  if(gear.liftOff>=0)vz=min2(vz,climb);
+  double descent=.14+1.55*max2(0,height);
+  if(brakeForTouchdown&&nav.velocity.plane().norm()>.35)descent=0;
+  vz=max2(vz,-descent);
+ }
  double ez=vz-nav.velocity.z;
  c.vzInt=clip(c.vzInt+ez*p.ii*dt,.26);
  double lean=1-bound(nav.normal.z,.6,1.);
@@ -230,6 +289,8 @@ inline void step(Simulation& a,const Mission& m){
  if(a.s.end)return;
  auto& c=a.c;
  double dt=a.dt;
+ if(m.depart)depart(a);
+ if(m.land)land(a);
  c.targetHeading=wrap(c.targetHeading+m.pan*dt);
  c.targetElevation=bound(c.targetElevation+m.elev*dt,-78*rad,55*rad);
  if(a.s.t>=c.updateAt-1e-9){guidance(a,m);c.updateAt+=.002;}
@@ -238,6 +299,8 @@ inline void step(Simulation& a,const Mission& m){
  auto delayed=a.history[(a.cursor-lag+32)%32];
  a.cursor=(a.cursor+1)%32;
  a.in=c.command;a.in.power=delayed.power;a.in.flap=delayed.flap;a.in.wind=m.wind;a.in.push=m.push;
- stepPlant(a.d,a.t,a.s,a.in,delayed.cam,dt,a.o);
+ double incoming=a.s.vel.z;
+ stepPlant(a.d,a.t,a.s,a.in,delayed.cam,dt,a.o,a.gear);
+ a.gear.observe(a.d,a.s,incoming);
  measure(a.d,a.s,a.in,a.o);
 }

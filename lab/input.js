@@ -58,10 +58,12 @@ function bindInput(){
   if(currentTab!=='voo'||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return
   if(e.code==='Escape'){enlarge(false);return}
   if(e.target.matches('select,input')&&e.code.startsWith('Arrow')&&e.target.matches(':focus-visible'))return
-  if(available.has(e.code)||['Space','KeyR'].includes(e.code))e.preventDefault()
+  if(available.has(e.code)||['Space','KeyR','KeyV','KeyL'].includes(e.code))e.preventDefault()
   if(e.repeat)return
   if(e.code==='Space')playPause()
   else if(e.code==='KeyR')resetFlight()
+  else if(e.code==='KeyL')landingAction()
+  else if(e.code==='KeyV'){setPerspective(!external);refresh(true)}
   else if(available.has(e.code))press(e.code,e.code)
  })
  window.addEventListener('keyup',e=>{held.delete(e.code);if(currentTab==='voo')keyStatus()})
@@ -77,6 +79,10 @@ function bindInput(){
  $('minus').onclick=()=>magnify(1/1.22)
  $('plus').onclick=()=>magnify(1.22)
  $('expand').onclick=()=>enlarge(!document.body.classList.contains('enlarged'))
+ $('outside').onclick=()=>{setPerspective(true);refresh(true)}
+ $('onboard').onclick=()=>{setPerspective(false);refresh(true)}
+ $('reference').onchange=()=>refresh(true)
+ $('rate').onchange=()=>refresh(true)
  $('lock').onclick=()=>{
   releaseAim()
   const was=scenario?s.locked:locked
@@ -85,8 +91,14 @@ function bindInput(){
  $('north').onclick=()=>{releaseAim();if(beginManual()){home=true;locked=true;refresh(true)}}
  $('gust').onclick=()=>{if(beginManual()){gustAt=s.t;refresh(true)}}
  $('play').onclick=playPause
+ $('land').onclick=landingAction
  $('reset').onclick=()=>resetFlight(false)
- $('step').onclick=()=>{playing=false;releaseControls();if(s.end||done)resetFlight();advance(10);refresh(true)}
+ $('step').onclick=()=>{
+  playing=false;releaseControls()
+  if(s.end||done)resetFlight()
+  if(!scenario&&s.stage==='parked')startRotor()
+  advance(10);refresh(true)
+ }
  $('seek').oninput=e=>{
   const n=Math.round(Number(e.target.value)*1000)
   playing=false;releaseControls()
@@ -104,9 +116,11 @@ function bindInput(){
   }else setupFlight(weight,b.dataset.profile,scenario)
  }
  $('scenario').onchange=e=>{
-  scenario=Number(e.target.value);e.target.blur()
+  airStart=e.target.value==='air'
+  scenario=airStart?0:Number(e.target.value);e.target.blur()
   eventName=''
-  $('quantity').value=({2:'drift',3:'along',6:'vs',7:'xy',9:'along',12:'camRate',14:'drift',15:'error',16:'along',17:'xy',18:'elevation',19:'mount'})[scenario]||'alt'
+  $('quantity').value=({0:airStart?'alt':'rpm',2:'drift',3:'along',6:'vs',7:'xy',9:'along',12:'camRate',14:'drift',15:'error',16:'along',17:'xy',18:'elevation',19:'mount',20:'gap'})[scenario]||'alt'
+  if(replayingGround)return setupFlight(weight,profile,scenario)
   resetFlight()
  }
  for(const sel of document.querySelectorAll('#voo select'))sel.addEventListener('change',e=>e.target.blur())
