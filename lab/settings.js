@@ -82,7 +82,6 @@ function buildDrawer(){
  $('settings').onsubmit=e=>{
   e.preventDefault()
   const original=params.mode
-  const previous={...params}
   for(const [,items] of menus)for(const [k,,,,,,factor=1] of items){
    const el=$('opt-'+k)
    if(el.dataset.touched!=='1')continue
@@ -97,8 +96,6 @@ function buildDrawer(){
    else if(original===0)params.ki=preset(weight,profile).ki
   }
   custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||!assist||custom
-  if(!params.load)$('reference').value='north'
-  else if(!previous.load)$('reference').value='camera'
   eventName='';activeFlight=null
   $('drawer').close();resetFlight()
  }

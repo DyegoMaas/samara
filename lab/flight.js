@@ -10,6 +10,13 @@ const down=key=>+[...held.values()].includes(key)
 const names=Object.fromEntries([...$('scenario').options].map(o=>[o.value,o.text]))
 const showValue=(id,value)=>$(id).textContent=value
 const writeMetric=(id,value,unit,d=2)=>$(id).innerHTML=fmt(value,d)+' <small>'+unit+'</small>'
+let preferredReference='camera'
+function updateReference(hasCamera){
+ const selector=$('reference')
+ if(!selector.disabled)preferredReference=selector.value
+ selector.value=hasCamera?preferredReference:'north'
+ selector.disabled=!hasCamera
+}
 function resetFlight(running=false){
  playing=false;releaseControls();lastTime=performance.now();carry=ticks=0;nextSample=10;home=false;gustAt=-1
  done=false;locked=true
@@ -31,7 +38,7 @@ function resetFlight(running=false){
  $('expand').disabled=$('lock').disabled=$('north').disabled=!params.load
  $('movePad').disabled=!assist||s.end>=10
  $('aimPad').disabled=!params.load||s.end>=10
- $('reference').disabled=!params.load
+ updateReference(params.load>0)
  for(const el of controls)el.disabled=el.dataset.key.startsWith('Arrow')?!params.load:!assist
  for(const b of document.querySelectorAll('[data-weight]'))b.classList.toggle('on',!custom&&+b.dataset.weight===weight)
  for(const b of document.querySelectorAll('[data-profile]'))b.classList.toggle('on',profile===b.dataset.profile)
