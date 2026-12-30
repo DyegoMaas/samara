@@ -21,7 +21,7 @@ Durante um ensaio, tocar em um disco assume o voo manual. O controle da câmera 
 1. Em 209 g e controle normal, rode “Manobra completa”. Observe a lente girar enquanto o piloto segue para norte, enfrenta vento e freia. Selecione o gráfico de erro da câmera.
 2. Rode “Guinada livre em manobra”. O motor de guinada fica sem torque de 1 a 4 s. A junta ainda tem atrito e transmite reação. Elevação, rolagem e controle de voo continuam ativos. O tempo de recuperação exige mira e horizonte dentro de 1° por 0,5 s consecutivo.
 3. Em “Arrancada e freada”, compare os perfis na aba Ensaios com a mesma velocidade. Em “Inversão de rumo”, o comando muda diretamente para o sentido contrário aos 4 s. O tempo até cruzar zero difere do tempo até permanecer parado.
-4. No voo livre, use WASD, I/K e as setas. Na referência Câmera, W segue o azimute comandado com a guinada ativa e o azimute real com a guinada livre. No modo Norte, W segue +Y e D segue +X. O botão Campo mostra o percurso visto de cima.
+4. No voo livre, use WASD, I/K e as setas. Na referência Câmera, W segue o azimute comandado com a guinada ativa e o azimute real com a guinada livre. No modo Norte, W segue +Y e D segue +X. O botão Campo mostra o percurso visto de cima. Ao assumir um ensaio, o piloto cancela as forças programadas e preserva o movimento que a aeronave já adquiriu.
 5. Consulte as células de velocidade e de geometria. Em “Onde o controle falhou”, reproduza a falta de torque no passo, a falta de velocidade na junta e o maior desvio lateral em um caso extremo.
 
 ## Candidato selecionado

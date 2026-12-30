@@ -40,7 +40,8 @@ void manual(double x,double y,double z,double pan,double elevation,int lock,int 
  mission.throttle=throttle;mission.wind={windX,windY,0};mission.off=cut;
 }
 void flyFree(){
- trial.scenario=0;
+ trial.scenario=Free;
+ mission={};
 }
 void advance(int count){
  for(int i=0;i<count&&!sim.s.end;i++){
