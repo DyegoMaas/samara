@@ -1,0 +1,576 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sâmara · Laboratório de voo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192d3a;font:14px 'Segoe UI',sans-serif}main{max-width:1500px;margin:auto}header,.row,nav,footer{display:flex;align-items:center;gap:9px}header{padding:17px 20px;background:#152934;color:#fff}header strong{font-size:21px;letter-spacing:3px}header span{color:#bbced6;border-left:1px solid #52616b;padding-left:14px;margin-left:5px}.push{margin-left:auto}button,select{cursor:pointer;border:1px solid #ced8dc;background:white;color:#203643;border-radius:7px;padding:9px 12px;font:600 13px inherit;font-family:inherit;font-weight:600}button:hover,select:hover{border-color:#008884}button.on,.primary{background:#086e70;color:white;border-color:#086e70}header button{background:transparent;border-color:#48606a;color:white}article{display:grid;grid-template-columns:minmax(0,1fr) 310px}section{min-width:0;background:white}aside{padding:22px;background:#f9fbfb;border-left:1px solid #d5dfe1}h2{font-size:17px;margin:0}h3,small,.mono,output{font:600 11px ui-monospace,monospace;letter-spacing:1px}h3,small{color:#506873;text-transform:uppercase}h3{margin:23px 0 12px}#stage{position:relative;background:radial-gradient(ellipse at 54% 38%,#fbfdfd,#dbe6eb);overflow:hidden}canvas{display:block;width:100%}#view{height:clamp(410px,43vw,670px);touch-action:none;cursor:grab}#view:active{cursor:grabbing}.overlay{position:absolute;left:18px;right:18px;pointer-events:none;flex-wrap:wrap}.overlay>*{pointer-events:auto}.top{top:16px}.bottom{bottom:15px}.badge{background:#ffffffdd;padding:8px 10px;border-radius:5px;font:600 12px monospace}.overlay button{padding:7px 9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.hint{font-size:12px;color:#536976}nav{padding:12px 16px;border-block:1px solid #d5dfe1;flex-wrap:wrap}#play{min-width:101px}#time{font:14px monospace}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0}.metrics div{padding:0 18px;border-right:1px solid #dce4e6}.metrics div:last-child{border:0}.metrics b{display:block;margin-top:6px;font:600 23px monospace;letter-spacing:-1px}.metrics span{font:12px monospace;color:#62757c}[hidden]{display:none!important}label{display:block;margin:16px 0 0;font-weight:500}output{float:right;font-size:13px;letter-spacing:0;color:#006a6b}input[type=range]{width:100%;margin:11px 0 0;accent-color:#087a79;cursor:pointer;height:15px}aside button,aside select{width:100%}aside .row{margin:9px 0}hr{border:0;border-top:1px solid #d5dfe1;margin:20px 0}p{line-height:1.5;color:#455d68;font-size:13px}#graph{height:118px}.plot{padding:0 18px 14px}footer{padding:12px 18px;background:#edf3f4;font:12px monospace;flex-wrap:wrap}dialog{max-width:min(520px,94%);border:0;border-radius:12px;padding:24px;color:#192d3a}dialog::backdrop{background:#10243088}#note{min-height:40px}#reset{width:auto;font-size:12px;padding:6px 9px}
+@media(max-width:980px){article{display:block}aside{border:0;border-top:1px solid #d5dfe1}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.metrics div{padding:0 10px}#view{height:410px}}
+@media(max-width:540px){header span,.hint{display:none}header{padding:12px}header strong{font-size:17px}.metrics{grid-template-columns:1fr 1fr;gap:14px}.metrics div{padding-left:16px}.metrics b{font-size:20px}#view{height:340px}.overlay{left:9px;right:9px;gap:5px}nav{gap:6px;padding:10px}button,select{font-size:12px;padding:9px}aside{padding:16px}.controls{display:block}.badge{font-size:11px}.bottom{bottom:8px}.top{top:9px}#time{font-size:12px}}
+#pilot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#edf3f4}#pilot button{touch-action:none;user-select:none;padding:9px;min-width:39px}#readout{font:12px monospace;margin-left:auto}#pilot button.on{background:#086e70;color:white}
+@media(max-width:540px){#pilot{padding:8px;gap:4px}#pilot button{padding:8px 5px}#readout{margin:auto}}
+#fpv{height:165px;border-radius:8px;background:#173445}#camPanel{padding:12px 16px;background:#152934;color:white;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}#camPanel[hidden]{display:none}#camPanel p{color:#c8dce3;margin:6px 0}#camStats{font:13px/1.6 monospace}#camPanel button.on{background:#097d73}summary{cursor:pointer;font-weight:600;margin:14px 0}#mount{margin-top:8px}#camPanel button{margin:3px 0} @media(max-width:600px){#camPanel{grid-template-columns:1fr;gap:8px}#fpv{height:140px}}
+#camPanel{grid-template-columns:minmax(0,1.65fr) minmax(205px,1fr)}#fpv{height:auto;aspect-ratio:16/10}#camPanel.big{position:fixed;inset:0;z-index:10;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;overflow:auto}#camPanel.big canvas{height:100%;aspect-ratio:auto}#camPanel.big>div{text-align:center}#camPanel.big p{display:inline-block;margin:5px 14px}#camPanel.big #pad{display:inline-flex}#pad{display:flex;gap:4px;flex-wrap:wrap}#pad button{touch-action:none;user-select:none;font-size:18px;min-width:42px}#camPanel button{padding:8px}#camPanel.big #pad{vertical-align:middle}#camPanel.big canvas{min-height:140px}
+@media(max-width:660px){#camPanel{grid-template-columns:1fr;gap:8px}#camPanel.big{grid-template-rows:auto auto;align-content:center}#camPanel.big canvas{height:auto;aspect-ratio:1.2}.top button{font-size:11px;padding:6px}.top{gap:3px}}
+#hinge{font:12px/1.7 monospace;color:#086e70;white-space:pre-line}#hinge:not(:empty){border-left:3px solid #138888;padding-left:10px}
+</style>
+<main><header><svg width="34" height="30" viewBox="0 0 34 30"><path d="M4 18Q12 19 22 6Q26 1 33 2Q26 18 10 23" fill="#ff8640"/><circle cx="6" cy="22" r="5" fill="none" stroke="white" stroke-width="2"/></svg><strong>SÂMARA</strong><span>Laboratório de voo</span><button class="push" onclick="document.querySelector('dialog').showModal()">Sobre o modelo</button></header>
+<article><section><div id="stage"><canvas id="view"></canvas>
+<div class="row overlay top"><span class="badge" id="status"></span><button class="push" id="orbit">Perspectiva</button><button id="top">Topo</button><button id="side">Lado</button><button id="field">Campo</button></div>
+<div class="row overlay bottom"><button id="forces" class="on">Vetores</button><button id="trail">Trajetória</button><span class="push hint">Arraste para girar</span><button id="minus" class="push" aria-label="Afastar">−</button><button id="plus" aria-label="Aproximar">+</button></div></div>
+<nav><button class="primary" id="play">▶ Iniciar</button><button id="step" title="Avançar 10 ms">+10 ms</button><button id="restart" title="Reiniciar ensaio">↺</button><span id="time"></span><select id="speed" class="push" aria-label="Velocidade"><option value=".02">0,02×</option><option value=".1">0,1×</option><option value=".5">0,5×</option><option value="1" selected>1×</option></select></nav><div id="pilot"><button data-key="a">A ←</button><button data-key="w">W ↑</button><button data-key="s">S ↓</button><button data-key="d">D →</button><button data-key="i">I subir</button><button data-key="k">K descer</button><span id="readout"></span></div>
+<div id="camPanel"><canvas id="fpv"></canvas><div><b>Câmera · campo de voo</b><p id="camStats"></p><div id="pad"><button data-look="ArrowLeft" aria-label="Olhar à esquerda">←</button><button data-look="ArrowUp" aria-label="Olhar acima">↑</button><button data-look="ArrowDown" aria-label="Olhar abaixo">↓</button><button data-look="ArrowRight" aria-label="Olhar à direita">→</button></div><button id="expand">Ampliar</button> <button id="lock">Estabilizar</button> <button id="center">Mirar norte</button></div></div><div class="metrics" id="metrics"></div><div class="plot"><div class="row"><small>Histórico</small><select id="channel" class="push"><option>Altura (m)</option><option>Rotação (rpm)</option><option>Inclinação do eixo (°)</option><option>Força vertical (N)</option><option>Deslocamento lateral (m)</option><option>Giro relativo (rpm)</option><option>Força na junta (N)</option><option>Torque na junta (mN·m)</option><option>Inclinação da junta (°)</option></select></div><canvas id="graph"></canvas></div>
+<footer id="details"></footer></section>
+<aside><div class="row"><h2>Ensaio de voo</h2><button id="reset" class="push">Padrão</button></div>
+<h3>Condição inicial</h3><div class="row"><button id="hover">Pairado</button><button id="ground">Do solo</button></div><label id="launch" hidden><input type="checkbox" id="flat"> Liberar com a asa nivelada</label><p id="note"></p>
+<h3>Módulo inferior</h3><select id="mount" aria-label="Módulo inferior"><option value="30">CADDX GM2 · 30 g</option><option value="46">CADDX GM3 · 46 g</option><option value="95">SIYI A8 mini · 95 g</option><option value="custom">Personalizado</option><option value="none">Sem módulo</option></select><p id="budget"></p><div id="hinge"></div><details><summary>Reproduzir ensaio de 209 g</summary><p>Rotor de 100 g, módulo de 109 g, distância de 5 cm. Cada botão reinicia em pairado e começa o voo a 0,1×.</p><div class="row"><button id="activeRun">Estabilizado</button><button id="freeRun">Giro livre</button></div></details><details id="mountOptions"><summary>Ajustar módulo e junta</summary><div id="camControls"></div><p>Trocar o módulo, a massa ou a distância reinicia o ensaio. A distância máxima depende da geometria e das massas para preservar o cálculo de pairado. Atrito e torque podem variar em voo.</p></details><h3>Propulsão</h3><div id="motor"></div><div class="row"><button id="cut">Cortar motor</button><button id="gust">Rajada →</button></div><hr>
+<div class="row"><h2>Monocóptero</h2></div><label for="shape">Perfil em planta</label><div class="row"><select id="shape"><option value="1">Sâmara · ponta larga</option><option value="0">Retangular</option></select></div><div id="geometry" class="controls"></div>
+<p id="target"></p><button id="balance" class="primary">Recalcular pairado</button></aside></article>
+<dialog id="dialogHelp"><button style="float:right" onclick="this.parentElement.close()">Fechar</button><h2>Modelo experimental</h2><p>A asa, o motor e o contrapeso giram juntos. A hélice empurra na direção tangencial. A asa gera sustentação fora do centro de massa, provocando um momento que muda de direção a cada volta.</p>
+<p>Dois corpos rígidos ligados por uma junta revoluta têm sete graus de liberdade. Sem módulo, são seis. A junta impede separação e inclinação relativa, mas permite giro contínuo no eixo comum. São 32 faixas de asa, ar a 1,2 kg/m³, Cℓ = 4,5α limitado a ±1 e Cd = 0,035 + 0,06 Cℓ². O fluxo induzido vem do equilíbrio ideal do disco em pairado e varia proporcionalmente à rotação. A área se mantém ao trocar o formato da asa.</p>
+<p>Pairado busca equilíbrio de forças verticais e momentos com o eixo de giro vertical. O botão recalcula rotação, conicidade e empuxo, recoloca a aeronave a 1 m e pausa. As setas apontam a câmera e ativam o controle de guinada. A elevação é idealizada entre −89° e +65°. Campo mostra a abertura horizontal com norte para cima. O cenário é visual, sem colisões. WASD segue o ângulo da vista externa, independente da câmera de bordo. I e K controlam a velocidade vertical. O arco laranja indica a fase de maior empuxo. O mapa mostra os últimos 10 s de trajetória. A assistência modula o empuxo com a fase da asa e freia ao soltar. Não mantém posição. Ajustar o empuxo manualmente desativa a assistência. A inclinação mede o eixo de rotação em relação à vertical. A câmera acompanha o centro de massa. A grade é uma referência móvel, não representa o chão. A velocidade da hélice é ilustrativa.</p>
+<p>Do solo usa uma guia ideal que mantém a conicidade de equilíbrio (ou a asa nivelada, se selecionado) até a sustentação superar o peso em 5%. A rajada aplica 0,12 N laterais por 0,35 s, 2 cm acima do centro. Ao retornar ao solo, o ensaio termina.</p>
+<p>O módulo tem um grau de liberdade independente em guinada. A junta contínua é hipotética e externa ao gimbal. A rotação relativa gera atrito viscoso. O controlador proporcional e derivativo limita o torque e a reação atua no rotor. A câmera virtual aponta para +Y no norte e supõe correção perfeita de inclinação e rolagem, mesmo com a guinada livre.</p>
+<p>A posição acompanha o centro de massa conjunto. O empuxo e o arrasto da asa atuam no rotor superior, com momento em torno desse centro. As inércias transversais incluem os dois corpos e seus deslocamentos. Cada corpo tem momento angular axial próprio. A junta transmite torques opostos de atrito e motor. A força indicada é o módulo da reação no corpo inferior em voo, sem arrasto linear próprio. O módulo é axissimétrico, com raios de giração estimados em 16 mm nos eixos transversais e 20 mm no axial. A rotação em rpm do módulo é a componente axial, não a derivada do azimute. Sem pêndulo articulado, saturação elétrica ou limites reais dos motores. As opções comerciais comparam massas, sem emular o firmware. A altura é a folga de voo idealizada.</p>
+<p>Inércias estimadas, empuxo prescrito, amortecimento angular e arrasto simplificados. Sem flexão, esteira transiente, escoamento reverso confiável, colisões de ponta ou curva real do motor. Quedas e grandes inclinações são qualitativas. O desenho é ilustrativo. Este protótipo não valida estabilidade ou segurança de voo.</p></dialog></main>
+<script>
+const $=id=>document.getElementById(id),{sin,cos,hypot,PI,atan2,sqrt}=Math,rad=PI/180
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),unit=a=>mul(a,1/(hypot(...a)||1)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u]
+const Z=[0,0,1],zero=[0,0,0],world=(B,v)=>B.reduce((s,b,i)=>add(s,b,v[i]),zero)
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',')
+function chord(p,x){return .08*(1+p.shape*(x-.5))}
+function loads(p,w,v){
+ let L=0,D=0,M=0,Q=0,dr=(p.R-.05)/32
+ for(let i=0;i<32;i++){
+  let x=(i+.5)/32,r=.05+(i+.5)*dr,u=w[2]*r,h=v-w[1]*r+p.inflow*Math.abs(w[2]),a=atan2(h,Math.max(.0001,u)),cl=clamp(4.5*(p.pitch-a),-1,1),cd=.035+.06*cl*cl
+  let k=.6*(u*u+h*h)*dr*chord(p,x),l=k*(cl*cos(a)-cd*sin(a)),d=k*(cd*cos(a)+cl*sin(a))
+  L+=l;D+=d;M+=l*r;Q+=d*r
+ }
+ return {L,D,M,Q}
+}
+function design(mass,radius,pitch,shape,payload,gap){
+ let m=mass/1000,R=radius/100,I=m*R*R*.18,p={m,R,pitch:pitch*rad,shape,I:[I*.13,I,I*1.08],arm:.46*R,inflow:0}
+ const total=m+payload,upper=gap*payload/total,lower=gap*m/total
+ const moduleI=[payload*.016**2,payload*.016**2,payload*.02**2]
+ const shift=m*upper**2+payload*lower**2
+ Object.assign(p,{rotorI:p.I,moduleI,upper,lower,m:total,payload,gap,inertia:moduleI[2],
+  I:p.I.map((v,i)=>i===2?v:v+shift+moduleI[i])})
+ let lo=0,hi=.2
+ for(let i=0;i<36;i++){
+  p.inflow=(lo+hi)/2
+  if(loads(p,Z,0).L>2*1.2*PI*R*R*p.inflow**2)lo=p.inflow;else hi=p.inflow
+ }
+ return trim(p)
+}
+// The hinge shares transverse rates. Only the axial momenta rotate independently.
+function rates(p,[a,b,c,q],[tx,ty,tz],joint,air){
+ const [A,H,J]=p.I,hz=J*c+p.inertia*q
+ return [(tx+b*(H*c-hz))/A,(ty+a*(hz-A*c))/H,
+  (tz-joint+(A-H)*a*b)/J,p.payload?(joint+air)/p.inertia:0]
+}
+function trim(p){
+ const {L,M}=loads(p,Z,0),[A,H,J]=p.I
+ const seed=[M/(J-A),0,sqrt(p.m*9.81/L)]
+ function evaluate([u,v,c]){
+  const w=[u*c,v*c,c],n=unit(w),q=c-hypot(...w)
+  const {L,D,M,Q}=loads(p,w,0)
+  const thrust=(Q+(H-A)*w[0]*w[1])/p.arm
+  const [x,y]=rates(p,[...w,q],[-p.upper*(thrust-D),-M-4*H*w[1],p.arm*thrust-Q],0,0)
+  return {w,thrust,n,q,residual:[x,y,L*n[2]+(thrust-D)*n[1]-p.m*9.81]}
+ }
+ let guess=seed
+ for(let i=0;i<16;i++){
+  const r=evaluate(guess).residual
+  if(hypot(...r)<1e-8)break
+  const [x,y,z]=[0,1,2].map(j=>{
+   const g=guess.slice();g[j]+=1e-6
+   return mul(add(evaluate(g).residual,r,-1),1e6)
+  })
+  const det=dot(x,cross(y,z))
+  if(Math.abs(det)<1e-12)break
+  const change=[dot(r,cross(y,z)),dot(r,cross(z,x)),dot(r,cross(x,y))]
+  guess=add(guess,change,-1/det)
+  if(!(guess[2]>0)||hypot(guess[0],guess[1])>.7)break
+ }
+ let result=evaluate(guess)
+ const balanced=hypot(...result.residual)<1e-6&&result.thrust>0&&guess[2]>0
+ if(!balanced)result=evaluate(seed)
+ return {...p,...result,balanced,spin:result.w[2],rpm:hypot(...result.w)*30/PI}
+}
+function start(p,ground,flat=false){
+ const n=ground&&flat?Z:p.n,right=unit(cross([0,1,0],n)),front=cross(n,right)
+ const B=n.map((v,i)=>[right[i],front[i],v])
+ return {B,w:ground?zero:p.w,rate:ground?0:p.q,phase:0,heading:0,drive:0,joint:0,reaction:0,
+  v:zero,pos:[0,0,ground?0:1],guide:ground,flat:ground&&flat,t:0,wind:0}
+}
+function advance(s,p,T,dt){
+ const {B,w,v}=s,[x,y,z]=B,axial=dot(v,z),gust=s.wind>0?.12:0
+ const windMoment=cross(mul(Z,.02),[gust,0,0]),external=B.map(e=>dot(e,windMoment))
+ const error=atan2(sin(aim-s.heading),cos(aim-s.heading))
+ s.drive=locked?clamp(p.inertia*(625*error-42*s.rate),-limit,limit):0
+ function derivative(state){
+  const [a,b,c,q]=state,{L,D,M,Q}=loads(p,state,axial)
+  const joint=p.payload?friction*(c-q)+s.drive:0
+  const torque=[external[0]-p.upper*(T-D),external[1]-M-4*p.I[1]*b,external[2]+T*p.arm-Q]
+  const dw=rates(p,state,torque,joint,-.000002*q)
+  if(s.guide){dw[0]=s.flat?0:dw[2]*p.w[0]/p.spin;dw[1]=s.flat?0:dw[2]*p.w[1]/p.spin}
+  return {dw,L,D,joint}
+ }
+ const state=[...w,s.rate],k1=derivative(state).dw
+ const mid=add(state,k1,dt/2),{dw:k2,L,D,joint}=derivative(mid)
+ const stage3=add(state,k2,dt/2),k3=derivative(stage3).dw,stage4=add(state,k3,dt),k4=derivative(stage4).dw
+ const next=state.map((v,i)=>v+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6)
+ s.w=next.slice(0,3);s.rate=next[3];s.joint=joint
+ const mean=state.map((v,i)=>(v+2*mid[i]+2*stage3[i]+stage4[i])/6)
+ s.phase+=dt*(mean[3]-mean[2])
+ const axis=world(B,add(mean.slice(0,3),cross(w,s.w),dt/12)),theta=hypot(...axis)*dt,n=unit(axis)
+ function rotate(e,t){return add(add(mul(e,cos(t)),cross(n,e),sin(t)),n,dot(e,n)*(1-cos(t)))}
+ s.B=B.map(e=>rotate(e,theta))
+ const forward=add(mul(s.B[1],cos(s.phase)),s.B[0],-sin(s.phase))
+ s.heading=atan2(-forward[0],forward[1])
+ const lift=rotate(z,theta/2),tangent=rotate(y,theta/2)
+ const applied=add(add(mul(lift,L),tangent,T-D),[gust,0,0])
+ const force=add(applied,v,-.025-.012*hypot(...v))
+ const acc=add(mul(force,1/p.m),Z,-9.81)
+ if(s.guide&&acc[2]>.49)s.guide=false
+ if(!s.guide){
+  const [a,b,c]=mid
+  const curvature=world(B,[k2[1]+a*c,-k2[0]+b*c,-a*a-b*b])
+  s.reaction=p.payload*hypot(...add(mul(force,1/p.m),curvature,-p.lower))
+  s.pos=add(s.pos,add(v,acc,dt/2),dt);s.v=add(v,acc,dt)
+  if(s.pos[2]<=0){s.pos[2]=0;s.done='Contato com o solo'}
+ }
+ s.prop=((s.prop??.4)+dt*2*PI*137*sqrt(T/.318))%(2*PI);s.wind=Math.max(0,s.wind-dt);s.t+=dt
+ if(!Number.isFinite(s.pos[2])||hypot(...s.w)>350||hypot(...s.v)>18)s.done='Fora do modelo'
+ if(s.B[2][2]<.25)s.done='Limite de inclinação'
+}
+let p,s,T,ground=false,playing=false,historyData=[],trail=false,forces=true,yaw=2.75,elev=.4,zoom=1
+const canvas=$('view'),ctx=canvas.getContext('2d')
+function size(el){
+ let w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+ let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return [w,h]
+}
+function scene(){
+ const [W,H]=size(canvas),scale=Math.min(W/2.36,H/1.74)/p.R*zoom,C=[W*.47,H*.51]
+ $('field').classList.toggle('on',field)
+ if(field){renderField(ctx,W,H,true);return}
+ const right=[cos(yaw),-sin(yaw),0],up=[sin(yaw)*sin(elev),cos(yaw)*sin(elev),cos(elev)],eye=cross(right,up)
+ function proj(a){return [C[0]+scale*dot(a,right),C[1]-scale*dot(a,up),dot(a,eye)]}
+ const hub=mul(s.B[2],p.upper),obj=a=>proj(add(hub,world(s.B,a)))
+ function path(points,color,width=1,fill=false){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
+  if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+ }
+ const series=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+ let z=-Math.min(.12,s.pos[2]+.036),[dx,dy]=s.pos
+ for(let i=-24;i<=24;i++){
+  let a=i*.05-dx%.05,b=i*.05-dy%.05
+  path([proj([a,-1.2,z]),proj([a,1.2,z])],'#58809520')
+  path([proj([-1.2,b,z]),proj([1.2,b,z])],'#58809520')
+ }
+ ctx.setLineDash([5,6]);path(series(120,t=>proj([p.R*cos(2*PI*t),p.R*sin(2*PI*t),0])),'#6487979c',1.3);ctx.setLineDash([])
+ if(trail)path(historyData.map(d=>proj(add(d.pos,s.pos,-1))),'#7454bb',2.5)
+ let height=s.pos[2],spacing=(H-126)/2
+ ctx.font='11px monospace';ctx.fillStyle='#526b79'
+ for(let i=Math.max(0,Math.ceil((height-1)*4));i<=(height+1)*4;i++){
+  let py=C[1]-(i/4-height)*spacing
+  if(Math.abs(py-C[1])<14)continue
+  ctx.fillRect(0,py,i%2?7:13,1)
+  if(i%2===0)ctx.fillText(fmt(i/4,1),18,py+4)
+ }
+ ctx.fillStyle='#1c3948';ctx.fillRect(0,C[1]-10,59,21);ctx.fillStyle='white';ctx.fillText(fmt(height)+' m',5,C[1]+4)
+ if(assisted&&hypot(...command)>.02){
+  let phase=atan2(-command[0],command[1])
+  path(series(28,t=>proj([p.R*cos(phase+(t-.5)*1.2),p.R*sin(phase+(t-.5)*1.2),0])),'#f7792c',4)
+ }
+ let shadow=proj([0,0,z]);ctx.save();ctx.translate(...shadow.slice(0,2));ctx.scale(1,Math.max(.06,sin(elev)));let r=scale*.137
+ let shade=ctx.createRadialGradient(0,0,0,0,0,r);shade.addColorStop(0,'#10223130');shade.addColorStop(1,'#10223100');ctx.fillStyle=shade;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore()
+ let faces=[],cameraTransform=null
+ function face(points,col){
+  let q=points.map(cameraTransform||obj)
+  faces.push([q.reduce((a,b)=>a+b[2],0)/q.length,q,col])
+ }
+ function lathe(x,y,z,profile,palette,alongY=false){
+  function point(i,j){let [h,r]=profile[i],u=2*PI*j/32;return alongY?[x+r*cos(u),y+h,z+r*sin(u)]:[x+r*cos(u),y+r*sin(u),z+h]}
+  for(let i=1;i<profile.length;i++)for(let j=0;j<32;j++){
+   let f=palette[i-1],light=.78+.21*cos(2*PI*j/32+1.9)
+   face([point(i-1,j),point(i-1,j+1),point(i,j+1),point(i,j)],'rgb('+f.map(k=>Math.round(k*light)).join(',')+')')
+  }
+ }
+ let dark=[38,51,60],rim=[128,150,160],orange=[255,117,34],white=[228,235,236]
+ function wing(t,u,side){
+  let c=chord(p,t),y=(u-.5)*c,h=.057*c*sqrt(Math.max(0,1-(2*u-1)**2))*side
+  return [.041+(p.R-.041)*t-.014*t**8*(2*u-1)**2,y*cos(p.pitch)-h*sin(p.pitch),y*sin(p.pitch)+h]
+ }
+ for(let i=0;i<36;i++)for(let j=0;j<10;j++)for(let k of [-1,1]){
+  let color=i<3||i>=34||j===9?'#293e49':i===28||i===30||i===31?'#fff7e5':k<0?'#bb4a11':j===0?'#da4b0d':j===8?'#ffad52':'hsl(22 98% '+(54+j*.9)+'%)'
+  face([[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>wing(a/36,b/10,k)),color)
+  if(j===0||j===9){let u=j?1:0;face([wing(i/36,u,1),wing((i+1)/36,u,1),wing((i+1)/36,u,-1),wing(i/36,u,-1)],'#273846')}
+ }
+ for(let j=0;j<10;j++)face([wing(1,j/10,1),wing(1,(j+1)/10,1),wing(1,(j+1)/10,-1),wing(1,j/10,-1)],'#22303a')
+ lathe(-.018,0,0,[[-.034,0],[-.031,.039],[-.016,.064],[-.008,.07],[-.003,.071],[.005,.071],[.013,.066],[.017,.056],[.019,0]],[dark,rim,dark,orange,dark,rim,dark,dark])
+ lathe(-.022,0,0,[[.018,.044],[.023,.044],[.026,.039],[.029,.027],[.03,0]],[orange,dark,rim,dark])
+ lathe(-.022,0,0,[[.03,.017],[.034,.017],[.036,0]],[dark,orange])
+ for(let i=0;i<8;i++){let t=i*PI/4;lathe(-.018+.054*cos(t),.054*sin(t),0,[[.018,.0025],[.021,0]],[white])}
+ let a=p.arm,y=chord(p,(a-.05)/(p.R-.05))*.5
+ lathe(a,y,.012,[[-.018,0],[-.014,.014],[.008,.014],[.011,.014],[.017,.01],[.024,.004],[.032,0]],[dark,dark,orange,rim,dark,orange],true)
+ let angle=s.prop??.4
+ for(let sign of [-1,1]){
+  let prop=(r,w)=>[a+sign*(r*cos(angle)-w*sin(angle)),y+.022,.012+sign*(r*sin(angle)+w*cos(angle))]
+  face([prop(0,-.003),prop(.032,-.006),prop(.044,-.003),prop(.044,.001),prop(.026,.005),prop(0,.003)],'#23333e')
+ }
+ if(p.payload){
+  lathe(0,0,0,[[-p.gap+.012,.009],[-.03,.009],[-.028,.017]],[rim,orange])
+  let center=mul(s.B[2],-p.lower)
+  cameraTransform=([u,v,h])=>proj(add(center,world(s.B,[u*cos(s.phase)-v*sin(s.phase),u*sin(s.phase)+v*cos(s.phase),h])))
+  lathe(0,0,0,[[-.021,0],[-.019,.021],[.012,.023],[.016,.022],[.02,0]],[dark,dark,orange,rim])
+  lathe(.015,0,0,[[.016,.004],[.02,0]],[white])
+  cameraTransform=([u,v,h])=>proj(add(center,[u*cos(s.heading)-(v*cos(tilt)-h*sin(tilt))*sin(s.heading),u*sin(s.heading)+(v*cos(tilt)-h*sin(tilt))*cos(s.heading),v*sin(tilt)+h*cos(tilt)]))
+  lathe(0,.021,0,[[.014,0],[.013,.012],[.009,.015],[-.003,.015]],[ [42,182,208],rim,dark],true)
+  cameraTransform=null
+ }
+ faces.sort((a,b)=>a[0]-b[0]);for(let [,q,f] of faces)path(q,f,.8,true)
+ function arrow(origin,v,label,color){
+  let [x,y]=proj(origin),[u,b]=proj(add(origin,v)),angle=atan2(b-y,u-x)
+  if(hypot(u-x,b-y)<5)return
+  path([[x,y],[u,b]],color,2.5)
+  path([[u,b],...[.46,-.46].map(t=>[u-10*cos(angle+t),b-10*sin(angle+t)])],color,1,true)
+  ctx.font='600 12px sans-serif';let l=ctx.measureText(label).width
+  let tx=clamp(u+7,5,W-l-6),ty=clamp(b+4,55,H-47)
+  ctx.strokeStyle='#f5fafb';ctx.lineWidth=4;ctx.strokeText(label,tx,ty);ctx.fillStyle=color;ctx.fillText(label,tx,ty)
+ }
+ if(assisted){
+  const cx=W-53,cy=H-100
+  ctx.save();ctx.translate(cx,cy);ctx.beginPath();ctx.arc(0,0,42,0,2*PI);ctx.clip()
+  ctx.fillStyle='#ffffffdf';ctx.fillRect(-43,-43,86,86)
+  const map=([x,y])=>[40*(x*cos(yaw)-y*sin(yaw)),-40*(x*sin(yaw)+y*cos(yaw))]
+  let [mx,my]=map(s.pos)
+  for(let i=-3;i<=3;i++){
+   let x=i*20-mx%20,y=i*20-my%20
+   path([[x,-42],[x,42]],'#bcd1d6');path([[-42,y],[42,y]],'#bcd1d6')
+  }
+  path(historyData.map(d=>map(add(d.pos,s.pos,-1))),'#007c77',2)
+  ctx.fillStyle='#f7792c';ctx.beginPath();ctx.arc(0,0,4,0,2*PI);ctx.fill()
+  ctx.restore();ctx.fillStyle='#294453';ctx.font='11px monospace';ctx.fillText('50 cm/div',cx-29,cy+53)
+ }
+ if(forces){
+  let {L,M}=current(),k=.125/(p.m*9.81)
+  if(L>.001)arrow(add(hub,s.B[0],M/L),mul(s.B[2],k*L),'Sustentação','#007c77')
+  arrow(zero,[0,0,-.125],'Peso','#b1402b')
+  arrow(add(hub,world(s.B,[a,y,.012])),mul(s.B[1],actual*k),'Empuxo','#325db2')
+  if(s.wind)arrow(zero,[.1,0,0],'Rajada','#7248ab')
+ }
+}
+function current(){return loads(p,s.w,dot(s.v,s.B[2]))}
+function sample(){
+ let {L,D}=current(),axis=unit(world(s.B,s.w))
+ return {t:s.t,pos:s.pos,values:[s.pos[2],hypot(...s.w)*30/PI,hypot(...s.w)?Math.acos(clamp(axis[2],-1,1))/rad:0,L*s.B[2][2]+(actual-D)*s.B[1][2],hypot(...s.pos.slice(0,2)),p.payload?(s.w[2]-s.rate)*30/PI:0,s.reaction,s.joint*1000,Math.acos(clamp(s.B[2][2],-1,1))/rad]}
+}
+function plot(){
+ let el=$('graph'),[w,h]=size(el),g=el.getContext('2d'),i=$('channel').selectedIndex,data=historyData.map(d=>d.values[i])
+ let min=Math.min(0,...data),max=Math.max([1.25,700,5,1.25,.25,800,1,.3,5][i],...data)*1.04
+ let y=v=>h-20-(h-32)*(v-min)/(max-min),from=Math.max(0,s.t-10),to=from+10
+ g.font='11px monospace';g.fillStyle='#546975'
+ for(let j=0;j<=2;j++){let v=min+j*(max-min)/2;g.fillText(fmt(v,i===1?0:2),1,y(v)+4);g.fillStyle='#dde6e8';g.fillRect(46,y(v),w-51,1);g.fillStyle='#546975'}
+ for(let j=0;j<=5;j++)g.fillText(fmt(from+j*2,0)+'s',43+j*(w-71)/5,h-2)
+ g.beginPath();historyData.forEach((d,j)=>g.lineTo(46+(d.t-from)*(w-54)/10,y(data[j])))
+ g.strokeStyle='#007e7d';g.lineWidth=2;g.stroke()
+ if(data.length){g.beginPath();g.arc(46+(historyData.at(-1).t-from)*(w-54)/10,y(data.at(-1)),3,0,2*PI);g.fillStyle='#007e7d';g.fill()}
+}
+function slider(parent,id,label,min,max,step,value,suffix){
+ $(parent).insertAdjacentHTML('beforeend','<label>'+label+'<output id="'+id+'Out"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>')
+ $(id).oninput=()=>{if(id==='throttle'){T=+$(id).value;manual()}else {configure();if(s.guide)reset(true,true)}draw()}
+ $(id).dataset.suffix=suffix
+}
+slider('motor','throttle','Empuxo manual',0,1.6,.001,.318,' N')
+slider('geometry','mass','Massa sem módulo',60,160,5,100,' g')
+slider('geometry','radius','Raio da asa',22,40,1,30,' cm')
+slider('geometry','pitch','Incidência',6,18,1,12,'°')
+let locked=true,aim=0,friction,limit
+const mount=$('mount')
+function configure(){
+ let grams=mount.value==='none'?0:+$('load').value + +$('extras').value
+ let mass=+$('mass').value,radius=+$('radius').value
+ let maximum=grams?Math.floor(radius*sqrt(.18*.95*(mass+grams)/grams)*.97):10
+ $('gap').max=Math.min(10,maximum)
+ $('gapOut').textContent=$('gap').value+' cm'
+ p=design(mass,radius,+$('pitch').value,+$('shape').value,grams/1000,+$('gap').value/100)
+}
+for(let [id,label,min,max,step,value,suffix] of [
+ ['load','Módulo',5,120,1,30,' g'],['extras','Câmera e acessórios extras',0,60,1,20,' g'],
+ ['gap','Distância entre centros',4,10,1,5,' cm'],['drag','Atrito viscoso',0,20,1,3,' µN·m·s/rad'],
+ ['torque','Torque máximo',0,5,.1,1,' mN·m'],['aim','Azimute desejado',-180,180,1,0,'°']]){
+ slider('camControls',id,label,min,max,step,value,suffix)
+ $(id).oninput=()=>{
+  $(id+'Out').textContent=$(id).value.replace('.',',')+suffix
+  aim=-$('aim').value*rad;friction=+$('drag').value*1e-6;limit=+$('torque').value*.001
+  if(id==='load')mount.value='custom'
+  if(['load','extras','gap'].includes(id))reset(false);else draw()
+ }
+}
+function selectModule(){
+ if(!['none','custom'].includes(mount.value))$('load').value=mount.value
+ $('extras').value=mount.value==='95'?12:20
+ for(let el of $('camControls').querySelectorAll('input'))$(el.id+'Out').textContent=el.value.replace('.',',')+el.dataset.suffix
+ aim=-$('aim').value*rad;friction=+$('drag').value*1e-6;limit=+$('torque').value*.001
+ reset(false)
+}
+mount.onchange=selectModule
+$('lock').onclick=()=>{locked=!locked;draw()}
+$('center').onclick=()=>{tilt=0;locked=true;$('aim').value=0;$('aim').oninput()}
+const terrain=[]
+function polygon(color,...points){terrain.push({color,points})}
+function block(x,y,z,w,d,h,paint){
+ const ring=t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*w/2,y+j*d/2,t])
+ let base=ring(z),roof=ring(z+h)
+ for(let i=0;i<4;i++){
+  let j=(i+1)%4
+  polygon(paint[i%2],base[i],base[j],roof[j],roof[i])
+ }
+ polygon(paint[2],...roof)
+}
+const ivory=['#f4e8cf','#c6bfab','#fff6de'],red=['#d94628','#a32d21','#ff7740'],steel=['#365367','#24384a','#53738a']
+function cone(x,y,z,r,h,colors,n=8){
+ function point(i){return [x+r*cos(i*2*PI/n),y+r*sin(i*2*PI/n),z]}
+ for(let i=0;i<n;i++)polygon(colors[i%colors.length],point(i),point(i+1),[x,y,z+h])
+}
+for(let i=0;i<32;i++){
+ let a=i*2*PI/32
+ cone(54*cos(a),54*sin(a),-1,13,6+7*sin(i*12)**2,['#829eab','#a7bdc4','#91adb7'])
+ let x=(14+i%5)*cos(a),y=(14+i%5)*sin(a)
+ block(x,y,0,.28,.28,1,steel)
+ for(let k=0;k<2;k++)cone(x,y,.55+k,1.25-k*.35,2+i%3*.45,['#286053','#387960','#4a8765'])
+}
+for(let i=-10;i<=10;i++){
+ let y=i*2
+ polygon('#52626a',[-2,y,0],[2,y,0],[2,y+2,0],[-2,y+2,0])
+ for(let x of [-1.83,0,1.83]){
+  let end=y+(x?2:1)
+  polygon('#fff4d7',[x-.05,y,.005],[x+.05,y,.005],[x+.05,end,.005],[x-.05,end,.005])
+ }
+}
+for(let [x,y] of [[-5,9],[6,-10]]){
+ block(x,y,0,5,4,2.6,ivory)
+ block(x,y,2.6,5.4,4.4,.24,red)
+ for(let side of [-1,1]){
+  block(x,y+side*2.02,0,3.5,.06,2,steel)
+  for(let j=-1;j<=1;j++)block(x+j,y+side*2.07,1.45,.84,.05,.38,['#8ec6ce','#6e979a','#91bfca'])
+ }
+}
+for(let i=0;i<6;i++)block(4,8,i*.82,1.2,1.2,.82,i%2?ivory:red)
+block(4,8,4.92,2,2,1,steel)
+block(4,8,5.92,2.3,2.3,.2,red)
+block(4,8,6.12,.07,.07,1.1,steel)
+for(let i=0;i<5;i++)block(-7,-4+i*1.55,0,2,1.4,1+i%2,[red,steel,ivory][i%3])
+for(let i=0;i<8;i++){
+ let a=i*PI/4,x=6*cos(a),y=6*sin(a)
+ block(x,y,0,.13,.13,1.45,ivory)
+ block(x,y,1.45,.42,.42,.42,i%2?steel:red)
+}
+function renderField(g,w,h,map=false){
+ const a=s.heading,b=tilt,origin=add(s.pos,s.B[2],-p.lower)
+ origin[2]=Math.max(.055,origin[2])
+ const right=map?[1,0,0]:[cos(a),sin(a),0]
+ const forward=map?[0,0,-1]:[-sin(a)*cos(b),cos(a)*cos(b),sin(b)]
+ const up=cross(right,forward),f=w*.64,k=Math.min(w,h)/30
+ const sky=g.createLinearGradient(0,0,0,h)
+ sky.addColorStop(0,'#559ccc');sky.addColorStop(1,'#f4f0d9')
+ g.fillStyle=sky;g.fillRect(0,0,w,h)
+ g.fillStyle='#8aa673'
+ if(map)g.fillRect(0,0,w,h)
+ else{
+  const horizon=clamp(h/2+f*Math.tan(b),0,h)
+  g.fillRect(0,horizon,w,h-horizon)
+ }
+ const view=pt=>{
+  let d=add(pt,origin,-1)
+  return [dot(right,d),dot(up,d),dot(forward,d)]
+ }
+ const project=([x,y,z])=>[w/2+x*(map?k:f/z),h/2-y*(map?k:f/z)]
+ const faces=[]
+ for(let {color,points} of terrain){
+  let q=points.map(view)
+  if(!map){
+   let clipped=[],prev=q.at(-1)
+   for(let cur of q){
+    if((prev[2]>.04)!==(cur[2]>.04))clipped.push(add(prev,add(cur,prev,-1),(.04-prev[2])/(cur[2]-prev[2])))
+    if(cur[2]>.04)clipped.push(cur)
+    prev=cur
+   }
+   q=clipped
+  }
+  if(q.length<3)continue
+  let screen=q.map(project)
+  if(screen.every(v=>v[0]<0)||screen.every(v=>v[0]>w)||screen.every(v=>v[1]<0)||screen.every(v=>v[1]>h))continue
+  let depth=q.reduce((sum,v)=>sum+v[2],0)/q.length
+  if(points.every(v=>v[2]<=.005))depth=200-points[0][2]
+  faces.push({depth,screen,color})
+ }
+ faces.sort((a,b)=>b.depth-a.depth)
+ for(let {screen,color} of faces){
+  g.beginPath();for(let v of screen)g.lineTo(...v)
+  g.closePath();g.fillStyle=g.strokeStyle=color;g.fill();g.lineWidth=.65;g.stroke()
+ }
+ g.save();g.translate(w/2,h/2)
+ if(map){
+  if(p.payload){
+   g.rotate(-a);g.beginPath();g.moveTo(0,0);g.arc(0,0,10*k,-PI/2-.663,-PI/2+.663);g.closePath()
+   g.fillStyle='#fce59270';g.fill();g.strokeStyle='#fff1a9';g.stroke()
+  }
+  g.beginPath();g.arc(0,0,7,0,2*PI);g.fillStyle='#f65a17';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke()
+ }else{
+  g.shadowColor='#102935';g.shadowBlur=3;g.fillStyle='white'
+  g.fillRect(-11,-1,22,2);g.fillRect(-1,-11,2,22)
+  g.font='bold 12px monospace';g.textAlign='center'
+  let deg=(360-a/rad%360)%360
+  g.fillText(['N','NE','L','SE','S','SO','O','NO'][Math.round(deg/45)%8]+'  '+Math.round(deg)%360+'°',0,22-h/2)
+ }
+ g.restore()
+}
+const arrows=new Map(),pad=[...document.querySelectorAll('[data-look]')]
+let tilt=0,field=false
+$('speed').onchange=()=>$('speed').blur()
+function look(source,key){
+ if(!p.payload||s.done||$('dialogHelp').open)return
+ arrows.set(source,key);locked=true;playing=true
+}
+function pointCamera(){
+ if(!arrows.size)return
+ let keys=new Set(arrows.values())
+ aim+=(keys.has('ArrowLeft')-keys.has('ArrowRight'))*90*rad*.001
+ aim=atan2(sin(aim),cos(aim))
+ tilt=clamp(tilt+(keys.has('ArrowUp')-keys.has('ArrowDown'))*60*rad*.001,-89*rad,65*rad)
+}
+for(let el of pad){
+ el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);look(e.pointerId,el.dataset.look)}
+ el.onlostpointercapture=e=>arrows.delete(e.pointerId)
+ el.oncontextmenu=e=>e.preventDefault()
+}
+$('field').onclick=()=>{field=!field;scene()}
+$('expand').onclick=()=>{
+ let big=$('camPanel').classList.toggle('big')
+ $('expand').textContent=big?'Reduzir':'Ampliar'
+ cameraView()
+}
+
+function cameraView(){
+ $('budget').textContent=Math.round(p.m*1000)+' g no total · '+Math.round(p.payload*1000)+' g suspensos'+(p.payload?' (inclui '+$('extras').value+' g extras estimados)':'')
+ if(!p.balanced)$('budget').textContent+=' · Sem solução de equilíbrio. Início aproximado.'
+ $('hinge').textContent=p.payload?('Giro relativo  '+fmt((s.w[2]-s.rate)*30/PI,0)+' rpm\nTorque na junta  '+fmt(s.joint*1000,3)+' mN·m\nForça na junta  '+(s.guide||!s.t?'—':fmt(s.reaction)+' N')):''
+ $('camPanel').hidden=$('mountOptions').hidden=!p.payload
+ if(!p.payload)return
+ $('lock').textContent=locked?'Liberar giro':'Estabilizar'
+ $('lock').classList.toggle('on',locked)
+ let heading=atan2(sin(s.heading),cos(s.heading))/rad
+ $('camStats').textContent=(locked?'Controle ativo':'Giro livre')+' · '+fmt(-heading,1)+'° · '+fmt(-s.rate*30/PI,1)+' rpm · '+fmt(-s.drive*1000,2)+' mN·m'
+ $('camStats').textContent+=' · Elevação '+fmt(tilt/rad,1)+'°'
+ for(let button of pad)button.classList.toggle('on',[...arrows.values()].includes(button.dataset.look))
+ $('aim').value=Math.round(-aim/rad);$('aimOut').textContent=$('aim').value+'°'
+ let el=$('fpv'),[w,h]=size(el)
+ renderField(el.getContext('2d'),w,h)
+}
+const held=new Map(),buttons=[...document.querySelectorAll('[data-key]')]
+let assisted=false,actual,filtered,command,cyclic
+function manual(){
+ release();assisted=false;actual=T;filtered=[0,0];command=[0,0];cyclic=0
+}
+function press(source,key){
+ if(s.done||$('dialogHelp').open||held.has(source))return
+ held.set(source,key)
+ if(!assisted){assisted=true;filtered=s.v.slice(0,2);command=[0,0]}
+ playing=true
+}
+function release(){held.clear();arrows.clear()}
+for(let button of buttons){
+ button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);press(e.pointerId,button.dataset.key)}
+ button.onlostpointercapture=e=>held.delete(e.pointerId)
+ button.oncontextmenu=e=>e.preventDefault()
+}
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('camPanel').classList.contains('big')){$('expand').click();return}
+ if(e.key.startsWith('Arrow')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&p.payload&&!$('dialogHelp').open){
+  if(e.target.matches('input,select')&&!$('camPanel').classList.contains('big'))return
+  e.preventDefault();if(!e.repeat)look(e.code,e.key);return
+ }
+ let key=e.key.toLowerCase()
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||!buttons.some(b=>b.dataset.key===key))return
+ e.preventDefault();press(e.code,key)
+})
+window.addEventListener('keyup',e=>{held.delete(e.code);arrows.delete(e.code)})
+window.addEventListener('blur',release)
+document.addEventListener('visibilitychange',release)
+function control(){
+ if(!assisted)return T
+ let keys=new Set(held.values()),x=keys.has('d')-keys.has('a'),y=keys.has('w')-keys.has('s'),z=keys.has('i')-keys.has('k')
+ if(s.guide)return Math.max(T,p.thrust*(1+.45*z))
+ let speed=.55/Math.max(1,hypot(x,y))
+ let viewAngle=field?0:yaw, target=[speed*(x*cos(viewAngle)+y*sin(viewAngle)),speed*(y*cos(viewAngle)-x*sin(viewAngle))]
+ for(let i=0;i<2;i++){
+  filtered[i]+=.018*(s.v[i]-filtered[i])
+  command[i]=2.4*(target[i]-filtered[i])*2*p.m/p.thrust
+ }
+ command=mul(command,Math.min(1,.65/(hypot(...command)||1)))
+ let mean=clamp(1+1.25*(.42*z-s.v[2])+3*(1-s.w[2]/p.spin),.15,2)
+ cyclic=command[0]*s.B[1][0]+command[1]*s.B[1][1]
+ return p.thrust*Math.max(0,mean+cyclic)
+}
+function reset(g=ground,keep=false){
+ ground=g;playing=false;configure();s=start(p,g,$("flat").checked);carry=0;if(!keep)T=p.thrust*(g?1.25:1)
+ manual();historyData=[sample()];draw()
+}
+function draw(){
+ if(s.done)release()
+ for(let button of buttons)button.classList.toggle('on',[...held.values()].includes(button.dataset.key))
+ $('readout').textContent=assisted?'Assistido · '+fmt(actual,3)+' N · '+(cyclic>=0?'+':'')+fmt(cyclic*100,0)+'%':'Segure para pilotar'
+ 
+ $('launch').hidden=!ground;$('gust').disabled=!!(s.done||s.guide);let {values:[h,rpm,tilt,f,d]}=sample()
+ $('metrics').innerHTML=['Altura','Rotação','Inclinação','Força vertical'].map((l,i)=>'<div><small>'+l+'</small><b>'+[fmt(h),fmt(rpm,0),fmt(tilt,1),fmt(f)][i]+' <span>'+['m','rpm','°','N'][i]+'</span></b></div>').join('')
+ $('time').textContent=fmt(s.t)+' s'
+ $('details').textContent='Vért. '+fmt(s.v[2])+' m/s   ·   Deslocamento lateral '+fmt(d)+' m   ·   Peso '+fmt(p.m*9.81)+' N'
+ $('play').textContent=s.done?'↺ Repetir':playing?'Ⅱ Pausar':'▶ Iniciar'
+ $('status').textContent=s.done||(s.wind?'Rajada':s.guide?'Na guia':Math.abs(s.v[2])<.03?'Em voo':s.v[2]>0?'Subindo':'Descendo')+(playing||s.done?'':' · Pausa')
+ $('hover').classList.toggle('on',!ground);$('ground').classList.toggle('on',ground)
+ $('throttle').max=Math.max(1.6,Math.ceil(p.thrust*1.5),Math.ceil(T));$('throttle').value=T
+ for(let id of ['throttle','mass','radius','pitch'])$(id+'Out').textContent=(id==='throttle'?fmt(T,3):$(id).value)+$(id).dataset.suffix
+ $('target').textContent='Pairado estimado em '+fmt(p.rpm,0)+' rpm com '+fmt(p.thrust,3)+' N de empuxo.'
+ $('note').textContent=s.done==='Limite de inclinação'?'O eixo da junta passou de 75,5°. O cálculo parou antes do impacto.':s.done?'Ensaio encerrado. Repita ou escolha outra condição.':s.guide?(T<=1.05*p.thrust?'A guia requer 5% de reserva. Aumente o empuxo.':'A guia libera com 5% de sustentação extra. Use 1× para acompanhar a partida.'):assisted?'Solte para frear. O percentual mostra a modulação cíclica em relação ao empuxo de pairado. Ajuste o controle manual para sair.':T===0?'Motor desligado. Observe a perda de rotação e a descida.':'Altere o empuxo ou aplique uma rajada. A câmera acompanha o voo.'
+ scene();plot();cameraView()
+}
+function advanceTime(n){
+ for(let i=0;i<n&&!s.done;i++){
+  pointCamera();actual=control();advance(s,p,actual,.001)
+  if(Math.round(s.t*1000)%10===0||s.done){historyData.push(sample());if(historyData.length>1001)historyData.shift()}
+ }
+ if(s.done)playing=false
+ draw()
+}
+$('flat').onchange=()=>reset(true,true)
+$('play').onclick=()=>{if(s.done)reset(ground,true);playing=!playing;release();draw()}
+$('step').onclick=()=>{playing=false;advanceTime(10)}
+$('restart').onclick=()=>reset(ground,true)
+$('reset').onclick=()=>{for(let id of ['mass','radius','pitch'])$(id).value=$(id).defaultValue;$('flat').checked=false;$('shape').value=1;$('speed').value=1;mount.value='30';tilt=0;locked=true;for(let el of $('camControls').querySelectorAll('input'))el.value=el.defaultValue;selectModule();$('orbit').click()}
+for(let id of ['activeRun','freeRun'])$(id).onclick=()=>{
+ $('reset').click();mount.value='custom';$('load').value=89;locked=id==='activeRun'
+ $('speed').value=.1;$('channel').selectedIndex=8;selectModule();playing=true
+}
+$('ground').onclick=()=>{$('speed').value=1;reset(true)}
+$('balance').onclick=$('hover').onclick=()=>reset(false)
+$('shape').onchange=()=>{configure();if(s.guide)reset(true,true);draw()}
+$('cut').onclick=()=>{T=0;manual();playing=!s.done;draw()}
+$('gust').onclick=()=>{if(s.done||s.guide)return;s.wind=.35;$('channel').selectedIndex=4;playing=true;draw()}
+$('channel').onchange=plot
+for(let [id,a,b] of [['orbit',2.75,.4],['top',0,PI/2],['side',0,0]])$(id).onclick=()=>{field=false;yaw=a;elev=b;zoom=1;scene()}
+$('forces').onclick=()=>{$('forces').classList.toggle('on',forces=!forces);scene()}
+$('trail').onclick=()=>{$('trail').classList.toggle('on',trail=!trail);scene()}
+function magnify(k){field=false;zoom=clamp(zoom*k,.35,3);scene()}
+$('minus').onclick=()=>magnify(1/1.2);$('plus').onclick=()=>magnify(1.2)
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))}
+let drag
+canvas.onpointerdown=e=>{field=false;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,elev]}
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.009;elev=clamp(drag[3]+(e.clientY-drag[1])*.009,-1.45,PI/2);scene()}}
+canvas.onlostpointercapture=()=>drag=null
+let last=performance.now(),carry=0
+function frame(t){
+ if(playing){carry+=Math.min(100,t-last)*+$('speed').value;let n=Math.floor(carry);carry-=n;if(n)advanceTime(n)}
+ last=t;requestAnimationFrame(frame)
+}
+window.onresize=draw;selectModule();requestAnimationFrame(frame)
+</script></html>

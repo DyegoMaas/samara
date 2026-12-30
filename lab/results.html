@@ -1,0 +1,94 @@
+<div class="doc-title"><div><div class="eyebrow">Campanha de simulação · Sâmara 02</div><h1>Limites de voo</h1></div>
+<div id="compareWeight" class="switch"><button data-compare="150">150 g</button><button data-compare="209">209 g</button></div></div>
+<p class="intro"><span id="headline"></span> Selecione uma massa para comparar as manobras e reproduzi-las no simulador.</p>
+<div class="doc-grid">
+<article class="card span2"><div class="section-head"><h2>Arrancada e freada</h2><div class="push switch" id="compareKind"><button data-plot="along" class="on">Velocidade</button><button data-plot="acc">Aceleração</button><button data-plot="alt">Altura</button></div></div>
+<div class="legend"><span><i></i>Normal</span><span><i></i>Rápido</span><span><i></i>Limite</span><label class="compare-goal">Meta <select id="speedReference" aria-label="Meta da comparação">
+<option value="2.5">2,5 m/s</option><option selected value="3.5">3,5 m/s</option><option value="4">4,0 m/s</option></select></label><span id="compUnit"></span></div>
+<canvas id="comparePlot" aria-label="Comparação da manobra nos três perfis de voo"></canvas>
+<p class="small">Comando para norte nos três perfis. Verde claro marca o comando de avanço de 1 a 4 s. Laranja marca a frenagem e a recuperação. Toque ou passe o cursor no gráfico para ler os valores. Toque no perfil para reproduzir.</p>
+<div id="motionTable"></div>
+<p class="small">Velocidade média nos últimos 100 ms. Picos pela variação em 250 ms. A parada exige velocidade média abaixo de 0,15 m/s durante pelo menos 0,5 s. Tempo e distância contam até o início dessa janela.</p>
+</article>
+<article class="card"><div class="kicker">Fora do conjunto de ajuste</div><h2>Estabilidade com perturbações</h2>
+<p>Variei 30 parâmetros, incluindo atraso, inércia, sustentação, ruído, fase e rumo. As mesmas combinações se repetem em três cenários por massa. Cada linha do perfil normal reúne 2.048 voos com a massa selecionada.</p>
+<div id="validation"></div>
+<p class="small">P95 indica o valor até o qual ficaram 95% das medições. As taxas descrevem as condições simuladas. Não medem a probabilidade de um voo real dar certo.</p>
+</article>
+<article class="card"><div class="kicker">Câmera e controle</div><h2>Quanto custa acelerar mais?</h2>
+<p>Na manobra completa, uma rajada atravessa o voo, a câmera faz uma volta inteira e um impulso na direção do avanço chega durante a parada.</p>
+<div id="stress"></div>
+<p class="small" id="stressNote"></p>
+</article>
+<article class="card span2"><div class="kicker">1.200 trajetórias · ar calmo</div><h2>Até que velocidade dá para frear?</h2>
+<p>A meta aumenta de 1 a 7 m/s em passos de 0,25 m/s. Cada célula reúne quatro rumos e duas fases iniciais da asa. Toque em uma para reproduzir o primeiro caso fora da faixa ou, se todos passaram, a parada mais lenta.</p>
+<div id="speedGrid" aria-label="Resultados das varreduras de velocidade"></div>
+<div class="legend"><span><i></i>8 de 8</span><span><i></i>Alguns passaram</span><span class="zero"><i></i>Nenhum passou</span></div>
+<div class="selection"><span id="speedCaption" aria-live="polite"></span><button id="trySpeed">Reproduzir ↗</button></div>
+<div id="speedLimits"></div><p class="small">A meta é a velocidade pedida ao piloto durante 3 s. A entrada é a velocidade medida ao soltar o comando. A tabela usa apenas metas aprovadas nos oito casos. Os picos podem ocorrer em voos diferentes. Esta varredura não inclui as rajadas e incertezas da campanha principal.</p>
+</article>
+<article class="card"><div class="kicker">W → S</div><h2>Inverter o rumo</h2>
+<p>Em vez de soltar W, o piloto dá três segundos de comando para trás. Cruza zero e segue na direção oposta.</p>
+<div id="reverseTable"></div><p class="small">Tempo até a velocidade no rumo cruzar zero. A última coluna mede quando o drone já alcançou 90% da velocidade pedida no sentido contrário.</p>
+<button id="tryReverse">Reproduzir inversão ↗</button></article>
+<article class="card"><div class="kicker">Câmera sob carga</div><h2>Seguir a mira em curva</h2>
+<p id="followNote"></p><div id="followTable"></div><p class="small">Aprovação desta curva exige terminar o voo, altura dentro de 15 cm, mira até 0,5° RMS e 2° de pico, e velocidade final até 0,10 m/s.</p>
+<button id="tryChase">Reproduzir curvas ↗</button></article>
+<article class="card span2"><div class="kicker">Rotor superior de 100 g · Centros separados por 50 mm</div><h2>Massa total e estabilidade</h2>
+<p>Para cada massa, 64 manobras completas a 2,5 m/s. As barras mostram quantas cumpriram todos os limites. Toque para experimentar a carga.</p>
+<div id="massBars" class="bars"></div>
+<div class="bar-label"><span>120 g</span><span>160 g</span><span>200 g</span><span>245 g</span><span>290 g</span></div>
+<div class="selection"><span id="massSummary"></span><button id="tryMass" class="btn-solid">Simular massa</button></div>
+<p class="small"><span id="massEvidence"></span> A carga pendurada inclui câmera, bateria própria, suporte e atuadores. O modelo mantém os raios de inércia do módulo ao mudar a massa.</p>
+</article>
+<article class="card"><div class="kicker">Forma da asa</div><h2>Raio × corda média</h2>
+<p>Escolha uma célula. Cada uma combina pairado com rajada, arrancada e manobra completa. O raio vai do eixo à ponta. A corda é a largura média da asa.</p>
+<div id="wingMap" class="wing-map"></div>
+<div class="legend"><span><i></i>3 de 3</span><span><i></i>Fora da tolerância</span><span class="invalid"><i></i>Interrompido</span></div>
+<div class="selection"><span id="chosenWing"></span><button id="tryWing">Simular asa</button></div>
+</article>
+<article class="card"><div class="kicker">Um parâmetro por vez</div><h2>Faixas de operação</h2>
+<p>Os demais parâmetros ficam no valor de referência. Os extremos de uma faixa podem ser apenas o fim da varredura.</p>
+<div id="axisTable"></div>
+<p class="small">A combinação de dois valores aprovados pode falhar. Use a matriz de asa ou “Ajustar projeto” para testar combinações.</p>
+</article>
+<article class="card span2"><div class="section-head"><h2>Potência e aceleração</h2><div class="switch push"><button data-motor="standard" class="on">Normal</button><button data-motor="rapid">Rápido</button></div></div>
+<p>A potência indicada é o teto elétrico da propulsão. O primeiro voo acelera para norte e freia, o segundo pede subida a 3,5 m/s. O perfil normal pede 2,5 m/s no avanço e o rápido pede 3,5 m/s. Toque na velocidade vertical para reproduzir a subida.</p>
+<div id="powerTable"></div><p id="cornerEvidence"></p>
+<p class="small">O ponto de partida é o equilíbrio calculado, inclusive com teto insuficiente. O rotor pode gastar a energia que já tinha. A reserva mínima de 15% no pairado evita aprovar esse caso. A 65 W, o modelo acrescenta 5 g ao motor e reduz a massa disponível para baterias.</p>
+</article>
+<article class="card span2"><div class="kicker">Mesmo teto de 52 W</div><h2>Propulsão e atuação</h2>
+<p>Comando de 2,5 m/s para norte. Mantive a carga e a asa. Na opção dupla, adicionei 12 g ao rotor para acomodar o segundo motor. A asa fixa usa uma modulação própria, ajustada separadamente.</p>
+<div id="propTable"></div><p id="propEvidence"></p>
+<p class="small">A potência de pairado é uma estimativa elétrica dos motores. Foram ajustadas curvas de empuxo e torque a dados da UIUC. Os regimes de rotação do Sâmara frequentemente extrapolam as medições. A comparação depende das hipóteses do modelo.</p>
+</article>
+<article class="card"><div class="kicker">Eixos do gimbal</div><h2>A ordem muda o resultado</h2>
+<p>Manobra completa com guinada de 90°/s, elevação até 45° para baixo e o mesmo motor de 38 mN·m. A guinada vem primeiro.</p>
+<div id="cameraTable"></div>
+<p class="small">A mira mede o desvio do eixo óptico. A rolagem mede quanto o horizonte gira na imagem.</p></article>
+<article class="card"><div class="kicker">Guinada livre</div><h2>Soltar e recuperar a câmera</h2>
+<p id="releaseEvidence"></p><p id="recapCamera" class="small"></p>
+<button id="tryRelease">Reproduzir giro livre ↗</button></article>
+<article class="card span2"><div class="kicker">Curso completo · +55° a −78°</div><h2>Quão rápido a câmera consegue virar?</h2>
+<p>O módulo olha para cima, passa pelo horizonte e olha quase para baixo. A guinada inverte de sentido no quinto segundo. O drone avança a 2,5 m/s, recebe a rajada e o impulso, e freia.</p>
+<div id="sweepRates"></div>
+<p class="small">A primeira coluna abre a manobra nominal. As demais comparam essa execução com 128 variações por linha. A aprovação exige os mesmos critérios da manobra completa. A rotação em rpm no visor mede o movimento relativo da junta, distinto do giro da câmera no mundo.</p></article>
+<article class="card span2"><div class="kicker">Controle manual · 11,9 s</div><h2>Quando a câmera alcança o batente</h2>
+<p>Uma sequência fixa combina mudanças rápidas de direção, subida, descida e movimentos das setas. A mira é relativa ao horizonte. Quando a fuselagem se inclina, a lente precisa girar mais em relação ao suporte. Selecione um resultado para reproduzir a mesma sequência com cada batente.</p>
+<div id="yokeTable"></div>
+<p id="manualEvidence"></p>
+<div id="manualCase"><p>Com 209 g, um voo rápido ainda tinha 2,16 m/s de velocidade horizontal após 3,2 s sem comando. O erro de mira chegou a 2,05°. Compare os perfis com os mesmos desvios físicos e de sensores.</p>
+<button data-manual="standard">Normal ↗</button> <button data-manual="rapid">Rápido ↗</button> <button data-manual="delay">Rápido · 2 ms ↗</button><p>Fixando o atraso dos atuadores em 2 ms, o Rápido passou nas 128 repetições. Neste caso, a velocidade final caiu de 2,16 para 0,007 m/s. A latência real precisa ser medida.</p></div>
+<p class="small">Teste separado das varreduras de voo. O suporte aberto por baixo é uma hipótese geométrica. O curso, a passagem de cabos e o campo de visão precisam de verificação mecânica.</p></article>
+<article class="card"><div class="kicker">Casos reproduzíveis</div><h2>Onde o controle falhou</h2>
+<p>Estes testes forçam falhas conhecidas. Os dois primeiros alteram só um atuador. O último usa as perturbações do perfil limite.</p>
+<div class="replays"><button data-case="0">Passo de 8 mN·m · contato com o solo <span>↗</span></button><button data-case="1">Junta de 700 rpm · fim de curso <span>↗</span></button><button data-case="2">Perfil limite · maior desvio lateral <span>↗</span></button></div>
+</article>
+<article class="card"><div class="kicker">Critérios</div><h2>O que significa passar</h2>
+<ul><li>Voo completo, reserva no pairado ≥ 15%, eixo até 45°, velocidade máxima no último segundo ≤ 0,10 m/s.</li>
+<li>Mira até 0,5° RMS e 2° de pico.</li>
+<li>Na rajada em pairado, desvio horizontal até 25 cm, final até 5 cm e vertical até 10 cm.</li>
+<li>Em translação, erro de velocidade até 10%, desvio lateral até 25 cm, altura até 15 cm fora do alvo e parada em até 1,6 s.</li></ul>
+<a href="#modelo">Ver física, incertezas e fontes ↗</a>
+</article>
+</div>
