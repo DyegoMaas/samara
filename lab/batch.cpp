@@ -2,6 +2,9 @@
 #include <string>
 #include <vector>
 #include <cstdlib>
+#include <climits>
+#include <cmath>
+#include <iterator>
 #include <iostream>
 #include <sstream>
 #include <iomanip>
@@ -10,6 +13,14 @@
 #include "fields.h"
 
 struct Job{Params p;Trial t;Metrics result;};
+bool validJob(const Job& job){
+ const auto& t=job.t;
+ double prop=job.p.prop;
+ return prop>=0&&prop<std::size(props)&&prop==std::floor(prop)
+     &&t.scenario>=Free&&t.scenario<=FullView&&t.scenario==std::floor(t.scenario)
+     &&t.seed>=0&&t.seed<=UINT_MAX
+     &&t.dt>=.00025&&t.dt<=.002&&t.duration>=0&&horizon(t)/t.dt+.5<=INT_MAX;
+}
 template<size_t N,class T>
 bool set(T& target,const char* const (&labels)[N],const std::string& name,double value){
  for(size_t j=0;j<N;j++)if(name==labels[j]){
@@ -43,13 +54,22 @@ int main(){
   std::istringstream tokens(line);std::string word;Job job;
   while(tokens>>word){
    auto k=word.find('=');
+   if(k==std::string::npos||!k){std::cerr<<"Expected name=value\n";return 1;}
    std::string key=word.substr(0,k);
-   double value=std::stod(word.substr(k+1));
+   const char* raw=word.c_str()+k+1;
+   char* end;
+   double value=std::strtod(raw,&end);
+   if(end==raw||*end||!std::isfinite(value)){
+    std::cerr<<"Invalid value for "<<key<<"\n";return 1;
+   }
    if(!set(job.p,ParamsNames,key,value)&&!set(job.t,TrialNames,key,value)){
     std::cerr<<"Unknown parameter "<<key<<"\n";return 1;
    }
   }
-  if(job.t.dt<.00025||job.t.dt>.002)return 2;
+  if(!validJob(job)){
+   std::cerr<<"Invalid prop, scenario, seed, dt or duration on line "<<jobs.size()+1<<"\n";
+   return 2;
+  }
   jobs.push_back(job);
  }
  #pragma omp parallel for schedule(dynamic,1)
