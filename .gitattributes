@@ -12,3 +12,6 @@
 /lab/delay.json linguist-generated=true
 /lab/report.json linguist-generated=true
 /lab/*.log linguist-generated=true
+/lab/refs/*.txt -text whitespace=cr-at-eol
+/history/inventario.csv linguist-generated=true
+/history/*.zip binary

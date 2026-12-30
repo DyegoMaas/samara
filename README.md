@@ -2,15 +2,30 @@
 
 O Sâmara 02 é um simulador de voo de um monocóptero de asa única com passo cíclico e câmera estabilizada. A asa e o módulo da câmera são dois corpos rígidos ligados por uma junta rotacional. Os resultados são simulações numéricas. A aeronave ainda não foi validada em voo.
 
+![Vista 3D da asa e imagem da câmera durante uma rajada lateral](docs/imagens/manobra.png)
+
 ## Como abrir
 
 Abra [index.html](index.html) no navegador após clonar o repositório ou extrair o ZIP. O simulador inclui os dados, o renderizador e o motor WebAssembly. Funciona sem servidor e não carrega bibliotecas pela rede. Os links de fontes levam aos sites dos autores. A versão anterior fica em `anterior.html`.
+
+Para experimentar em um minuto, escolha **Manobra completa** e dê início ao ensaio. Pressione **W** para assumir o voo e **←** ou **→** para girar a câmera. Use **WASD** para voar, **I/K** para subir ou descer e **↑/↓** para inclinar a lente.
+
+## Mapa do projeto
+
+| Interesse | Onde começar |
+|---|---|
+| Origem do projeto | [Imagem do Gyroptère Papin-Rouilly](docs/imagens/papin-rouilly.png) e [queda observada na primeira versão](docs/imagens/queda.png). A publicação que inspirou o projeto serve como referência visual. |
+| Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md). São notas anteriores à escolha do projeto atual. |
+| Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
+| Dados atuais | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
+| Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |
+| Desenvolvimento | [Guia para agentes](AGENTS.md) e [como reconstruir a interface](#reconstrução-da-interface). |
 
 O ensaio “Comandos combinados” usa os sinais em `lab/controls.json`. Os batentes de elevação são −130° e +110° em relação ao suporte. A rolagem é limitada a ±65°. O botão de download funciona na versão servida com o ZIP. A cópia local já inclui os mesmos dados. Os arquivos em `lab/runs/` usam ponto como separador decimal e vírgula entre colunas. A exportação do navegador usa vírgula decimal e ponto e vírgula entre colunas.
 
 ## Como pilotar no celular
 
-Arraste o disco verde para deslocar o drone e o laranja para girar ou inclinar a câmera. Use os dois ao mesmo tempo. O primeiro décimo do curso é neutro. A partir daí, a velocidade pedida aumenta até o limite configurado. Segure **Subir** ou **Descer** para mudar de altura. Ao soltar os controles, a assistência de voo freia o drone e o gimbal mantém a mira.
+Arraste o [disco verde](docs/imagens/celular.png) para deslocar o drone e o laranja para girar ou inclinar a câmera. Use os dois ao mesmo tempo. O primeiro décimo do curso é neutro. A partir daí, a velocidade pedida aumenta até o limite configurado. Segure **Subir** ou **Descer** para mudar de altura. Ao soltar os controles, a assistência de voo freia o drone e o gimbal mantém a mira.
 
 No seletor de direção, **Câmera** faz o avanço acompanhar o rumo da mira. **Norte** mantém o avanço voltado para o norte. Toque no ícone de ampliar no canto da câmera para pilotar pela imagem. Na horizontal, os dois discos ficam nos cantos inferiores.
 
@@ -87,7 +102,7 @@ O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do 
 
 ## Reprodução
 
-A pasta `lab/` contém tudo para abrir ou reconstruir a simulação. Versões usadas em Linux foram Python 3.12, NumPy 2.6.0, SciPy 1.18.1, Zig 0.14.1 e g++ 15.2. O visor usa JavaScript puro. Abra o HTML diretamente ou rode os comandos abaixo a partir da pasta que contém este arquivo. A instalação de dependências é necessária só para recalcular ou recompilar. A reprodução substitui os CSV da sua cópia.
+A pasta `lab/` contém os dados e as fontes para reconstruir a simulação. Versões usadas em Linux foram Python 3.12, NumPy 2.6.0, SciPy 1.18.1, Zig 0.14.1, Node.js 22 e g++ 15.2. O visor usa JavaScript puro. Abra o HTML diretamente ou rode os comandos abaixo a partir da pasta que contém este arquivo. A instalação de dependências é necessária só para recalcular ou recompilar. A reprodução substitui os CSV da sua cópia.
 
 ```bash
 python3 -m venv .venv
@@ -141,6 +156,6 @@ Algumas métricas não se aplicam a todos os cenários. Tempos e distâncias sen
 
 O caso publicado de [Cai e colaboradores](https://rasevents.org/uploads/documents/pdfviewer/64/09/216383-0105.pdf) é uma conferência de sustentação em um ponto de outro veículo. A aproximação de 23,25 rad/s ficou 7% abaixo dos 25 rad/s medidos. Isso não calibra os transientes do Sâmara. O [F-SAM](https://iopscience.iop.org/article/10.1088/1748-3190/ac253a) é outra referência de voo real.
 
-As curvas de hélice em `curves.h` foram ajustadas aos ensaios da [UIUC](https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html). `props.json` identifica os arquivos públicos e resíduos do ajuste. Para repetir apenas esse ajuste, baixe os arquivos listados em `urls` para `lab/refs/` e execute `../.venv/bin/python curves.py` em `lab/`. O restante da reprodução usa os coeficientes já incluídos. A rotação prevista de cerca de 20.800 rpm em 209 g extrapola o ensaio da GWS DD 3×3 em torno de 15.060 rpm. A inércia da hélice é uma estimativa.
+As curvas de hélice em `curves.h` foram ajustadas aos ensaios da [UIUC Propeller Database, volume 2](https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html), de Deters, Ananda e Selig. Os 12 arquivos usados estão em `lab/refs/`. [props.json](lab/props.json) registra as URLs de origem e os resíduos. Para repetir o ajuste, execute `../.venv/bin/python curves.py` em `lab/`. O restante da reprodução usa os coeficientes já incluídos. A rotação prevista de cerca de 20.800 rpm em 209 g extrapola o ensaio da GWS DD 3×3 em torno de 15.060 rpm. A inércia da hélice é uma estimativa.
 
 O módulo inferior é axialmente simétrico. A inércia da câmera interna é esférica e a asa é rígida. O modelo simplifica a mudança do tensor com o passo. O piloto tem estimativas de estado a partir da simulação, sem reconstrução da atitude por sensores brutos. A geometria é conhecida e o início em voo parte do equilíbrio da planta com perturbações iniciais. A simulação não prova qualidade de filmagem, estabilidade comercial, tempo de bateria, resistência estrutural ou segurança de uso. A parte que mais precisa de bancada é o conjunto hélice, servo de passo e sensor de fase sob carga.
