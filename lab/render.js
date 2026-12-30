@@ -239,9 +239,11 @@ function renderField(g,w,h,map=false){
  }
  g.save();g.translate(w/2,h/2)
  if(map){
-  g.lineWidth=2.6;g.strokeStyle='#ffbd6a';g.beginPath()
-  for(const d of historyData)g.lineTo((d.pos[0]-origin[0])*k,-(d.pos[1]-origin[1])*k)
-  g.stroke()
+  if(trail){
+   g.lineWidth=2.6;g.strokeStyle='#ffbd6a';g.beginPath()
+   for(const d of historyData)g.lineTo((d.pos[0]-origin[0])*k,-(d.pos[1]-origin[1])*k)
+   g.stroke()
+  }
   g.font='bold 11px monospace';g.fillStyle='white';g.textAlign='center';g.fillText('N ↑',0,71-h/2)
   if(p.payload){
    g.rotate(-a);g.beginPath();g.moveTo(0,0);g.arc(0,0,10*k,-PI/2-.663,-PI/2+.663);g.closePath()
