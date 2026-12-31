@@ -65,8 +65,13 @@ function progress(){
  $('done').textContent=checks.filter(el=>el.checked).length+' de '+checks.length+' verificações'
 }
 $('checks').addEventListener('change',progress)
-$('restart').addEventListener('click',()=>{for(const x of checks)x.checked=false;progress()})
-progress()
+function clearChecks(){
+ for(const x of checks)x.checked=false
+ progress()
+}
+$('restart').addEventListener('click',clearChecks)
+// Browsers may restore old ticks on reload or back navigation. A new session always starts empty.
+window.addEventListener('pageshow',clearChecks)
 
 const sections=[...document.querySelectorAll('aside a')]
 let mark

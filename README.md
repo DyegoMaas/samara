@@ -52,7 +52,7 @@ A [lista elétrica](manual.html#lista) agrupa as 85 referências dos esquemas e 
 | Dados S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [414 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv), [validação pareada](hardware/s1/records/qualification.json) e [roteiro de pesagem](hardware/s1/bancada-s1.csv). |
 | Solo do Sâmara 02 | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
 | Dados do Sâmara 02 | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
-| Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |
+| Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O kit completo oferecido pelas páginas não inclui essa pasta. |
 | Desenvolvimento | [Guia para agentes](AGENTS.md) e [como reconstruir a interface](#reconstrução-da-interface). |
 
 No S1, a elevação comandada vai de −60° a +40°. A junta de elevação aceita até ±82° para compensar a inclinação. A de rolagem aceita ±18°. O comando de guinada é contínuo. O ensaio “Comandos combinados” usa os sinais em `lab/controls.json`. No Sâmara 02, os batentes de elevação são −130° e +110° em relação ao suporte. A rolagem é limitada a ±65°. O botão de download funciona na versão servida com o ZIP. A cópia local já inclui os mesmos dados. Os arquivos em `lab/runs/` usam ponto como separador decimal e vírgula entre colunas. A exportação do navegador usa vírgula decimal e ponto e vírgula entre colunas.

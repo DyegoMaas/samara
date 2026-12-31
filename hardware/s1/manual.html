@@ -129,7 +129,7 @@
    <p>O cálculo admite X de −72 a −52 mm e estação de 67 a 103 mm. A posição mais próxima do núcleo deixa 0,5 mm entre a sela (T1 ou T2) e C1 no CAD. O disco usado para a conferência tem raio de 64 mm, arredondado para cima a partir dos 63,69 mm da malha de H1. A distância mínima em X até a bandeja T3 fica em 24,5 mm. São limites de encaixe amostrados antes de refazer os furos, sem tolerâncias de impressão, flexão ou movimento dos cabos.</p>
    <ol>
     <li>Com os componentes desconectados, monte T1, T2, T5 e os quatro T02 só para posicionar a sela no braço. Coloque T4 na estação −84. Coloque T3 na estação positiva indicada, medida sobre T01 a partir do meio. A travessa cruza o braço na estação interna +22. O furo T08, paralelo ao eixo Z do rotor, atravessa a face superior em +21,49 e a inferior em +22,51. Mantenha a ponta da bateria 3S à direita ao virar o tubo em torno do eixo longo.</li>
-    <li>Pese o conjunto superior por grupos, com porcas, cabos, filme, adesivo e lastro inerte representando a hélice e as baterias. Preencha as seis linhas “Balança” na <a href="bancada-s1.csv" download>ficha de medições</a> e digite as massas na <a href="projeto.html#calibrate">calculadora de equilíbrio</a> para estimar as novas marcas. Use “Simular missão” para ensaiar as pesagens ou “Pilotar” para assumir o controle. Confira o espaço das bandejas e a altura da campana.</li>
+    <li>Pese o conjunto superior por grupos, com cabos, filme, adesivo e lastro inerte representando a hélice e as baterias. Pese M1 com a campana e H1 sem a porca da hélice. A calculadora soma essa porca à parte. Preencha as seis linhas “Balança” na <a href="bancada-s1.csv" download>ficha de medições</a> e digite as massas na <a href="projeto.html#calibrate">calculadora de equilíbrio</a> para estimar as novas marcas. Use “Simular missão” para ensaiar as pesagens ou “Pilotar” para assumir o controle. Confira o espaço das bandejas e a altura da campana.</li>
     <li>Com o eixo de giro horizontal e apoiado sem atrito significativo, observe se há posição preferida. Corrija o momento em X deslocando a sela e o momento em Y pela bandeja 3S. Repita com o eixamento conferido. A mesa inferior deve ser equilibrada separadamente.</li>
     <li>Somente depois da prova a seco, retire os packs, placas e cabos. A folha 1 do PDF vale para as massas nominais. Com os pesos reais, abra <a href="projeto.html#calibrate">Gabarito A4</a> na balança e confira a régua de 100 mm. Verifique as medidas na montagem e transfira para os tubos os centros de T08 e T09. Limpe, reinstale as proteções, monte e meça de novo. Travas positivas impedem que as bandejas dependam só da força de aperto.</li>
    </ol>
@@ -297,9 +297,9 @@
    <details open><summary>Validação independente do controlador</summary>
     <p>Com os ganhos já escolhidos, simulamos outras 1.024 combinações por motor, semente 105809. Em cada combinação comparamos o ajuste inicial com o atual. P95 é o valor que cobre 95% das missões concluídas de cada grupo.</p>
     {{VALIDATION}}
-    <p>O controle atual reduz o desvio lateral e encurta a freada. No RS, houve uma troca. O erro vertical e o de mira cresceram um pouco. O MT cumpriu mais metas, mas em um caso tocou o chão antes da hora. O RS completou a série inteira, por isso é a primeira opção para a bancada.</p>
-    <p>No caso 841, o MT passou cerca de 81% do tempo no limite de propulsão. Aos 8,31 s tocou o piso a 0,88 m/s. Aos 8,33 s a compressão chegou a 18,23 mm e excedeu o curso de 18 mm. O RS fez a mesma manobra e pousou a 0,08 m/s. O caso combina vários desvios, portanto não isola uma causa única.</p>
-    <div class="actions"><a href="index.html?motor=mt&amp;voo=critico">Rever caso 841 · MT</a><a href="index.html?motor=rs&amp;voo=critico">Rever caso 841 · RS</a></div>
+    <p>O controle atual reduz o desvio lateral e encurta a freada nos dois motores. Em troca, o erro de mira cresce um pouco e, no RS, o de altura também. O RS cumpre as metas em mais missões, mas interrompe seis, contra uma do ajuste inicial. No MT, as interrupções caem de 13 para duas. A diferença entre os motores é pequena para escolher por ela. O MT custa menos e o RS acelera um pouco mais.</p>
+    <p>Em cinco das seis interrupções do RS, a inclinação máxima passa de 37°. No caso 417, ele toca o piso aos 14,15 s a 0,16 m/s e tomba até 39°. Aos 15,14 s a compressão chega a 19,24 mm e excede o curso de 18 mm. O MT faz a mesma manobra, inclina no máximo 17° e completa a missão. O caso combina vários desvios, portanto não isola uma causa única.</p>
+    <div class="actions"><a href="index.html?motor=mt&amp;voo=critico">Rever caso 417 · MT</a><a href="index.html?motor=rs&amp;voo=critico">Rever caso 417 · RS</a></div>
     <p class="small">Em <code>qualification.csv</code>, as 8.192 linhas cobrem dois motores, dois ajustes e duas séries. Uma delas repete os sorteios da seleção. Mantenha essa comparação separada das {{COUNT}} simulações da campanha.</p>
    </details>
    <details><summary>Critérios, variações e limites</summary>
@@ -326,14 +326,15 @@
    <p>Ordem sugerida para a primeira sessão. Marque o que já conferiu. A lista fica apenas nesta página e se apaga ao recarregar.</p>
    <div class="actions"><a href="bancada-s1.csv" download>Baixar ficha para medições ↓</a></div>
    <div id="checks">
-    <label><input type="checkbox">Medi Q1 e Q2, os eixos, as hélices e os apoios dos rolamentos. Pesei as peças sem suportes.</label>
-    <label><input type="checkbox">Verifiquei a captura dos pinos de A01 e J01 e a retenção de L4, L5, engrenagens, bateria e eletrônica.</label>
-    <label><input type="checkbox">Testei com lastro os quatro apoios, o curso das hastes e a folga da lente em todo o movimento. A asa gira livre à mão.</label>
-    <label><input type="checkbox">Com as baterias desconectadas, confirmei polaridade, isolamento entre os dois domínios e continuidade de cada rede.</label>
-    <label><input type="checkbox">Com fonte limitada, X1 removido, ESC e atuadores desligados, conferi 5 V e 3,3 V nos terminais. Os fios MCU_R e MCU_C estavam soltos durante a programação por USB. Não houve retorno pelos sinais.</label>
-    <label><input type="checkbox">Em dispositivo de ensaio isolado, verifiquei a latência dos comandos, os limites dos servos, a corrente do N20 e as leituras de E1 e E2 sem hélice.</label>
-    <label><input type="checkbox">Em carga artificial, observei queda de tensão, retorno de corrente, temperatura, watchdog, corte físico, perda de sinal e recuperação após falha.</label>
-    <label><input type="checkbox">Registrei pesos, dimensões, corrente, temperatura e folgas para revisar o modelo antes de avançar.</label>
+    <label><input type="checkbox" autocomplete="off">Medi Q1 e Q2, os eixos, as hélices e os apoios dos rolamentos. Pesei as peças sem suportes.</label>
+    <label><input type="checkbox" autocomplete="off">Verifiquei a captura dos pinos de A01 e J01 e a retenção de L4, L5, engrenagens, bateria e eletrônica.</label>
+    <label><input type="checkbox" autocomplete="off">Testei com lastro os quatro apoios, o curso das hastes e a folga da lente em todo o movimento. A asa gira livre à mão.</label>
+    <label><input type="checkbox" autocomplete="off">Com as baterias desconectadas, confirmei polaridade, isolamento entre os dois domínios e continuidade de cada rede.</label>
+    <label><input type="checkbox" autocomplete="off">Com fonte limitada e as saídas de U7 e U8 ainda soltas das placas, medi 5 V e a polaridade em cada regulador.</label>
+    <label><input type="checkbox" autocomplete="off">Com fonte limitada, X1 removido, ESC e atuadores desligados, conferi 5 V e 3,3 V nos terminais. Os fios MCU_R e MCU_C estavam soltos durante a programação por USB. Não houve retorno pelos sinais.</label>
+    <label><input type="checkbox" autocomplete="off">Em dispositivo de ensaio isolado, verifiquei a latência dos comandos, os limites dos servos, a corrente do N20 e as leituras de E1 e E2 sem hélice.</label>
+    <label><input type="checkbox" autocomplete="off">Em carga artificial, observei queda de tensão, retorno de corrente, temperatura, watchdog, corte físico, perda de sinal e recuperação após falha.</label>
+    <label><input type="checkbox" autocomplete="off">Registrei pesos, dimensões, corrente, temperatura e folgas para revisar o modelo antes de avançar.</label>
    </div>
    <div class="checkline"><b id="done" role="status"></b><button type="button" id="restart">Desmarcar</button></div>
    <div class="notice"><strong>A lista termina antes do ensaio rotativo</strong>
