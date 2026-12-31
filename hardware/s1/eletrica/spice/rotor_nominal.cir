@@ -1,0 +1,12 @@
+S1 / rotor_nominal / constant-current pulse, estimates in SI
+V1 pack 0 5.0
+R1 pack lead 0.045000000
+L1 lead bus 1.0u
+R2 bus cap 0.042
+C1 cap 0 220u
+I1 bus 0 PULSE(0.34 1.92 500u 30u 30u 7m 50m)
+.tran 0.5u 10m
+.measure tran low MIN v(bus) FROM=0.5m TO=7.5m
+.measure tran high MAX v(bus) FROM=7.5m TO=10m
+.measure tran settled AVG v(bus) FROM=6m TO=7m
+.end

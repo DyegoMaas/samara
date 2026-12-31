@@ -87,6 +87,8 @@ body{font-weight:500}
 .shade3{color:#52646e;background:#e3e9eb}
 #s1Read+.small{margin-top:14px}
 .step-warning{display:block;color:#904512;margin-top:5px;font-size:.82rem;line-height:1.25}
+#s1Results .weigh-link{font-size:.88rem;text-align:center}
+#s1Results .weigh-link a{display:inline-block;padding:10px 0}
 .sample-track button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .status-key{margin:9px 0 16px;gap:12px 20px;font-size:.86rem}
 .status-key span:first-child{color:#00685d}.status-key span:nth-child(2){color:#94440d}.status-key span:nth-child(3){color:#a03328}.status-key span:nth-child(4){color:#53636c}

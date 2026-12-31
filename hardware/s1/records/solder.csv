@@ -1,0 +1,91 @@
+kind,net,source,target,mm,awg
+chicote,BT1_P,BT1.+,F1.1,35,18
+chicote,FUSED_R,F1.2,R-A.WP1,135,18
+chicote,BUS_R,R-A.WP2,X1.1,25,18
+chicote,ESC_IN,X1.2,C1.1 + D1.1 + ESC1.B+,30,18
+chicote,G_R,BT1.-,R-A.WP3,190,18
+chicote,G_R,R-A.WP4,C1.2 + D1.2 + ESC1.B-,35,18
+chicote,PH_U,ESC1.A,M1.U,285,20
+chicote,PH_V,ESC1.B,M1.V,285,20
+chicote,PH_W,ESC1.C,M1.W,285,20
+chicote,BUS_R,R-A.WP5,U8.I+,50,22
+chicote,G_R,R-A.WP6,U8.I-,50,22
+chicote,5V_R,C2.1 + U8.O+,R-B.WP1,80,24
+chicote,G_R,C2.2 + U8.O-,R-B.WP2,80,24
+chicote,5V_R,C2.1 + U8.O+,R-C.WP9,85,24
+chicote,G_R,C2.2 + U8.O-,R-C.WP8,85,24
+chicote,3V3_R,R-A.WP10,R-B.WP14,50,28
+chicote,ALERT_N,R-A.WP7,U1.12,50,28
+chicote,SDA_R,R-A.WP8,R-B.WP13,50,28
+chicote,SCL_R,R-A.WP9,R-B.WP12,50,28
+chicote,3V3_R,R-B.WP15,R-C.WP6,35,28
+chicote,IN_A1,U1.7,R-C.WP2,35,28
+chicote,IN_A2,U1.8,R-C.WP3,35,28
+chicote,FAULT_N,U1.2,R-C.WP7,35,28
+chicote,WAKE,U1.6,R-C.WP1,35,28
+chicote,THROTTLE,R-B.WP20,ESC1.SIG,80,28
+chicote,G_R,R-B.WP21,ESC1.S-,80,28
+chicote,3V3_R,R-B.WP11,E1.WP1,145,28
+chicote,G_R,R-B.WP10,E1.WP2,145,28
+chicote,SDA_R,R-B.WP8,E1.WP3,145,28
+chicote,SCL_R,R-B.WP9,E1.WP4,145,28
+chicote,IR_A,R-B.WP23,E2.WP1,250,28
+chicote,IR_C,R-B.WP24,E2.WP3,250,28
+chicote,G_R,R-B.WP25,E2.WP2,250,28
+chicote,Y_A,R-C.WP4,C15.1 + M2.A,105,26
+chicote,Y_B,R-C.WP5,C15.2 + M2.B,105,26
+chicote,5V_R,C2.1 + U8.O+,S1.P,230,24
+chicote,G_R,C2.2 + U8.O-,S1.G,230,24
+chicote,PITCH_PWM,R-B.WP22,S1.S,160,28
+chicote,BT2_P,BT2.+,F2.1,30,22
+chicote,BUS_C,F2.2,C16.1 + U7.I+,45,22
+chicote,G_C,BT2.-,C16.2 + U7.I-,75,22
+chicote,5V_C,C17.1 + U7.O+,C-A.WP5,60,24
+chicote,G_C,C17.2 + U7.O-,C-A.WP6,60,24
+chicote,5V_C,C17.1 + U7.O+,C-B.WP1,90,24
+chicote,G_C,C17.2 + U7.O-,C-B.WP2,90,24
+chicote,BUS_C,C16.1 + U7.I+,C-B.WP3,90,28
+chicote,3V3_C,C-B.WP7,C21.1 + U6.V,30,28
+chicote,G_C,C-B.WP9,C21.2 + U6.AD0 + U6.G,30,28
+chicote,SDA_C,C-B.WP10,U6.SDA,30,28
+chicote,SCL_C,C-B.WP11,U6.SCL,30,28
+chicote,IMU_INT,U5.6,U6.INT,30,28
+chicote,5V_C,C17.1 + U7.O+,C22.1 + U13.5V,90,28
+chicote,G_C,C17.2 + U7.O-,C22.2 + U13.G,90,28
+chicote,FLOW_TX,U5.11,U13.RX,80,28
+chicote,FLOW_RX,U5.12,U13.TX,80,28
+chicote,5V_C,C17.1 + U7.O+,C24.1 + U14.5V,80,28
+chicote,G_C,C17.2 + U7.O-,C24.2 + U14.G,80,28
+chicote,RC_TX,U5.7,U14.RX,50,28
+chicote,RC_RX,U5.8,U14.TX,50,28
+chicote,ROLL_3,U5.9,C-A.WP1,75,28
+chicote,TILT_3,U5.10,C-A.WP3,75,28
+chicote,REC_CTL,U5.13,C-A.WP9,75,28
+chicote,REC_OK,U5.2,C-A.WP10,75,28
+chicote,CAM_V,C25.1 + D2.1,U12.5V,120,26
+chicote,G_C,C-A.WP8,U12.G,120,26
+chicote,REC,C-A.WP11,U12.D0,120,28
+chicote,ACK,C-A.WP12,U12.D1,120,28
+chicote,5V_C,C17.1 + U7.O+,S2.P,105,24
+chicote,G_C,C17.2 + U7.O-,S2.G,105,24
+chicote,ROLL_PWM,C-A.WP2,S2.S,80,28
+chicote,5V_C,C17.1 + U7.O+,S3.P,145,24
+chicote,G_C,C17.2 + U7.O-,S3.G,145,24
+chicote,TILT_PWM,C-A.WP4,S3.S,125,28
+local,MCU_R,R-B.WP3,U1.5V,28,26
+local,G_R,R-B.WP4,U1.GND,28,26
+local,3V3_R,R-B.WP5,U1.3V3,28,28
+local,SDA_R,R-B.WP6,U1.4,28,28
+local,SCL_R,R-B.WP7,U1.5,28,28
+local,RPM,R-B.WP16,U1.1,28,28
+local,ESC_3,R-B.WP17,U1.9,28,28
+local,STEP_3,R-B.WP18,U1.10,28,28
+local,ENABLE,R-B.WP19,U1.11,28,28
+local,5V_C,C-A.WP7,D2.2,12,26
+local,MCU_C,C-B.WP4,U5.5V,28,26
+local,G_C,C-B.WP5,U5.GND,28,26
+local,ADC_2S,C-B.WP6,U5.1,28,28
+local,3V3_C,C-B.WP8,U5.3V3,28,28
+local,SDA_C,C-B.WP12,U5.4,28,28
+local,SCL_C,C-B.WP13,U5.5,28,28
+derivação,G_C,C-A.WP8,C25.2,0,

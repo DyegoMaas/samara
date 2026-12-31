@@ -1,0 +1,12 @@
+S1 / module_resistive / constant-current pulse, estimates in SI
+V1 pack 0 5.0
+R1 pack lead 0.100000000
+L1 lead bus 1.0u
+R2 bus cap 0.042
+C1 cap 0 470u
+I1 bus 0 PULSE(0.65 2.68 500u 30u 30u 7m 50m)
+.tran 0.5u 10m
+.measure tran low MIN v(bus) FROM=0.5m TO=7.5m
+.measure tran high MAX v(bus) FROM=7.5m TO=10m
+.measure tran settled AVG v(bus) FROM=6m TO=7m
+.end

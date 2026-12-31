@@ -1,0 +1,176 @@
+[
+  {
+    "ref": "M1",
+    "item": "RS2205S · 2300 KV",
+    "qty": 1,
+    "price": 199.99,
+    "shop": "Drive Collection",
+    "note": "3S. Confirmar eixo M5 e rosca da versão enviada.",
+    "link": "https://www.drivecollection.com.br/motor-brushless-e-max-rs2205s-2300kv-racespec-drone-fpv",
+    "variant": "rs"
+  },
+  {
+    "ref": "M1",
+    "item": "MT2204 · 2300 KV CCW",
+    "qty": 1,
+    "price": 65.76,
+    "shop": "Fedablio",
+    "note": "3S. O anúncio indica 25 g. Pesar a unidade e os cabos.",
+    "link": "https://fedablio.com.br/loja/produto/motor-brushless-emax-2204-kv2300-ccw/",
+    "variant": "mt"
+  },
+  {
+    "ref": "M2",
+    "item": "N20 · 6 V / 1.000 rpm",
+    "qty": 1,
+    "price": 37.9,
+    "shop": "Smart Kits",
+    "note": "Guinada. Medir torque e rotação em 5 V sob carga.",
+    "link": "https://www.smartkits.com.br/mini-motor-dc-n20-com-caixa-de-reducao-6v-1000rpm"
+  },
+  {
+    "ref": "S1 S2 S3",
+    "item": "Tower Pro MG90S",
+    "qty": 3,
+    "price": 34.99,
+    "shop": "Casa da Robótica",
+    "note": "Passo, rolagem e elevação. Verificar a cruzeta e a posição das abas.",
+    "link": "https://www.casadarobotica.com.br/robotica/atuadores/servos/micro-servo-motor-tower-pro-mg90s-metal-gear-com-acessorios"
+  },
+  {
+    "ref": "H1",
+    "item": "APC 5 × 4E-3 B4",
+    "qty": 1,
+    "price": 39.99,
+    "shop": "Drive Collection",
+    "note": "Pacote B4. Instalar só uma tripá padrão, sem o sufixo P.",
+    "link": "https://www.drivecollection.com.br/helice-apc-5x4e-3-b4-fpv-racing-lp305040e-b4"
+  },
+  {
+    "ref": "BT1",
+    "item": "Tattu 650 mAh 3S",
+    "qty": 1,
+    "price": 120,
+    "shop": "Helitec",
+    "note": "75C, XT30. Referência superior de 59 g.",
+    "link": "https://helitec.com.br/TATTU-650MAH-3S-75C"
+  },
+  {
+    "ref": "BT2",
+    "item": "Tattu 450 mAh 2S",
+    "qty": 1,
+    "price": 80,
+    "shop": "Helitec",
+    "note": "75C, JST-SYP. Referência inferior de 29 g.",
+    "link": "https://helitec.com.br/baterias2s/BATERIA-TATTU-450MAH-2S-75C-JST"
+  },
+  {
+    "ref": "ESC1",
+    "item": "Skywalker 20 A V2",
+    "qty": 1,
+    "price": 169.99,
+    "shop": "Magalu",
+    "note": "Confirmar versão normal, 45 × 23 × 8 mm. Isolar o BEC.",
+    "link": "https://www.magazineluiza.com.br/controlador-de-velocidade-esc-hobbywing-skywalker-20a-v2-ubec-brushless-para-aeromodelo-motor-sem-escova-speed-controller-aeromodelismo-aviao-rc/p/hk7ba1a83a/es/mlsm/"
+  },
+  {
+    "ref": "U7 U8",
+    "item": "UBEC THA005201",
+    "qty": 2,
+    "price": 49.9,
+    "shop": "Action Modelismo",
+    "note": "Um regulador de 5 V por domínio. Confirmar estoque e medidas.",
+    "link": "https://www.actionmodelismo.com.br/baterias-pilhas-packs/ubecbecreguladordevoltagem3a5vbrushlessreceptorservotha005201"
+  },
+  {
+    "ref": "E1",
+    "item": "Módulo AS5600 · alternativa à placa E1",
+    "qty": 1,
+    "price": 24.9,
+    "shop": "Smart Kits",
+    "note": "Substitui E1, C7 e C8 juntos após conferir a placa, o ímã diametral e os pull-ups a 3,3 V.",
+    "link": "https://www.smartkits.com.br/modulo-encoder-magnetico-as5600"
+  },
+  {
+    "ref": "U6",
+    "item": "GY-521 / MPU-6050",
+    "qty": 1,
+    "price": 26.9,
+    "shop": "Eletrogate",
+    "note": "Confirmar versão, tensão no CI e nível do barramento.",
+    "link": "https://www.eletrogate.com/acelerometro-e-giroscopio-3-eixos-6-dof-mpu-6050-gy-521"
+  },
+  {
+    "ref": "B01 B03",
+    "item": "Rolamento 688 ZZ",
+    "qty": 3,
+    "price": 13.25,
+    "shop": "GTMax3D",
+    "note": "8 × 16 × 5 mm. Dois na junta e um no colar livre.",
+    "link": "https://www.gtmax3d.com.br/componentes/rolamento-688zz"
+  },
+  {
+    "ref": "U14",
+    "item": "Happymodel EP1 TCXO",
+    "qty": 1,
+    "price": 120.9,
+    "shop": "MaxVision",
+    "note": "Envio internacional. Requer transmissor ELRS compatível.",
+    "link": "https://www.produtoramaxvision.com.br/loja/produto/happymodel-ep1-tcxo-receptor-elrs-2-4-ghz-ultraleve"
+  },
+  {
+    "ref": "U13",
+    "item": "MicoAir MTF-01",
+    "qty": 1,
+    "price": 278,
+    "shop": "Ubuy Brasil",
+    "note": "Importado, sem frete nem tributos. Confirmar versão com protocolo Micolink antes de comprar.",
+    "link": "https://www.ubuy.com.br/pt/product/IDJ5DSH8S-micoair-optical-flow-lidar-sensor-mtf-01-compatible-with-ardupilot-px4-inav-inav"
+  },
+  {
+    "ref": "B02",
+    "item": "Rolamento 6800 ZZ",
+    "qty": 2,
+    "price": 8,
+    "shop": "Honda Suprimentos",
+    "note": "10 × 19 × 5 mm. Verificar a largura antes de prensar.",
+    "link": "https://hondasuprimentos.com.br/produto/6800-zz-rol-rigido-de-esfera/"
+  },
+  {
+    "ref": "U1 U5",
+    "item": "ESP32-S3-Zero",
+    "qty": 2,
+    "price": 77.9,
+    "shop": "ACEPIC",
+    "note": "Confirmar pinagem e dimensões da versão anunciada. Uma por domínio.",
+    "link": "https://www.acepic.com.br/placa-esp32-s3-zero"
+  },
+  {
+    "ref": "U12",
+    "item": "XIAO ESP32S3 Sense",
+    "qty": 1,
+    "price": null,
+    "shop": "RoboCore",
+    "note": "O item de R$ 169,00 na RoboCore estava esgotado. Alternativa importada 113991115 na DigiKey, em dólar. Incluir microSD.",
+    "link": "https://www.robocore.net/seeed-studio/seeed-studio-xiao-esp32s3-sense",
+    "alternative": "https://www.digikey.com.br/pt/products/detail/seeed-technology-co-ltd/113991115/18724504"
+  },
+  {
+    "ref": "U3",
+    "item": "INA226AIDGSR",
+    "qty": 1,
+    "price": null,
+    "shop": "Mouser",
+    "note": "CI para a medição em derivação. Shunt de 2 mΩ à parte.",
+    "link": "https://br.mouser.com/pt/ProductDetail/Texas-Instruments/INA226AIDGSR"
+  },
+  {
+    "ref": "U2",
+    "item": "DRV8833 PWP",
+    "qty": 1,
+    "price": null,
+    "shop": "Mouser",
+    "note": "DRV8833PWP, com pad térmico. Cotação em moeda estrangeira.",
+    "link": "https://br.mouser.com/pt/ProductDetail/Texas-Instruments/DRV8833PWP"
+  }
+]

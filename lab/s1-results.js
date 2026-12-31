@@ -143,7 +143,7 @@ function s1Study(){
    const dimensions=scale?item('Massa total',fmt(r.weight,2)+' g')+item('Travessa X',fmt(mount,2)+' mm')+
     item('Estação 3S',fmt(pack,2)+' mm'):''
    const data=scale?dimensions+(r.end?'':motion+side):r.end?(r.moveCross?side:''):dynamic+motion+error
-   const detail=c===3?'':action(id,'sample','▶ Reproduzir')
+   const detail=c===3?'<div class="weigh-link"><a href="projeto.html?motor='+id+'&balanca='+scale.query+'#calibrate">Rever pesos ↗</a></div>':action(id,'sample','▶ Reproduzir')
    return '<div class="study-row"><div><b>'+builds[id].motor+'</b><div class="s1-label shade'+c+'">'+label+'</div>'+(warning?'<small class="step-warning">'+warning+'</small>':'')+'</div>'+
     '<div class="sample-grid">'+data+'</div>'+detail+'</div>'
   }).join('')

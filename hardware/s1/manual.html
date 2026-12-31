@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102c37">
+<title>Sâmara S1 · Caderno de bancada</title>
+{{ICON}}
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+ <div class="page mast">
+  <a class="logo" href="index.html" aria-label="Sâmara, abrir simulador">{{LOGO}}<span>SÂMARA <sup>S1</sup><small>Laboratório de voo</small></span></a>
+  <nav aria-label="Laboratório"><a href="index.html">Simulador</a><a href="projeto.html">Projeto</a><a href="index.html#ensaios">Ensaios</a><a href="#inicio" aria-current="page">Manual</a></nav>
+  <a class="main-btn" href="samara-s1.zip" download data-kit>{{DOWN}} Baixar kit</a>
+ </div>
+</header>
+<main id="inicio" class="page">
+ <div class="title">
+  <div>
+   <div class="flag">SÂMARA S1 &nbsp; / &nbsp; MONOCÓPTERO EXPERIMENTAL</div>
+   <h1>Caderno de bancada</h1>
+   <p>Da escolha do motor à primeira montagem sem hélice. Os códigos aqui abrem as mesmas peças que você vê no simulador.</p>
+  </div>
+  <div class="actions"><a class="main-btn" href="projeto.html">{{LAYERS}} Explorar em 3D</a><a class="btn" href="gabaritos-s1.pdf">Gabaritos A4 ↗</a></div>
+ </div>
+ <div class="book">
+ <aside aria-label="Neste caderno">
+  <a href="#inicio">Visão geral</a>
+  <a href="#impressao">01 &nbsp; Impressão</a>
+  <a href="#montagem">02 &nbsp; Montagem</a>
+  <a href="#equilibrio">03 &nbsp; Equilíbrio</a>
+  <a href="#eletrica">04 &nbsp; Elétrica</a>
+  <a href="#placas">04B &nbsp; Placas</a>
+  <a href="#pinagem">05 &nbsp; Ligações</a>
+  <a href="#compras">06 &nbsp; Compras</a>
+  <a href="#ensaios">07 &nbsp; Ensaios</a>
+  <a href="#bancada">08 &nbsp; Bancada</a>
+  <a href="#arquivos">09 &nbsp; Arquivos</a>
+ </aside>
+ <article>
+  <div class="hero">
+   <div class="facts">
+    <div><small>RS2205S</small><b>{{RS}} g</b></div>
+    <div><small>MT2204</small><b>{{MT}} g</b></div>
+    <div><small>Raio aerodinâmico</small><b>514 mm</b></div>
+    <div><small>Impressão</small><b>PETG · 0,4 mm</b></div>
+   </div>
+   <p>Uma tripá comercial empurra o braço tangencialmente. A asa gira com o núcleo e muda de passo a cada volta. A câmera fica abaixo do eixo, em outro corpo. Um motorredutor faz a guinada contínua e dois servos inclinam a lente.</p>
+   <p>Comece pelo <a href="index.html?voo=missao">voo de 20 segundos</a>. Compare o <a href="index.html?motor=mt&amp;voo=missao">MT2204 na mesma missão</a> e inspecione as peças no <a href="projeto.html">modelo 3D</a>.</p>
+  </div>
+  <div class="notice">
+   <strong>Estágio de protótipo</strong>
+   <p>Massas, folgas e desempenho vêm de geometria, fichas técnicas e simulação. As peças ainda precisam de medição. O pacote inclui esquemas, sete placas e ligações para revisão. Faltam o firmware embarcado, a validação dos componentes recebidos e os ensaios reais. Comece com montagem a seco, sem a tripá e sem baterias conectadas.</p>
+  </div>
+  <section id="impressao">
+   <div class="flag">01 &nbsp; / &nbsp; FABRICAÇÃO</div><h2>Comece pelos encaixes</h2>
+   <p>Use a mesa <b>00_encaixes</b> antes das demais. Q1 reproduz a face do suporte de tração. Em Q2, o canto recortado indica o início. Confira da esquerda para a direita os diâmetros 19,24 / 16,20 / 10,28 / 8,15 mm, o quadrado de 10,40 e os pequenos furos de 1,70 / 2,12 / 2,35 mm.</p>
+   <p>Os 3MF trazem as peças orientadas em 220 × 220 mm, em milímetros. Abra como geometria e escolha o perfil da sua impressora. A base de cálculo foi PETG Ø1,75 mm, bico de 0,4 mm, camada de 0,20 mm, linha de 0,45 mm, três perímetros e preenchimento de 100%. Use a temperatura indicada pelo fabricante do seu filamento.</p>
+   {{PLATES}}
+   <p><b>{{PIECES}} peças, {{STLS}} STL diferentes.</b> As mesas 01 a 04 somam {{PRINT}} g com suportes e {{TIME}} no perfil de referência. O simulador desconta os suportes e usa {{WEIGHT}} g. Com os cupons e berços, reserve pelo menos {{TOTAL_PRINT}} g, além de purga e repetições.</p>
+   <div class="actions"><a href="impressao-s1.zip" download>Mesas e STL ↓</a>{{PLATE_CSV}}</div>
+   <details id="mesas"><summary>Ver as seis mesas de 220 × 220 mm</summary>
+    <p>Vista de cima dos STL, com quadrícula de 10 mm. Toque nas peças das mesas 01 a 04 para localizá-las na montagem. Selecione um perfil de impressão antes de fatiar. Confira a margem para grampos, saia ou borda de adesão.</p>
+    <svg width="0" height="0" aria-hidden="true"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="#cededc" stroke-width=".55"/></pattern></defs></svg>
+    <div class="beds">{{LAYOUTS}}</div>
+   </details>
+   <details><summary>O que conferir no fatiador</summary>
+    <p>O cálculo usa PrusaSlicer, Arachne, densidade de 1,27 g/cm³ e suportes automáticos com limiar de 50° na mesa 01. Confira a referência de <a href="https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf#page=2">PETG da Prusament</a>. O tempo varia com máquina, perfil e material.</p>
+    <p>Inspecione a prévia de cada camada, em especial o contorno fino das nervuras, os dentes de J1 e J2 e os furos de W10. Preserve a orientação plana das hastes. Compense a variação de furo após medir os cupons. Mudar a escala de toda a peça altera os entrecentros.</p>
+    <p>Remova os suportes antes de pesar. Marque W1 a W9 em ordem de corda crescente. Faça a prova de encaixe sem forçar rolamentos. As cotas do CAD são nominais, inclusive as folgas propostas.</p>
+   </details>
+  </section>
+  <section id="montagem">
+   <div class="flag">02 &nbsp; / &nbsp; MONTAGEM</div><h2>Do eixo à ponta</h2>
+   <p>A origem fica no centro da junta. <b>+X</b> aponta para a asa, <b>+Y</b> para o bordo de ataque e <b>+Z</b> para cima. As medidas a seguir estão em milímetros. Nos <a href="gabaritos-s1.pdf">gabaritos A4</a>, use 100% e confira a régua antes de transferir qualquer cota.</p>
+   <ol class="sequence">
+    <li><h3>Núcleo e eixo principal</h3>
+     <p>Confira os ombros de <a href="projeto.html?peca=C1">C1</a>. B03 são dois 688 ZZ para o tubo J01 de 8 × 6 × 83. Assente um em cada face. Abaixo, o terceiro 688 ZZ é B01 e sustenta o colar do trem. B02 são dois 6800 ZZ para o passo da asa. Aplique força só na pista que entra com ajuste. Verifique concentricidade, retenção e giro após cada operação.</p>
+     <p>Fure J01 com o tubo fora da montagem. Medindo da extremidade inferior, J05 fica a 11,75 e J04 a 79. Os dois furos passam de lado a lado na mesma direção. Quebre as rebarbas e inspecione a parede.</p>
+     <details><summary>Ordem ao longo de J01, de cima para baixo</summary>
+      <p><b>Z de +30 a +18.</b> Tampa J3 com ímã E01, cubo de J1 e pino J04, Ø2 × 14, centrado em +26. Abaixo ficam o colar J03 de Ø14 externo e o espaçador J02 de 1.</p>
+      <p><b>+12 a −12.</b> Par B03 no núcleo. Logo abaixo, espaçador de 1, colar Ø14 × 5 e espaçador de 9,3. Os espaçadores com Ø8 interno e Ø11 externo apoiam a pista interna. Evite pré-carga por aperto dos colares.</p>
+      <p><b>−27,3 a −53.</b> B01 no colar dos pés, espaçador de 0,7, colar Ø13 × 5 e cubo de G1. O pino J05, Ø2 × 19, passa a Z = −41,25. Confirme a retenção dos dois pinos e inclua o parafuso de cada colar no espaço disponível.</p>
+     </details>
+    </li>
+    <li><h3>Quatro pés livres para girar</h3>
+     <p>Encaixe <a href="projeto.html?peca=L4">L4</a> por cima de L1, com as quatro orelhas entre os braços. Insira B01 por baixo. Feche com <a href="projeto.html?peca=L5">L5</a>, ressalto para cima. Os quatro L06 são M2 × 16, cabeças baixas para cima. As abas seguram L1 e a pista externa mesmo ao levantar o conjunto. Há 0,15 mm nominais de folga axial para B01. Confira se o giro continua livre.</p>
+     <p>Insira as quatro L2, alinhe as janelas e passe as chavetas L3. Trave cada ponta no furo de 1,2. Confira os quatro apoios em piso plano, a 110 mm do eixo. O rolamento permite que a asa ganhe velocidade sem arrastar os pés.</p>
+    </li>
+    <li><h3>Asa de passo variável</h3>
+     <p>A01 é um tubo de alumínio Ø10 × Ø8 × 500. A parte aerodinâmica vai de X = 82 a 514. São nove nervuras de perfil NACA 0015 modificado, passo de 54, corda de 112 a 148, eixo a 29% da corda e bordo de fuga de 1,4. A incidência cai de 13,4° para 10,4°.</p>
+     <p>Meça a partir do início do tubo. Os centros dos furos ficam a <b>3, 53 e 498</b>. O anel A07 vai entre o núcleo e o primeiro rolamento. Gire o conjunto para introduzir o pino A08 de 14 pela abertura superior. Após o segundo B02, entram a arruela A09, <a href="projeto.html?peca=W10">W10</a> e o segundo A08, de 16. Faça isso antes de colar as nervuras.</p>
+     <p>Numa base plana, alinhe as faces com os furos redondos dos berços Q3, Q4 e Q5 a uma mesma régua. O entalhe em V marca o eixo. Cada berço tem 5 mm de espessura. Fixe as bases sem inclinar e deixe <b>216 mm entre os planos médios</b>. O eixo ficará a cerca de 30 mm da base.</p>
+     <div class="cradle"><span>Q3 · 1 furo<b>W1 / 64 mm</b></span><span>Q4 · 2 furos<b>W5 / 280 mm</b></span><span>Q5 · 3 furos<b>W9 / 496 mm</b></span></div>
+     <p>Deslize W1 a W9, confira os centros no gabarito e passe as varetas A02 e A03 de Ø2. Antes de fixar, confirme que a ponta está 3° abaixo da raiz e que a alavanca está para cima. As faces dos berços dão apoio ao perfil inferior. Use um adesivo já ensaiado nos três materiais e deixe curar sem torcer.</p>
+     <p>A10 e A11 limitam o deslizamento pela ponta. O furo do pino fica a 2 mm do fim do tubo. Confira a borda e o apoio das cabeças. Faça a prova de tração em amostra separada. Una as páginas 7 e 8 pelas quatro miras de W5. Recorte duas peles de 45 g/m² com a margem marcada. Ajuste a seco nos dois lados. A torção exige acabamento local. Evite aquecer ou empenar o PETG.</p>
+    </li>
+    <li><h3>Servo e biela do passo</h3>
+     <p>Encaixe S1 nas abas com 29 de entrecentros. Centralize o servo separadamente, sem hélice. Use a cruzeta C03 com raio 12, o braço W10 com raio 15 e a biela C04 de aço Ø1,5 com 38 entre centros. Verifique a retenção das duas dobras e o curso de ±9° na asa. O braço do servo percorre cerca de ±11,28°.</p>
+    </li>
+    <li><h3>Tração e suporte com rasgos</h3>
+     <p>Prenda o estator à <a href="projeto.html?peca=P1">P1</a> antes de deslizar D01. A placa tem 4 de espessura, abertura central Ø8,4 e quatro rasgos de 3,45 × 4,95. Os centros radiais de 8 a 9,5 acomodam a cruz M3 de 16 × 19. O acesso traseiro foi aberto para 16 na horizontal e 19 na vertical. Prove a rosca com Q1. O M3 × 6 proposto deixa cerca de 2 de engate. Rejeite qualquer contato com bobina ou engate insuficiente.</p>
+     <p>Monte o sensor de RPM na aba de P1, voltado para uma marca de contraste na campana. Sem a tripá, meça o sinal e confirme um pulso por volta. Insira o tubo D01, de 10 × 10 × 1 × 188. Prenda D03 a 20 da ponta externa e C02 a 165 e 178. T08 fica para a fase de balanceamento.</p>
+     <p>A referência H1 é a <a href="https://www.apcprop.com/product/5x4e-3-b4/">APC 5 × 4E-3</a> padrão do pacote B4, raio 63,5 e cubo de 6,86. O modelo usa uma tripá de passo fixo, eixo em X = −180, tração em −Y, vetor de giro em −Y. Vista de frente pelo lado da porca, a rotação esperada é anti-horária. Confirme o sentido, o furo, a rosca M5 e a porca da unidade fornecida.</p>
+     <p><b>Use somente a hélice comercial.</b> Veja na <a href="gabaritos-s1.pdf#page=9">folha 9</a> a vista pela porca, a posição do cubo no eixo e o espaço restante para a fixação. O sólido H1 representa a ocupação e a torção aproximadas das pás para verificação de folga. Ele fica fora dos STL. O pacote de impressão inclui as nervuras da asa e o suporte do motor. Consulte as <a href="https://www.apcprop.com/technical-information/safety-concerns/">precauções da APC</a> e os <a href="https://www.apcprop.com/technical-information/rpm-limits/">limites da categoria</a>.</p>
+    </li>
+    <li><h3>Junta de guinada</h3>
+     <p>Instale M2 sob o patamar de C1, eixo para cima. A furação supõe 9 entre centros e rasgos de 1,9 × 3,2. Confirme a rosca e o eixo D de 3 × 10 do motor recebido. Em cima do suporte, o rebaixo de 13 × 5,1, profundidade 1,5, recebe as duas cabeças de <a href="projeto.html?peca=J06">J06</a>. O modelo supõe M1,6 × 4 com cabeça de Ø3,2 × 1,3 e engate de 2,5. Ajuste o comprimento se houver risco de interferência com a caixa.</p>
+     <p>Alinhe a face de J2 à de <a href="projeto.html?peca=J1">J1</a>. O cubo do pinhão fica para baixo. Confira o furo piloto de Ø1,65, com centro a 1,4 da base do cubo, e faça a rosca M2. Prenda o <a href="projeto.html?peca=J07">J07</a> de ponta plana contra o plano do eixo D. O parafuso sem cabeça está representado no diâmetro de núcleo. Ensaie a retenção axial e a deformação da rosca de PETG em amostra separada. Repita a inspeção depois de movimentar a junta. As duas engrenagens têm 36 dentes, módulo 1, ângulo de pressão de 20° e entrecentros nominal de 36,2.</p>
+     <p>Centralize o ímã diametral E01 sobre J3. Instale a ponte C2 após travar o eixo. Preveja retenção nos dois apoios e use E03 para posicionar o sensor E02 com a face ativa a 1 do ímã. Meça a distância e confira o ângulo em uma volta inteira. A leitura é relativa entre o núcleo e a mesa inferior.</p>
+    </li>
+    <li><h3>Mesa inferior e câmera</h3>
+     <p>Fixe G1 ao eixo com J05. Instale a 2S nas cintas G01 e o regulador U7 na aba lateral. Monte o sensor FLOW sob a aba frontal, com sua janela para baixo. Use G10 para manter a interface G02 afastada 22,5 da mesa. O suporte G2 recebe o servo de rolagem S2. A cruzeta G05 une S2 à <a href="projeto.html?peca=G3">forquilha G3</a> e tem furação a 10.</p>
+     <p>S3 inclina o berço <a href="projeto.html?peca=G4">G4</a> pela cruzeta G07, com furação a 9,2. O pivô G08 suporta o outro lado. Confira o alinhamento antes de instalar a câmera. As abas dos dois servos têm 29 entre centros. Deixe o cabo flexível acompanhar o movimento sem puxar o berço. Nenhum fio atravessa a junta de guinada.</p>
+     <p>Na simulação, a lente aceita comandos de −60° a +40°. A diferença até o limite mecânico de ±82° deixa curso para a correção da inclinação. A rolagem tem limite de ±18°. Teste os batentes de cada unidade sem energizar o motor de tração.</p>
+    </li>
+   </ol>
+   <details><summary>Folgas críticas no modelo rígido</summary>
+    {{GAPS}}
+    <p>Distâncias em posições discretas, sem a flexão da asa, empenamento, adesivos, todos os fixadores ou chicotes roteados. A folga entre dentes depende do ponto de engrenamento e da resolução da malha. Faça a prova de giro à mão em toda a volta e confira o aperto dos colares.</p>
+   </details>
+  </section>
+  <section id="equilibrio">
+   <div class="flag">03 &nbsp; / &nbsp; EQUILÍBRIO</div><h2>Marque os furos por último</h2>
+   {{BALANCE}}
+   <p>Os dois motores usam a mesma peça P1. Muda a posição da travessa. As marcas pressupõem as massas da lista. O tubo transversal T01 de 8 × 8 × 1 × 274 fica inclinado em −7,25° pelas cunhas T2 e T5. Essa inclinação também altera a distribuição de inércia que reage ao efeito giroscópico da tripá.</p>
+   <p>O cálculo admite X de −72 a −52 mm e estação de 67 a 103 mm. A posição mais próxima do núcleo deixa 0,5 mm entre a sela (T1 ou T2) e C1 no CAD. O disco usado para a conferência tem raio de 64 mm, arredondado para cima a partir dos 63,69 mm da malha de H1. A distância mínima em X até a bandeja T3 fica em 24,5 mm. São limites de encaixe amostrados antes de refazer os furos, sem tolerâncias de impressão, flexão ou movimento dos cabos.</p>
+   <ol>
+    <li>Com os componentes desconectados, monte T1, T2, T5 e os quatro T02 só para posicionar a sela no braço. Coloque T4 na estação −84. Coloque T3 na estação positiva indicada, medida sobre T01 a partir do meio. A travessa cruza o braço na estação interna +22. O furo T08, paralelo ao eixo Z do rotor, atravessa a face superior em +21,49 e a inferior em +22,51. Mantenha a ponta da bateria 3S à direita ao virar o tubo em torno do eixo longo.</li>
+    <li>Pese o conjunto superior por grupos, com porcas, cabos, filme, adesivo e lastro inerte representando a hélice e as baterias. Preencha as seis linhas “Balança” na <a href="bancada-s1.csv" download>ficha de medições</a> e digite as massas na <a href="projeto.html#calibrate">calculadora de equilíbrio</a> para estimar as novas marcas. Use “Simular missão” para ensaiar as pesagens ou “Pilotar” para assumir o controle. Confira o espaço das bandejas e a altura da campana.</li>
+    <li>Com o eixo de giro horizontal e apoiado sem atrito significativo, observe se há posição preferida. Corrija o momento em X deslocando a sela e o momento em Y pela bandeja 3S. Repita com o eixamento conferido. A mesa inferior deve ser equilibrada separadamente.</li>
+    <li>Somente depois da prova a seco, retire os packs, placas e cabos. A folha 1 do PDF vale para as massas nominais. Com os pesos reais, abra <a href="projeto.html#calibrate">Gabarito A4</a> na balança e confira a régua de 100 mm. Verifique as medidas na montagem e transfira para os tubos os centros de T08 e T09. Limpe, reinstale as proteções, monte e meça de novo. Travas positivas impedem que as bandejas dependam só da força de aperto.</li>
+   </ol>
+   <div class="note">A soma dos momentos estáticos pode zerar e a vibração continuar. A calculadora mantém o centro original de cada grupo. Faça balanceamento dinâmico em dois planos em equipamento apropriado antes de cogitar qualquer teste giratório.</div>
+   <div class="actions">{{BOM}}</div>
+  </section>
+  <section id="eletrica">
+   <div class="flag">04 &nbsp; / &nbsp; ELÉTRICA</div><h2>Duas baterias e uma junta livre</h2>
+   <p>O rotor e o módulo levam alimentação e processador próprios. Assim a câmera pode dar voltas completas e o eixo fica livre de fios e de anel coletor. A separação exige telemetria entre as duas metades e monitoramento das duas baterias.</p>
+   <div class="circuit">
+    <div>
+     <h3>Rotor <small>G_R</small></h3>
+     <div class="source"><strong>BT1 &nbsp; 3S · 650 mAh</strong><small>11,1 V nominais · XT30</small></div>
+     <span>F1 · 15 A &nbsp; → &nbsp; R1 · 2 mΩ</span>
+     <div class="bus"><b>BUS_R</b><p>X1 → ESC1 → M1</p><p>U8 → 5 V / 3 A</p></div>
+     <div class="bus"><b>5V_R</b><p>S1 · passo</p><p>U2 → M2 · guinada</p><p>U4 · PWM</p><p>FB1 → U1 · controle</p></div>
+     <div class="bus"><b>3V3_R</b><p>E1 · fase &nbsp; / &nbsp; E2 + U9 · RPM</p><p>U3 · tensão e corrente</p></div>
+     <a href="samara-rotor.pdf">Abrir esquema do rotor ↗</a>
+    </div>
+    <div>
+     <h3>Módulo <small>G_C</small></h3>
+     <div class="source"><strong>BT2 &nbsp; 2S · 450 mAh</strong><small>7,4 V nominais · JST-SYP</small></div>
+     <span>F2 · 3 A</span>
+     <div class="bus"><b>BUS_C</b><p>R19 + R20 → ADC</p><p>U7 → 5 V / 3 A</p></div>
+     <div class="bus"><b>5V_C</b><p>U10 → S2 e S3 · PWM</p><p>U13 + U14 · fluxo e rádio</p><p>D2 → U12 · câmera</p><p>FB2 → U5 · navegação</p></div>
+     <div class="bus"><b>3V3_C</b><p>U6 · IMU</p><p>R21 + R22 · I²C</p></div>
+     <a href="samara-modulo.pdf">Abrir esquema do módulo ↗</a>
+    </div>
+    <p>U1 &nbsp; ⇄ &nbsp; rádio entre os controladores &nbsp; ⇄ &nbsp; U5</p>
+   </div>
+   <p class="small">As setas representam o caminho principal. Confira cada pino nos esquemas. Os reguladores alimentam diretamente os servos. U4 e U10 só comandam os sinais PWM. G_R e G_C permanecem separados.</p>
+   <h3>Tração e segurança de partida</h3>
+   <p>F1 fica junto à bateria. R1 é o shunt positivo de 2 mΩ, 2 W e 1%, como o <a href="https://www.digikey.com.br/en/products/detail/yageo/PA2512FKF070R002E/5138656">Yageo PA2512</a>. Leve as duas trilhas Kelvin dos próprios terminais a R4 e R5. O <a href="https://www.ti.com/lit/ds/symlink/ina226.pdf">INA226</a> mede o barramento antes do laço físico X1. A entrada positiva de ESC1 só recebe tensão com esse laço fechado. Remover X1 deixa a lógica e a junta alimentadas.</p>
+   <p>Instale C1, de 470 µF / 25 V e baixa resistência série, e o supressor D1 junto à entrada do ESC. O cátodo de D1 fica em ESC_IN. A tensão de limitação do <a href="https://www.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smbj_datasheet.pdf.pdf#page=3">SMBJ13A</a> depende da corrente de surto. Verifique com osciloscópio a tensão efetiva e a tolerância do ESC. Confira a curva tempo × corrente e a capacidade de interrupção dos <a href="https://static6.arrow.com/aropdfconversion/cea410e0f3bacc8bc5f191004b8c0b90c6eea609/littelfuse_datasheet_297_mini32v_r4.0.pdf#page=2">fusíveis DC</a> antes de escolher o porta-fusível.</p>
+   <p>O <a href="https://www.hobbywing.com/en/uploads/file/20250930/64b726be7a56c9f415385f77683cdc46.pdf#page=1">Skywalker 20 A V2</a> recebe o PWM e o retorno de sinal. <b>Isole o condutor vermelho do BEC</b> para evitar paralelismo com U8. Em repouso R12 mantém Q1 desligado, R13 inibe a saída de U4 e R10 mantém o sinal baixo. O pulso só é habilitado pelo GP11 de U1. Confirme o comportamento ao ligar, reiniciar e perder sinal com o ESC sem hélice.</p>
+   <h3>Guinada, fase e passo</h3>
+   <p>A ponte A do <a href="https://www.ti.com/lit/ds/symlink/drv8833.pdf">DRV8833PWP</a> comanda M2. Solde o pad térmico a G_R. R16 de 0,82 Ω dá um limiar nominal de 244 mA pelo valor típico de 0,2 V. A ponte B fica inativa. R18 mantém o circuito em espera. Leia nFAULT em GP2. Verifique no banco o arranque, a tensão regenerada e o aquecimento, inclusive quando a asa arrasta o motorredutor.</p>
+   <p><a href="https://www.mouser.com/pdfdocs/AMS_AS5600_Datasheet_EN.PDF#page=3">AS5600</a> a 3,3 V com os pinos 1 e 2 unidos, endereço 0x36, DIR em G_R e PGO livre. Mantenha um par de resistores de polarização por barramento, considerando os que já estiverem nas placas. O INA226 fica em 0x40. A leitura da campana usa o <a href="https://www.onsemi.com/pdf/datasheet/qre1113-d.pdf">QRE1113GR</a> e a entrada Schmitt de U9. Meça a qualidade do pulso com as fases do motor em atividade.</p>
+   <h3>Navegação e câmera</h3>
+   <p>U1 e U5 usam o <a href="https://docs.waveshare.com/ESP32-S3-Zero">ESP32-S3-Zero</a>. Os sinais para o ESC e para os servos passam pelos <a href="https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf#page=3">SN74AHCT125</a> a 5 V. Nos microcontroladores, mantenha os sinais em 3,3 V. Confirme a alimentação real do MPU-6050 depois do regulador da GY-521. Use a variante compatível e AD0 baixo para 0x68.</p>
+   <p>O ADC de U5 vê 2,084 V com a 2S a 8,4 V pelo divisor de 100 kΩ / 33 kΩ. Calibre no multímetro. O divisor mede o pack inteiro. Confira as células pelo conector de balanço. U13 recebe 5 V e envia Micolink por UART de 3,3 V a 115.200 baud. O <a href="https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/">EP1 TCXO</a> usa outro par serial, <a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/">CRSF com TX e RX cruzados</a>.</p>
+   <p>O <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/">XIAO ESP32S3 Sense</a> grava localmente em microSD. O sinal REC solicita gravação em D0 e ACK em D1 confirma. D2 tem o cátodo voltado para CAM_V. Confirme a queda sob escrita. Programe por USB com as baterias removidas e evite alimentar as placas pelos sinais. O vídeo da cena 3D é renderizado pelo navegador. A transmissão de vídeo real fica fora deste circuito.</p>
+   <details><summary>Orçamento de corrente e queda de tensão</summary>
+    <p>U7 e U8 são dois <a href="https://www.actionmodelismo.com.br/baterias-pilhas-packs/ubecbecreguladordevoltagem3a5vbrushlessreceptorservotha005201">reguladores de 5 V / 3 A</a>. No rotor, reservei 0,90 A para S1, 0,25 A para M2, 0,55 A para o controlador e 0,22 A para sensores e margem. No módulo, 0,80 A para cada servo, 0,45 A para U5, 0,40 A para vídeo e 0,23 A para os sensores e o rádio. São hipóteses de pico. Meça os servos sob carga e descarte o regulador se a tensão cair ou a corrente exceder a especificação.</p>
+    {{POWER}}
+    <p>O ngspice aplica um degrau de 7 ms com rampa de 30 µs. Na 3S, o pico de corrente vem da missão. O laço pressupõe 450 mm totais de <a href="https://www.powerstream.com/Wire_Size.htm">AWG 18</a>, 12 mΩ em conexões, 2 mΩ no shunt e 45 ou 100 mΩ no pack. As linhas de 5 V têm fontes equivalentes, com 220 µF no rotor e 470 µF no módulo. A última coluna traz o máximo após o pulso.</p>
+    <p>O cenário fraco pode levar a 3S abaixo de 9 V. Investigue a resistência do pack, o limite do ESC e o estado de cada célula antes de prosseguir. O ensaio elétrico avalia a sensibilidade à impedância. O voo calcula potência com tensão terminal informada e não reproduz a lógica interna de corte, a chaveação, regeneração ou a resposta térmica dos reguladores.</p>
+   </details>
+   <details><summary>O que os controladores ainda precisam executar</summary>
+    <ol>
+     <li>U5 trata a IMU, o <a href="https://micoair.com/en/docs/sensors/sensors/mtf-01-sensors">MTF-01</a>, os comandos CRSF, os servos de câmera e o estado da 2S. Aceite o fluxo apenas com qualidade válida. O modelo limita o uso a mais de 60 lux e altura entre 8 cm e 5 m. Abaixo de 8 cm ainda pode haver medição de distância.</li>
+     <li>U5 envia comandos, atitude, velocidades e tempo a U1 por rádio local. U1 combina o rumo do módulo com o ângulo relativo de E1 e retorna fase, RPM, tensão, corrente e falhas. Uma possibilidade é ESP-NOW com número de sequência, relógios sincronizados e validade por pacote. Teste convivência com ELRS em 2,4 GHz. Não há magnetômetro para corrigir a deriva absoluta de rumo.</li>
+     <li>U1 comanda o passo por fase, a tração por RPM e a guinada por torque. O modelo calcula controle a cada 2 ms, navegação a cada 20 ms e servos a 50 Hz. A 480 rpm, 1 ms equivale a 2,88° de fase. Meça a distribuição dos atrasos antes de usar os ganhos do simulador.</li>
+     <li>Implemente habilitação explícita, verificação de sinal e sensores, watchdog e corte independente. Prove os estados de falha com carga artificial. O gimbal livre pode exceder a faixa da IMU. A simulação usa uma estimativa idealizada de atitude. O software do navegador não comanda o hardware.</li>
+    </ol>
+   </details>
+  </section>
+  <section id="placas">
+   <div class="flag">04B &nbsp; / &nbsp; KICAD</div><h2>Do esquema à solda</h2>
+   <p>Escolha uma placa e toque num componente, numa ilha numerada ou numa trilha. As linhas tracejadas ficam no verso, junto ao plano de terra. O desenho mostra a face dos componentes e omite o preenchimento de cobre. Os arquivos do KiCad são a referência para revisar as duas faces.</p>
+   <div id="boardInspector">
+    <div class="pc-controls">
+     <label>Placa<select id="boardSelect"></select></label>
+     <label>Componente ou ilha<select id="contactSelect"></select></label>
+     <label>Rede<select id="netSelect"></select></label>
+    </div>
+    <div class="pc-bar"><b id="pcbSize"></b><label><input type="checkbox" id="magnify"> Ampliar</label><button id="mapClear">Limpar</button></div>
+    <div id="boardMap" tabindex="0"><div id="pcbView"></div></div>
+    <div id="pcbStatus" aria-live="polite"></div>
+    <div id="pcbDetails"></div>
+   </div>
+   <div class="actions"><a href="samara-eletrica.zip" download>Placas e esquemas ↓</a><a href="#lista">Lista elétrica ↗</a>{{PCB_ACTIONS}}</div>
+   <details><summary>Dimensões e folgas</summary>{{BOARD_TABLE}}
+    <p>Medidas na ordem largura, altura e espessura nominal. A folga é a menor distância no plano entre retângulos de terminais ou corpos diferentes. Na C-A também considera a reserva de Ø4,4 para cada parafuso. Não cobre o cordão de solda, fios, tolerâncias ou a flexão na montagem.</p>
+    <p>Os dois projetos de esquema passaram na análise de regras elétricas do KiCad. As sete placas passaram na análise de regras de layout, sem terminais desconectados. A lista de pinos lida de volta confere com os esquemas e o chicote. Falta conferir encapsulamentos, fabricação, isolamento, comportamento térmico e interferência do motor.</p>
+    <p>As placas ocupam os volumes estimados para eletrônica. A planilha de dimensões estima o laminado de <a href="https://www.micam.com/technical-data-sheet/MICAM.FR4.pdf">FR-4</a> com 1,90 g/cm³ e a opção de duas faces inteiras de <a href="https://www.eurocircuits.com/technical-guidelines/understanding-manufacturing-tolerances-on-a-pcb/tolerances-on-copper-thickness-on-a-pcb/">cobre de 35 µm</a>. Não some essas massas de novo às do veículo. Pese os grupos montados com cabos e isolantes.</p>
+   </details>
+   <details><summary>Como ler a montagem elétrica</summary>
+    <p>WP identifica uma ilha de fio, com numeração local. O ponto branco marca o pino 1 dos circuitos. A origem X e Y fica no canto superior esquerdo, com Y para baixo. A face de E1 aponta para o ímã. E2 olha para a campana de M1.</p>
+    <p>R-A recebe o shunt e as ligações de potência do rotor. R-B recebe os sinais de U1 e os conformadores. R-C fica acima de R-B, com os componentes voltados para fora. A ilha térmica de U2 é G_R. Confira a janela na máscara e as seis vias. Garanta alívio de tração nas ilhas de cabo.</p>
+    <p>C-B fica entre U5 e U6 com isolação. C-A usa os dois furos de G02. D2 e C25 vão no chicote da câmera. As ligações de rádio, fluxo e controle que passam direto pelo ESP32 estão na tabela ponto a ponto. No KiCad, abra cada projeto em sua pasta e preserve a biblioteca <code>Samara.pretty</code>.</p>
+   </details>
+   <details><summary>Lista completa ponto a ponto</summary>
+    <p>73 vias de chicote, 16 ligações locais e uma derivação no contato de retorno da câmera. O sinal + entre referências indica uma união no mesmo nó. Os comprimentos são estimativas, em milímetros por via.</p>
+    {{SOLDER}}
+   </details>
+  </section>
+  <section id="pinagem">
+   <div class="flag">05 &nbsp; / &nbsp; CHICOTES</div><h2>Confira os terminais</h2>
+   <p>Os dois esquemas contêm {{DEVICES}} referências, {{PADS}} pinos e {{WIRECOUNT}} redes. Os números nos circuitos integrados são os pinos do encapsulamento escolhido. Nas placas comerciais, use os nomes serigrafados e confira o esquema da revisão recebida. NC significa deixar sem conexão.</p>
+   <p class="small">Os códigos mecânicos e elétricos têm espaços de nomes distintos. Por exemplo, C1 no modelo 3D é o núcleo. C1 no esquema é o capacitor de entrada. ESC, RX, FLOW, CAM, RPM e E02 no CAD correspondem a ESC1, U14, U13, U12, E2 e E1.</p>
+   <label class="query" for="findPin">Buscar pino, sinal ou componente
+    <input id="findPin" type="search" placeholder="Ex. U5, GP9, G_R ou DRV8833">
+    <span id="matches" role="status"></span>
+   </label>
+   <details id="terminals"><summary>Mapa dos componentes e pinos</summary>{{PINS}}</details>
+   <details><summary>Continuidade por rede</summary>{{NETS}}</details>
+   <details><summary>Localização das placas e pontos de solda</summary>{{NODES}}</details>
+   <details><summary>Lista de corte e bitolas</summary>
+    <p>São {{CONNECTIONS}} ligações entre grupos, incluindo os fios originais. Cada linha especifica o comprimento <b>por via</b> já instalada, a partir dos terminais. Confira o percurso com barbante e deixe margem para terminação. Nas partes móveis, use cabo flexível, com alívio de tração. Mantenha os sinais afastados das fases e da antena.</p>
+    {{CUTS}}
+    <p>Apenas o cobre soma {{TOTAL_COPPER}} g na aproximação por bitola. Este valor serve para conferir a massa. Parte dele já vem nos cabos dos motores, ESC, baterias e servos. As massas F01, F02, T05, G04 e G09 representam extensões e acessórios. Substitua essas provisões pelo peso real sem duplicar pontas originais.</p>
+    <p>Retorne a corrente de potência à distribuição no próprio domínio. Use pares de ida e volta próximos. Verifique a capacidade de cada cabo e conector com a corrente, o comprimento final e a temperatura. Os pontos R-A a R-C e C-A a C-B correspondem a grupos de montagem, com espaço reservado no STEP para cartões e cabeamento.</p>
+   </details>
+   <div class="actions">{{WIRE_DOWNLOAD}}</div>
+  </section>
+  <section id="compras">
+   <div class="flag">06 &nbsp; / &nbsp; FORNECEDORES</div><h2>O que comprar no Brasil</h2>
+   <p>Consulta de varejo em 30/12/2026. As lojas podem alterar preço, estoque e versão. Há itens com entrega internacional. Os totais somam só as linhas precificadas em reais, para uma unidade do monocóptero. Nenhuma compra foi feita.</p>
+   <div class="costs">
+    <div><span>Com RS2205S</span><b>R$ {{RS_COST}}</b><small>Subtotal dos itens cotados</small></div>
+    <div><span>Com MT2204</span><b>R$ {{MT_COST}}</b><small>Subtotal dos itens cotados</small></div>
+   </div>
+   <p class="small">Faltam câmera, CIs sem cotação local, passivos, adaptadores, cabos, filamento, metais, ferragens, ferramentas, controle, carregador, transporte e tributos. A lista inclui os sensores de navegação. O subtotal supõe o módulo AS5600. Para montar a placa E1 do KiCad, retire os R$ 24,90 do módulo e cote o CI e os dois capacitores. Se a pergunta for apenas mecânica, comece com Q1, Q2, tubos e ferragens.</p>
+   <div class="actions">{{PURCHASE_CSV}}<a href="#lista">Ver componentes por placa ↗</a></div>
+   <details open><summary>Itens cotados e links de compra</summary>{{SHOP}}</details>
+   <details id="lista"><summary>Componentes dos dois esquemas · 85 referências</summary>
+    <p>As primeiras 25 linhas cobrem 55 peças soldadas nas placas. As demais cobrem os 30 componentes externos. A numeração segue os esquemas elétricos. Escolha um motor M1. Se optar pelo módulo AS5600, retire E1, C7 e C8 desta lista. As linhas incluem itens já cotados acima.</p>
+    <p>Os códigos servem para cotar e verificar dimensões, tensão, potência e pinagem. A família RC0603 usa a tabela de códigos do fabricante. Confira a perda de capacitância sob tensão, a corrente dos ferrites a quente e o encaixe de R1. Os tamanhos SMD são imperiais. Confira os conectores e os fios no <a href="#pinagem">chicote</a>.</p>
+    <div class="query buy">
+     <label for="findSupply">Filtrar lista elétrica</label>
+     <span id="stockLines" role="status"></span>
+     <input id="findSupply" type="search" placeholder="C7, 1206 ou MG90S">
+     <select id="supplyBoard" aria-label="Filtrar por placa"><option value="">Tudo</option><option value="external">Externos</option></select>
+    </div>
+    {{PURCHASE}}
+    <div class="actions">{{PURCHASE_CSV}}<a href="#placas">Ver soldas e trilhas ↗</a></div>
+   </details>
+   <details><summary>Tubos, ferragens, chicotes e materiais de bancada</summary>
+    <p>Confira as dimensões reais antes de encomendar fixadores. A quantidade se refere a peças ou conjuntos, como descrito. Os acessórios que vêm nos kits entram uma só vez.</p>
+    {{SUPPLIES}}
+    <div class="actions">{{MATERIALS_CSV}}</div>
+   </details>
+   <h3>O que confirmar com o vendedor</h3>
+   <p><b>Tração.</b> Para o RS, usei 28,8 g e a <a href="https://dronehitech.com/emax-rs2205s-review/">geometria publicada</a> como referência. O MT entra com os 25 g do anúncio. Outra <a href="https://www.100y.com.tw/pdf_file/79-MT2204-2300KV.pdf">ficha do MT2204</a> aponta 27 g e 12 A. Confira o <a href="https://biblio.univ-annaba.dz/ingeniorat/wp-content/uploads/2018/12/Diarra-Zegue-Dit-Moussa.pdf#page=75">desenho dimensional</a> e meça comprimento de eixo, rosca, cabo e projeção traseira. Os dois STEP consideram 12 mm livres na ponta M5. Pese a unidade recebida.</p>
+   <p><b>Guinada.</b> A indicação de corrente do N20 não fecha com os valores anunciados de rotação e torque simultâneos. A 800 rpm e 0,06 kgf·cm, a potência mecânica seria 0,49 W. A 6 V e 0,03 A, a entrada seria 0,18 W. Verifique com carga a curva de 5 V e o sentido nas duas direções. O modelo usa 830 rpm a vazio e 6 mN·m de torque de bloqueio como hipóteses separadas.</p>
+   <p><b>Servos e vídeo.</b> A <a href="https://towerpro.com.tw/product/mg90s-3/">ficha do MG90S</a> informa 13,4 g, torque de bloqueio de 1,8 kgf·cm e 0,10 s/60° a 4,8 V. Confirme a resposta sob carga. A câmera precisa da placa de expansão Sense com slot microSD. Compare a <a href="https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html">versão da Seeed</a> ao anúncio. O fabricante lista o kit 113991115 a US$ 18,90 e indica lotes com sensor OV3660 ou OV5640. Confirme lente e altura com o dissipador. A <a href="https://www.digikey.com.br/pt/products/detail/seeed-technology-co-ltd/113991115/18724504">DigiKey Brasil</a> também lista o 113991115 em dólares. Verifique prazo, lote e custo final da importação. Os valores em dólares ficaram fora do subtotal. O MTF-01 de importação pode vir configurado para INAV. Confirme a possibilidade de usar Micolink.</p>
+  </section>
+  <section id="ensaios">
+   <div class="flag">07 &nbsp; / &nbsp; MÉTODO</div><h2>O que o simulador mede</h2>
+   <p>O motor de física integra o movimento da asa e do módulo inferior com uma junta de guinada, torque de reação, dois eixos de câmera e quatro contatos com o piso. Usa as massas e os momentos de inércia do modelo. O simulador local e os ensaios em lote compartilham o mesmo código de dinâmica.</p>
+   <div class="actions"><a href="index.html?voo=missao">Ver a missão ↗</a><a href="index.html?voo=ciclos">Ver dois pousos ↗</a><a href="index.html#ensaios">Explorar os {{COUNT}} casos ↗</a></div>
+   <h3>Missão padrão de 20 segundos</h3>
+   <div class="timeline">
+    <span>0 s<b>Partida</b>Rampa de 1,8 s</span>
+    <span>6 s<b>Avanço</b>1,5 m/s ao norte</span>
+    <span>7 s<b>Câmera</b>60°/s por 4 s</span>
+    <span>8 s<b>Rajada</b>1 m/s por 0,8 s</span>
+    <span>9 s<b>Freada</b>Soltar o comando</span>
+    <span>12 s<b>Pouso</b>Descer e apoiar</span>
+   </div>
+   <p>A câmera também desce 40° e retorna. O erro de mira compara o eixo óptico real do modelo à direção pedida. A imagem acompanha o estado calculado da lente. O ensaio de estabilidade considera a manobra inteira entre 6 e 12 s. A rotação no pairado usa a janela de 4 a 6 s.</p>
+   {{RUNS}}
+   <p class="small">¹ Projeção com 80% da energia nominal das duas baterias, usando a potência média de outro ensaio, de 60 s em voo estacionário. O primeiro pack a atingir a reserva limita o tempo. O consumo real varia com a tensão, a temperatura, o rendimento e a resposta dos servos.</p>
+   <details id="limites"><summary>Massas, resposta dos atuadores e atraso de comando</summary>
+    <p>Aos 2.358 casos da campanha somamos {{BENCH_COUNT}} variações de bancada. Em {{EXCLUDED}} delas, a travessa ou a bandeja sairia da faixa verificada. O modelo excluiu essas montagens antes de iniciar o voo. Cada linha muda uma variável, mantendo o resto nominal. Toque no nome para testar.</p>
+    {{LIMITS}}
+    <p>São pontos testados. A asa e a bateria variam em passos de 1 g, mais a massa original da asa. A nova massa conserva a forma, a distribuição interna e a capacidade da bateria. Se alterar as duas juntas, refaça a conta na <a href="projeto.html#calibrate">balança</a>. A faixa de encaixe leva em conta a posição admissível da travessa e da bandeja.</p>
+    <p>A rotação livre do N20 varia de 500 a 950 rpm, em passos de 10 rpm. O modelo fixa o torque de bloqueio em 6 mN·m. Em 550 rpm, o erro máximo de mira do RS chega a 10,62° e o do MT a 6,52°. Meça rotação e torque em 5 V. O rótulo a 6 V diz pouco sobre o comportamento na junta.</p>
+    <p>O atraso é o intervalo fixo na fila que alimenta o motor e o passo. Mantemos o servo a 50 Hz. Com atraso de 20 ms e previsão de 4 ms, o desvio lateral do RS chega a 1,22 m e o curso do trem esgota em 15,53 s. Ao informar 20 ms ao piloto, o desvio cai para 10,7 cm e ele completa a missão. Os resultados da compensação pressupõem atraso constante. Oscilações de tempo, perda de rádio e o protocolo dos módulos precisam de testes próprios.</p>
+    <p><b>Sensibilidade numérica.</b> A tabela e o navegador usam 1 ms. Repetimos cada atraso com 0,5 e 0,25 ms. Com 4 ms presumidos, o RS passou até 10 ms reais nos três passos. Em 11 e 12 ms, perdeu a meta de cruzeiro nos dois passos mais finos. Em 19 e 20 ms o RS falhou nos três, mas o motivo mudou de fim de curso para pouso incompleto. Para o MT, a última aprovação comum foi em 12 ms. Com o atraso conhecido, ambos passaram nos três passos até os 24 ms testados. São resultados desta missão, sem garantia para outros comandos.</p>
+    <p>A tensão varia em passos de 0,1 V e o torque do passo em 5 mN·m. Nos dois casos, todos os pontos testados passam. A fonte do modelo mantém a tensão pedida. Confira a queda de tensão com carga pulsada, aquecimento e tempo de resposta reais.</p>
+    <div class="actions"><a href="index.html?voo=atraso">RS com atraso de 20 ms ↗</a><a href="index.html?voo=compensado">Mesmo caso compensado ↗</a>{{BENCH_CSV}}</div>
+   </details>
+   <details open><summary>Validação independente do controlador</summary>
+    <p>Com os ganhos já escolhidos, simulamos outras 1.024 combinações por motor, semente 105809. Em cada combinação comparamos o ajuste inicial com o atual. P95 é o valor que cobre 95% das missões concluídas de cada grupo.</p>
+    {{VALIDATION}}
+    <p>O controle atual reduz o desvio lateral e encurta a freada. No RS, houve uma troca. O erro vertical e o de mira cresceram um pouco. O MT cumpriu mais metas, mas em um caso tocou o chão antes da hora. O RS completou a série inteira, por isso é a primeira opção para a bancada.</p>
+    <p>No caso 841, o MT passou cerca de 81% do tempo no limite de propulsão. Aos 8,31 s tocou o piso a 0,88 m/s. Aos 8,33 s a compressão chegou a 18,23 mm e excedeu o curso de 18 mm. O RS fez a mesma manobra e pousou a 0,08 m/s. O caso combina vários desvios, portanto não isola uma causa única.</p>
+    <div class="actions"><a href="index.html?motor=mt&amp;voo=critico">Rever caso 841 · MT</a><a href="index.html?motor=rs&amp;voo=critico">Rever caso 841 · RS</a></div>
+    <p class="small">Em <code>qualification.csv</code>, as 8.192 linhas cobrem dois motores, dois ajustes e duas séries. Uma delas repete os sorteios da seleção. Mantenha essa comparação separada das {{COUNT}} simulações da campanha.</p>
+   </details>
+   <details><summary>Critérios, variações e limites</summary>
+    <p>Integração com passo de 1 ms. Além da missão padrão, há partidas repetidas, guinada livre, pouca luz, resgate da mira, variação de passo numérico, rajadas, carga adicional, potência, atrito, velocidade da câmera, excentricidade, viés de altura, arrancadas e subidas.</p>
+    <p>Para cada motor há 1.024 combinações estratificadas com a mesma semente 391617. Variam densidade do ar, sustentação e arrasto, desempenho da hélice, inércias, resistência da junta, atraso e torque dos atuadores, erro dos sensores, tensão, vento e movimento da câmera. Os intervalos estão em <code>campaign.json</code>.</p>
+    <p>Uma missão passa se terminar com pouso após o comando, velocidade de cruzeiro entre 88% e 112% da meta e parada abaixo de 0,15 m/s mantida por 0,5 s. Durante a manobra, requer desvio lateral menor que 25 cm, erro de altura menor que 20 cm, erro de mira menor que 10° e fluxo disponível. No ensaio completo, inclinação menor que 22°, folga acima de 3 mm, compressão abaixo de 16 mm e velocidade de toque abaixo de 0,35 m/s.</p>
+    <p>A contagem descreve as condições escolhidas. Uma interrupção indica violação do envelope do modelo ou missão incompleta. O resultado não estima a probabilidade de acidente de uma aeronave real. Um ponto aprovado com lastro central não autoriza adicionar o mesmo peso na ponta da asa.</p>
+   </details>
+   <details><summary>Hipóteses da propulsão e da estabilização</summary>
+    <p>A tripá usa coeficientes de empuxo e potência da <a href="https://www.apcprop.com/performance-data-new/">APC</a>, interpolados entre 2.000 e 18.000 rpm, com razão de avanço de 0 a 0,90. Os dados são cálculos do fabricante. Abaixo da faixa usa-se a primeira linha, com força proporcional ao quadrado da rotação. Acima da faixa de avanço o modelo reduz os coeficientes. Fontes de <a href="https://www.apcprop.com/files/PER3_5x4E-3.dat">desempenho</a> e <a href="https://www.apcprop.com/propeller-technical-data-files/5x4E-3-PERF.PE0">geometria</a>.</p>
+    <p>Modelo elétrico equivalente a 2.300 KV e 10,5 V terminais, com limites simultâneos de velocidade, potência, corrente e força contraeletromotriz. RS usa 145 W, 15 A e 15.100 rpm. MT usa 115 W, 11,5 A e 13.500 rpm. São tetos de simulação, separados da corrente da bateria. Mudar o teto em watts pode ter pouco efeito se outro limite já estiver ativo.</p>
+    <p>A asa usa elementos radiais, curva de sustentação aproximada com estol e velocidade induzida média. Os três servos têm tempo de resposta, saturação e retenção entre comandos. A junta inclui atrito e limite de torque em função da velocidade. Há simplificações no tensor do conjunto inferior, no colar livre, na observação dos estados e na transmissão.</p>
+    <p>Não foram reproduzidos escoamento tridimensional não estacionário, torção elástica da asa em voo, ressonância, folga real dos dentes, contatos de cabos, perda de pacotes, ruído de imagem e todas as falhas de sensor. Desligar a guinada pode fazer a câmera girar. O controlador de voo continua independente.</p>
+   </details>
+   <details><summary>Esforços que merecem verificação</summary>
+    {{LOADS}}
+    <p class="small">² Triagem de ordem de grandeza. Soma conservadora de picos em instantes possivelmente distintos, com seção bruta no tubo. O esforço em A11 admite falha da colagem. Perfurar perto da ponta exige verificar arrancamento, esmagamento, entalhe e fadiga. O cálculo do pé interpola o ensaio numérico D11 com carga vertical, material homogêneo e apoio idealizado. A orientação das camadas e o impacto real alteram a resistência.</p>
+    <p>O pico na raiz usa a soma das massas vezes raio e velocidade angular ao quadrado. Verifique pinos, ombros, fixação da bateria, resistência axial dos rolamentos, retenção da haste e momento giroscópico no suporte de tração. A área de seção reduzida dos furos e a fluência do polímero ainda precisam de ensaio.</p>
+    <div class="actions">{{LOAD_DOWNLOAD}}</div>
+   </details>
+  </section>
+  <section id="bancada">
+   <div class="flag">08 &nbsp; / &nbsp; VALIDAÇÃO FÍSICA</div><h2>Antes de energizar</h2>
+   <p>Ordem sugerida para a primeira sessão. Marque o que já conferiu. A lista fica apenas nesta página e se apaga ao recarregar.</p>
+   <div class="actions"><a href="bancada-s1.csv" download>Baixar ficha para medições ↓</a></div>
+   <div id="checks">
+    <label><input type="checkbox">Medi Q1 e Q2, os eixos, as hélices e os apoios dos rolamentos. Pesei as peças sem suportes.</label>
+    <label><input type="checkbox">Verifiquei a captura dos pinos de A01 e J01 e a retenção de L4, L5, engrenagens, bateria e eletrônica.</label>
+    <label><input type="checkbox">Testei com lastro os quatro apoios, o curso das hastes e a folga da lente em todo o movimento. A asa gira livre à mão.</label>
+    <label><input type="checkbox">Com as baterias desconectadas, confirmei polaridade, isolamento entre os dois domínios e continuidade de cada rede.</label>
+    <label><input type="checkbox">Com fonte limitada, X1 removido, ESC e atuadores desligados, conferi 5 V e 3,3 V nos terminais. Não houve retorno pelo USB ou pelos sinais.</label>
+    <label><input type="checkbox">Em dispositivo de ensaio isolado, verifiquei a latência dos comandos, os limites dos servos, a corrente do N20 e as leituras de E1 e E2 sem hélice.</label>
+    <label><input type="checkbox">Em carga artificial, observei queda de tensão, retorno de corrente, temperatura, watchdog, corte físico, perda de sinal e recuperação após falha.</label>
+    <label><input type="checkbox">Registrei pesos, dimensões, corrente, temperatura e folgas para revisar o modelo antes de avançar.</label>
+   </div>
+   <div class="checkline"><b id="done" role="status"></b><button type="button" id="restart">Desmarcar</button></div>
+   <div class="notice"><strong>A lista termina antes do ensaio rotativo</strong>
+    <p>Para prosseguir, ainda são necessários avaliação estrutural, proteção física dimensionada para a energia do rotor, contenção do conjunto, corte remoto independente e instrumentação. Não segure o conjunto com a mão. Não confie apenas na posição do interruptor. Verifique se a asa parou e desconecte os packs antes de acessar a estrutura.</p>
+    <p>Siga as <a href="https://assets.horizonhobby.com/on/demandware.static/-/Sites-horizon-master/default/dw75ace54e/Manuals/54892_Lithium_Battery_Safety.pdf#page=1">instruções de segurança das LiPo</a>. Use carregador e balanceamento apropriados ao pack, sob supervisão, longe de inflamáveis. Isole terminais e retire de uso células danificadas ou estufadas.</p>
+   </div>
+  </section>
+  <section id="arquivos">
+   <div class="flag">09 &nbsp; / &nbsp; ARQUIVOS</div><h2>Leve o projeto para a bancada</h2>
+   <p id="offlineNote" hidden>Os arquivos de fabricação acompanham o kit completo. Extraia a pasta inteira antes de abrir as páginas. Os arquivos de trabalho do KiCad ficam em <code>hardware/s1/eletrica</code>.</p>
+   <div class="library">
+    <a class="highlight" href="samara-s1.zip" download data-kit>{{DOWN}}<span>Kit completo<small>CAD, impressão, elétrica, simulador, código e resultados</small></span></a>
+    <a href="impressao-s1.zip" download>{{DOWN}}<span>Impressão PETG<small>STL, seis mesas 3MF e arquivos de apoio</small></span></a>
+    <a href="samara-s1-rs.step" download>{{DOWN}}<span>STEP · RS2205S<small>Montagem com motor de 28,8 g</small></span></a>
+    <a href="samara-s1-mt.step" download>{{DOWN}}<span>STEP · MT2204<small>Montagem com motor de 25 g</small></span></a>
+    <a href="gabaritos-s1.pdf">{{LAYERS}}<span>Gabaritos A4<small>Nove folhas, escala 1:1</small></span></a>
+    <a href="samara-eletrica.zip" download>{{DOWN}}<span>Elétrica editável<small>2 esquemas, 7 placas, chicote e 12 testes ngspice</small></span></a>
+    <a href="samara-rotor.pdf">{{LAYERS}}<span>Esquema do rotor<small>3S, tração, passo, fase e guinada</small></span></a>
+    <a href="samara-modulo.pdf">{{LAYERS}}<span>Esquema do módulo<small>2S, navegação, gimbal e vídeo</small></span></a>
+    <a href="bancada-s1.csv" download>{{DOWN}}<span>Ficha de medições<small>Planilha em branco para comparar o protótipo ao modelo</small></span></a>
+   </div>
+  </section>
+ </article>
+ </div>
+</main>
+<footer class="page"><a href="index.html">Abrir simulador ↗</a><a href="#inicio">Voltar ao início ↑</a></footer>
+<script type="application/json" id="boardData">{{BOARD_DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

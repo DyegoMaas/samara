@@ -1,0 +1,86 @@
+domain,group,ref,value
+rotor,Potência e tração,BT1,3S · 650 mAh · XT30
+rotor,Potência e tração,F1,15 A · 32 V DC
+rotor,Potência e tração,R1,2 mΩ · 2 W · 1%
+rotor,Potência e tração,X1,Armar · laço XT30
+rotor,Potência e tração,C1,470 µF · 25 V
+rotor,Potência e tração,D1,SMBJ13A
+rotor,Potência e tração,ESC1,Skywalker V2 · 20 A
+rotor,Potência e tração,M1,EMAX · 2300 KV
+rotor,Potência e tração,U8,THA005201 · 5 V / 3 A
+rotor,Potência e tração,C2,220 µF · 10 V
+rotor,Potência e tração,FB1,600 Ω @ 100 MHz · 1 A
+rotor,Potência e tração,C3,22 µF · 10 V
+rotor,Potência e tração,C4,100 nF
+rotor,Controle e medição,U1,ESP32-S3-Zero · rotor
+rotor,Controle e medição,R2,"2,2 kΩ"
+rotor,Controle e medição,R3,"2,2 kΩ"
+rotor,Controle e medição,U3,INA226 · VSSOP10
+rotor,Controle e medição,R4,10 Ω · Kelvin +
+rotor,Controle e medição,R5,10 Ω · Kelvin −
+rotor,Controle e medição,C5,100 nF · X7R
+rotor,Controle e medição,R6,10 kΩ
+rotor,Controle e medição,C6,100 nF · U3
+rotor,Controle e medição,E1,AS5600 · SO8 · E02
+rotor,Controle e medição,C7,1 µF · E1
+rotor,Controle e medição,C8,100 nF · E1
+rotor,"Passo, habilitação e RPM",U4,SN74AHCT125 · SO14
+rotor,"Passo, habilitação e RPM",C9,100 nF · U4
+rotor,"Passo, habilitação e RPM",R7,47 kΩ
+rotor,"Passo, habilitação e RPM",R8,47 kΩ
+rotor,"Passo, habilitação e RPM",R9,100 Ω
+rotor,"Passo, habilitação e RPM",R10,10 kΩ
+rotor,"Passo, habilitação e RPM",R11,100 Ω
+rotor,"Passo, habilitação e RPM",S1,MG90S · passo
+rotor,"Passo, habilitação e RPM",Q1,2N7002 · SOT23
+rotor,"Passo, habilitação e RPM",R12,47 kΩ
+rotor,"Passo, habilitação e RPM",R13,10 kΩ
+rotor,"Passo, habilitação e RPM",E2,QRE1113GR · RPM
+rotor,"Passo, habilitação e RPM",R14,150 Ω
+rotor,"Passo, habilitação e RPM",R15,10 kΩ
+rotor,"Passo, habilitação e RPM",U9,SN74LVC1G14 · DBV
+rotor,"Passo, habilitação e RPM",C10,100 nF · U9
+rotor,Guinada contínua,U2,DRV8833 · PWP16
+rotor,Guinada contínua,C11,10 nF · 25 V · X7R
+rotor,Guinada contínua,C12,"2,2 µF · 10 V"
+rotor,Guinada contínua,C13,10 µF · 16 V · X7R
+rotor,Guinada contínua,C14,100 nF · VM
+rotor,Guinada contínua,R16,"0,82 Ω · 0,25 W"
+rotor,Guinada contínua,R17,10 kΩ
+rotor,Guinada contínua,R18,47 kΩ
+rotor,Guinada contínua,M2,GA12-N20 · 6 V em 5 V
+rotor,Guinada contínua,C15,100 nF · no motor
+module,Energia e bateria,BT2,2S · 450 mAh · JST-SYP
+module,Energia e bateria,F2,3 A · 32 V DC
+module,Energia e bateria,U7,THA005201 · 5 V / 3 A
+module,Energia e bateria,C16,100 µF · 16 V
+module,Energia e bateria,C17,470 µF · 10 V
+module,Energia e bateria,FB2,600 Ω @ 100 MHz · 1 A
+module,Energia e bateria,C18,22 µF · 10 V
+module,Energia e bateria,C19,100 nF
+module,Energia e bateria,R19,100 kΩ · 1%
+module,Energia e bateria,R20,33 kΩ · 1%
+module,Energia e bateria,C20,100 nF · ADC
+module,Navegação,U5,ESP32-S3-Zero · módulo
+module,Navegação,R21,"2,2 kΩ"
+module,Navegação,R22,"2,2 kΩ"
+module,Navegação,U6,GY-521 · MPU-6050
+module,Navegação,C21,100 nF · U6
+module,Navegação,U13,MTF-01 · FLOW
+module,Navegação,C22,10 µF · 10 V
+module,Servos de câmera,U10,SN74AHCT125 · SO14
+module,Servos de câmera,C23,100 nF · U10
+module,Servos de câmera,R23,47 kΩ
+module,Servos de câmera,R24,47 kΩ
+module,Servos de câmera,R25,100 Ω
+module,Servos de câmera,R26,100 Ω
+module,Servos de câmera,S2,MG90S · rolagem
+module,Servos de câmera,S3,MG90S · elevação
+module,Rádio e vídeo,U14,EP1 TCXO · RX
+module,Rádio e vídeo,C24,10 µF · 10 V
+module,Rádio e vídeo,D2,SS34 · entrada da câmera
+module,Rádio e vídeo,C25,100 µF · 10 V
+module,Rádio e vídeo,U12,XIAO S3 Sense · CAM
+module,Rádio e vídeo,R27,1 kΩ
+module,Rádio e vídeo,R28,1 kΩ
+module,Rádio e vídeo,R29,47 kΩ
