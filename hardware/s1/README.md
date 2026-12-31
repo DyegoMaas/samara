@@ -1,6 +1,6 @@
 # Projeto de bancada · Sâmara S1
 
-O [manual](https://dyegomaas.github.io/samara-monocopter/manual.html) reúne montagem, fornecedores, pesos, esquemas, critérios de ensaio e pontos em aberto. A [vista 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html) permite abrir o conjunto, selecionar uma peça e mover a asa e o gimbal. O [simulador](https://dyegomaas.github.io/samara-monocopter/) compartilha a geometria e os perfis. As três páginas funcionam sem internet. Para obter arquivos grandes de fabricação, use o kit extraído ou gere a distribuição local.
+O [manual](https://dyegomaas.github.io/samara-monocopter/manual.html) reúne montagem, fornecedores, pesos, esquemas, critérios de ensaio e pontos em aberto. A [vista 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html) permite abrir o conjunto, selecionar uma peça e mover a asa e o gimbal. O [simulador](https://dyegomaas.github.io/samara-monocopter/) compartilha a geometria e os perfis. As três páginas funcionam sem internet: no kit e no repositório, abra `manual.html`, `projeto.html` e `index.html` na raiz. Para obter arquivos grandes de fabricação, use o kit extraído ou gere a distribuição local.
 
 ## A primeira bancada
 

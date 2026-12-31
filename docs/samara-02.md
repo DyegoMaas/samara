@@ -2,6 +2,8 @@
 
 Os resultados a seguir descrevem a geometria anterior com aro, em 150 g e 209 g. Seus perfis continuam disponíveis no seletor de aeronave. Para refazer a campanha do S1, use o [guia de bancada](../hardware/s1/README.md).
 
+Dados: [28 tabelas da campanha](../lab/runs/), [resumo](../lab/report.json), [35 simulações de solo](../lab/ground.csv) com o [roteiro](../lab/ground.py) e [medições das hélices](../lab/refs/).
+
 ![Sâmara 02 durante a decolagem com o aro](imagens/decolagem.png)
 
 ## Decolagem e pouso no solo

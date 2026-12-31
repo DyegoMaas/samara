@@ -48,7 +48,7 @@ O S1 foi calculado com dois motores. Os ganhos do controle foram congelados ante
 
 ¹ Missão de 20 s com velocidade pedida de 1,5 m/s e rajada lateral de 1 m/s. O método e as janelas de medida estão no [guia do S1](hardware/s1/README.md#como-interpretar-os-números) e em [tests.h](lab/tests.h).
 
-A diferença entre os motores é pequena demais para escolher um pela simulação. Em **Ensaios**, o caso 417 reproduz um pouso em que o RS esgota o curso do trem e o MT completa a missão com as mesmas perturbações.
+A diferença entre os motores é pequena demais para escolher um pela simulação. O MT custa menos e o RS acelera um pouco mais. Em **Ensaios**, o caso 417 reproduz um pouso em que o RS esgota o curso do trem e o MT completa a missão com as mesmas perturbações.
 
 ## Como abrir
 
@@ -69,7 +69,7 @@ O `--depth 1` evita baixar o histórico, que guarda versões antigas de arquivos
 | Dados do S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [414 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv) e [validação pareada](hardware/s1/records/qualification.json). |
 | Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md), com fontes. |
 | Projeto anterior | [Sâmara 02](docs/samara-02.md), de 150 a 209 g, com 37.233 ensaios. Continua disponível no simulador. |
-| Rodadas antigas | [Histórico dos experimentos](history/README.md). |
+| Rodadas antigas | [Histórico dos experimentos](https://github.com/DyegoMaas/samara-monocopter/tree/main/history), só no repositório. O kit para baixar não inclui essa pasta. |
 
 A inspiração é o [Gyroptère de Papin e Rouilly](https://fr.wikipedia.org/wiki/Gyropt%C3%A8re), monocóptero francês testado sem sucesso em 1915 e também inspirado na queda das sâmaras.
 

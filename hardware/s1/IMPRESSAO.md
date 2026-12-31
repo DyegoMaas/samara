@@ -30,7 +30,8 @@ de aquecimento, deslocamento ou extrusão.
 
 Veja códigos, quantidades, posições e dimensões em `mesas/layout.csv`.
 Os STL são uma alternativa às mesas. Use a quantidade de `STL/mesa.csv`.
-As peças Q são ferramentas. As quatro mesas de voo somam 36 peças.
+As peças Q são ferramentas. As quatro mesas de voo somam 36 peças
+e 171,13 g sem suportes.
 
 O cálculo usa PETG Ø1,75 mm com densidade de 1,27 g/cm³, bico de 0,4 mm, camada
 de 0,20 mm, largura de 0,45 mm, Arachne, 3 perímetros e preenchimento retilíneo
