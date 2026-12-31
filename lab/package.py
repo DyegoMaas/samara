@@ -1,4 +1,4 @@
-"""Package the private offline simulator and bench kit from explicit file lists."""
+"""Package the offline simulator and bench kit from explicit file lists."""
 
 import argparse
 import csv
@@ -44,9 +44,9 @@ cards.csv cards.json mounts.csv contacts.csv solder.csv electrical.csv loads.csv
 slices.csv spread.csv supply.json trials.csv wires.csv travel-rs.csv travel-mt.csv qualification.json qualification.csv
 """.split()
 DOCUMENTS = """
-README.md AGENTS.md docs/propulsao.md docs/voos.md docs/imagens/manobra.png docs/imagens/celular.png
+README.md AGENTS.md LICENSE TERCEIROS.md docs/pilotagem.md docs/samara-02.md docs/propulsao.md docs/voos.md docs/imagens/manobra.png docs/imagens/celular.png
 docs/imagens/s1.png docs/imagens/s1-celular.png docs/imagens/s1-cad.png
-docs/imagens/decolagem.png docs/imagens/papin-rouilly.png docs/imagens/queda.png
+docs/imagens/decolagem.png docs/imagens/missao.gif docs/imagens/queda.png
 """.split()
 
 
