@@ -1,0 +1,7 @@
+plate,count,grams,duration,supports
+00_encaixes,2,14.39,1h 15m 49s,False
+01_nucleo_modulo_suportes,5,115.92,9h 31m 11s,True
+02_trem,10,20.83,2h 14m 13s,False
+03_nervuras,9,17.01,2h 2m 59s,False
+04_transmissao,12,51.39,5h 52m 32s,False
+05_bercos,3,26.18,2h 19m 54s,False

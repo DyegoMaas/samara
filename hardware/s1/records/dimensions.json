@@ -1,0 +1,87 @@
+{
+  "values": {
+    "rotor": 0.41495641531,
+    "lower": 0.15913009796,
+    "gear": 0.03314,
+    "mass": 0.60722651327,
+    "upper": 0.016679751399,
+    "loadHeight": 0.058849647788,
+    "cameraDrop": 0.087,
+    "gearDrop": 0.12,
+    "station": 0.11,
+    "rotorCG": 0.0016537439293,
+    "legCG": -0.043749810475,
+    "ixx": 0.0019377756357,
+    "iyy": 0.010064639478,
+    "izz": 0.010507672032,
+    "ixy": 0.00042496210132,
+    "ixz": 6.4092737192e-05,
+    "iyz": 0.00010377533475,
+    "yawI": 0.00012783336098,
+    "rollI": 2.2540673851e-05,
+    "cameraI": 5.8687106929e-07,
+    "hingeI": 6.9572287332e-05,
+    "wingYZ": -1.321393107e-05,
+    "wingYY": 0.0067355004496,
+    "wingZZ": 0.0067970022365,
+    "propI": 6.9792174732e-06,
+    "wing": 0.068552492878,
+    "battery": 0.059,
+    "motor": 0.036756,
+    "motorX": -0.18,
+    "propY": -0.012229,
+    "root": 0.082,
+    "radius": 0.514,
+    "chord": 0.13,
+    "flare": 0.27692307692,
+    "pitch": 11.3,
+    "twist": 3.0,
+    "pivot": 0.29,
+    "trayX": -0.0542,
+    "trayY": 0.07607244489,
+    "bank": -7.25,
+    "packStation": 0.0746
+  },
+  "groups": [
+    {
+      "group": "Asa",
+      "grams": 68.552
+    },
+    {
+      "group": "Aviônica",
+      "grams": 66.95
+    },
+    {
+      "group": "Energia",
+      "grams": 77.18
+    },
+    {
+      "group": "Gimbal",
+      "grams": 55.35
+    },
+    {
+      "group": "Junta",
+      "grams": 46.25
+    },
+    {
+      "group": "Módulo",
+      "grams": 83.97
+    },
+    {
+      "group": "Núcleo",
+      "grams": 75.91
+    },
+    {
+      "group": "Travessa",
+      "grams": 31.965
+    },
+    {
+      "group": "Tração",
+      "grams": 67.959
+    },
+    {
+      "group": "Trem",
+      "grams": 33.14
+    }
+  ]
+}

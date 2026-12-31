@@ -5,6 +5,7 @@ Simulador experimental de um monocóptero. O objetivo é comparar projetos e rep
 ## Onde trabalhar
 
 - Edite as fontes em `lab/`. `plant.h` descreve a dinâmica, `pilot.h` o controle e `tests.h` os cenários.
+- O S1 usa a montagem em `hardware/s1/`. Siga o README dessa pasta para recalcular pesos, dimensões e perfis. Ela gera os dados do S1 em `lab/`. Preserve as unidades de cada tabela.
 - O lote nativo e o navegador compartilham o motor C++. Mantenha a ordem da telemetria em `web.cpp` e `engine.js` compatível.
 - `protocol.py` e `longtest.py` geram os ensaios em `lab/runs/`. `robust.py` define os critérios de aprovação. Preserve parâmetros, unidades e sementes ao comparar versões.
 - Escreva código e comentários em inglês. Interface, documentação e mensagens de PR em português.

@@ -1,5 +1,24 @@
 # Review the simulation sources and generators before expanding their output.
 /index.html linguist-generated=true
+/manual.html linguist-generated=true
+/projeto.html linguist-generated=true
+/hardware/s1/**/*.pdf binary linguist-generated=true
+/hardware/s1/records/*.csv linguist-generated=true
+/hardware/s1/records/*.json linguist-generated=true
+/hardware/s1/records/supply.json -linguist-generated
+/hardware/s1/records/catalog.json -linguist-generated
+/hardware/s1/eletrica/*.kicad_sch linguist-generated=true
+/hardware/s1/eletrica/*.kicad_sym linguist-generated=true
+/hardware/s1/eletrica/**/*.rpt linguist-generated=true
+/hardware/s1/eletrica/placas/** linguist-generated=true
+/hardware/s1/bancada-s1.csv linguist-generated=true
+/lab/parts.* linguist-generated=true
+/lab/paint.wasm linguist-generated=true
+/lab/dimensions.h linguist-generated=true
+/lab/apc.h linguist-generated=true
+/lab/s1-preset.h linguist-generated=true
+/lab/s1.json linguist-generated=true
+/lab/s1-mt.json linguist-generated=true
 /anterior.html linguist-generated=true
 /lab/runs/*.csv linguist-generated=true
 /lab/engine.wasm linguist-generated=true

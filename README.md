@@ -19,6 +19,7 @@ Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo pe
 | Origem do projeto | [Imagem do Gyroptère Papin-Rouilly](docs/imagens/papin-rouilly.png) e [queda observada na primeira versão](docs/imagens/queda.png). A publicação que inspirou o projeto serve como referência visual. |
 | Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md). São notas anteriores à escolha do projeto atual. |
 | Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [contato do trem](lab/gear.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
+| Montagem do S1 em CAD | [Guia de fabricação](hardware/s1/README.md), [primeira impressão](hardware/s1/IMPRESSAO.md), [gabaritos 1∶1](hardware/s1/gabaritos-s1.pdf), [massas](hardware/s1/records/mass.csv) e [vista do conjunto](docs/imagens/s1-cad.png). Projeto de bancada, ainda sem ensaio físico. Arquivos do repositório, fora do ZIP do laboratório. |
 | Operação no solo | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
 | Dados atuais | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
 | Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |

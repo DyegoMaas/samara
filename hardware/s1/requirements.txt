@@ -1,0 +1,8 @@
+cadquery==2.8.0
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+python-fcl==0.7.0.11
+trimesh==5.2.6
+reportlab==5.2.0
+ziglang==0.14.1

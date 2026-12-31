@@ -10,6 +10,13 @@ node_modules/
 
 # Local build and distribution
 /prototypes/
+/hardware/s1/build/
+*.kicad_prl
+*.kicad_sch.lck
+*.kicad_pcb.lck
+*-backups/
+~*.lck
+/lab/s1_trials
 /lab/audit
 /lab/batch
 /lab/reference
