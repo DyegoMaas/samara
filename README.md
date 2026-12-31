@@ -20,7 +20,7 @@ Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo pe
 
 ## Qual montagem testar
 
-Eu começaria pelo RS2205S. O MT2204 custa menos e também completou a missão nominal. Com os ganhos fixos, o RS concluiu as 1.024 missões de validação, enquanto o MT esgotou o curso do trem em uma delas. Em **Ensaios**, o caso 841 permite reproduzir a diferença com as mesmas perturbações.
+A simulação não separa os dois motores com clareza. Ambos completam a missão nominal. Com os ganhos fixos, o RS2205S concluiu 1.018 das 1.024 missões de validação e o MT2204 concluiu 1.022. O MT custa menos e o RS acelera um pouco mais. O simulador abre no RS. Em **Ensaios**, o caso 417 reproduz um pouso em que o RS esgota o curso do trem e o MT completa a missão com as mesmas perturbações.
 
 | Cálculo do S1 | RS2205S | MT2204 |
 |---|---:|---:|
@@ -31,7 +31,7 @@ Eu começaria pelo RS2205S. O MT2204 custa menos e também completou a missão n
 | Pico de frenagem¹ | 1,60 m/s² | 1,54 m/s² |
 | Distância de parada | 1,10 m | 1,08 m |
 | Erro máximo de mira na manobra | 2,19° | 2,17° |
-| Validação independente dentro das metas | 1.016 de 1.024 | 1.019 de 1.024 |
+| Validação independente dentro das metas | 1.011 de 1.024 | 1.017 de 1.024 |
 
 ¹ Missão de 20 s com velocidade pedida de 1,5 m/s e rajada lateral de 1 m/s. O método e as janelas de medida estão no [guia de bancada](hardware/s1/README.md#como-interpretar-os-números) e em [tests.h](lab/tests.h). Os números descrevem condições simuladas. A aprovação requer cumprir todas as metas, além de completar a missão.
 

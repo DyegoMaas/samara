@@ -83,6 +83,7 @@ inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double
   p.polar=design.polar;p.motorMs=design.motorMs;p.servoMs=design.servoMs;p.delay=design.delay;
   p.hingeOffset=design.hingeOffset;p.hingeMass=design.hingeMass;
   p.jointFriction=design.jointFriction;p.efficiency=design.efficiency;
+  p.deltaYZ=design.deltaYZ;p.camMs=design.camMs;
   a.model=geometry(p,skid);a.ref=trim(a.model);
  }
  if(p.autoGains>.5&&p.mode!=0){
@@ -331,7 +332,7 @@ inline void guidance(Simulation& a,const Mission& m){
 }
 // Predict the next camera pose for a sample-and-hold positional servo, including half a PWM frame.
 inline void pointServos(Simulation& a){
- const auto& p=a.d.cfg;
+ const auto& p=a.model.cfg;
  auto &s=a.s;
  const double lead=(p.servoFrame*.5+p.camMs+4)*.001*p.lookAhead;
  Frame b=s.B.turn(s.B.global(s.r.w)*lead);
