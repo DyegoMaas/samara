@@ -676,8 +676,8 @@
         "moveMax": 5.05217274,
         "moveCam": 1.06854828,
         "moveCross": 0.117929562,
-        "maxImpact": 0.124991359,
-        "maxCompression": 0.0100497847,
+        "maxImpact": 0.125003545,
+        "maxCompression": 0.0100512419,
         "worstLean": 17.9395639,
         "stop": 1.468,
         "dist": 1.27967152
@@ -3997,8 +3997,8 @@
         "moveMax": 4.92097375,
         "moveCam": 1.12980164,
         "moveCross": 0.113060344,
-        "maxImpact": 0.116516482,
-        "maxCompression": 0.0104709862,
+        "maxImpact": 0.11652744,
+        "maxCompression": 0.0104791771,
         "worstLean": 18.2649748,
         "stop": 1.45,
         "dist": 1.24186942

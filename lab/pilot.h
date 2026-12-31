@@ -83,7 +83,7 @@ inline void init(Simulation& a,Params p,bool ground=false,bool flat=false,double
   p.polar=design.polar;p.motorMs=design.motorMs;p.servoMs=design.servoMs;p.delay=design.delay;
   p.hingeOffset=design.hingeOffset;p.hingeMass=design.hingeMass;
   p.jointFriction=design.jointFriction;p.efficiency=design.efficiency;
-  p.deltaYZ=design.deltaYZ;p.camMs=design.camMs;
+  p.deltaYZ=design.deltaYZ;p.camMs=design.camMs;p.imbalance=design.imbalance;
   a.model=geometry(p,skid);a.ref=trim(a.model);
  }
  if(p.autoGains>.5&&p.mode!=0){

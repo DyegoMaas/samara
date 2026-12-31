@@ -26,8 +26,8 @@
               "moveCross": 0.215624329,
               "moveDz": 0.0729008553,
               "moveMax": 4.754462,
-              "maxImpact": 0.176594419,
-              "maxCompression": 0.0105733132,
+              "maxImpact": 0.177573858,
+              "maxCompression": 0.0105676155,
               "worstLean": 18.312623,
               "dist": 1.41902756
             }
@@ -47,8 +47,8 @@
               "moveCross": 0.117929562,
               "moveDz": 0.078864068,
               "moveMax": 5.05217274,
-              "maxImpact": 0.124991359,
-              "maxCompression": 0.0100497847,
+              "maxImpact": 0.125003545,
+              "maxCompression": 0.0100512419,
               "worstLean": 17.9395639,
               "dist": 1.27967152
             }
@@ -75,8 +75,8 @@
               "moveCross": 0.233671694,
               "moveDz": 0.0830200712,
               "moveMax": 5.06243615,
-              "maxImpact": 0.126966866,
-              "maxCompression": 0.0117594368,
+              "maxImpact": 0.126971961,
+              "maxCompression": 0.011761313,
               "worstLean": 17.9663543,
               "dist": 1.37515706
             }
@@ -96,8 +96,8 @@
               "moveCross": 0.113060344,
               "moveDz": 0.0853640088,
               "moveMax": 4.92097375,
-              "maxImpact": 0.116516482,
-              "maxCompression": 0.0104709862,
+              "maxImpact": 0.11652744,
+              "maxCompression": 0.0104791771,
               "worstLean": 18.2649748,
               "dist": 1.24186942
             }
@@ -127,8 +127,8 @@
               "moveCross": 0.22233924,
               "moveDz": 0.0726426919,
               "moveMax": 4.77498212,
-              "maxImpact": 0.171242177,
-              "maxCompression": 0.010678326,
+              "maxImpact": 0.171213999,
+              "maxCompression": 0.0106686146,
               "worstLean": 18.3280075,
               "dist": 1.42402481
             }
@@ -149,8 +149,8 @@
               "moveCross": 0.112896965,
               "moveDz": 0.0791649972,
               "moveMax": 5.2400915,
-              "maxImpact": 0.125887025,
-              "maxCompression": 0.0101273019,
+              "maxImpact": 0.12592347,
+              "maxCompression": 0.0101285144,
               "worstLean": 17.9640832,
               "dist": 1.28343713
             }
@@ -175,8 +175,8 @@
               "moveCross": 0.225652308,
               "moveDz": 0.0894336958,
               "moveMax": 4.84428682,
-              "maxImpact": 0.145450866,
-              "maxCompression": 0.0117214127,
+              "maxImpact": 0.145444647,
+              "maxCompression": 0.0117039561,
               "worstLean": 17.9279475,
               "dist": 1.36393964
             }
@@ -198,8 +198,8 @@
               "moveCross": 0.111411398,
               "moveDz": 0.0796023489,
               "moveMax": 4.98730994,
-              "maxImpact": 0.119756649,
-              "maxCompression": 0.0105105928,
+              "maxImpact": 0.119803961,
+              "maxCompression": 0.0105258261,
               "worstLean": 18.2270425,
               "dist": 1.24547975
             }
