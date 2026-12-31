@@ -66,7 +66,7 @@ function scene(){
   if(L>.001)arrow(add(hub,s.B[0],M/L),mul(s.B[2],k*L),'Sustentação','#007b72')
   arrow(zero,[0,0,-.125],'Peso','#ab4326')
   if(s.support>.001)arrow([0,0,z],mul(Z,s.support*k),'Apoio','#306d96')
-  arrow(add(hub,world(s.B,[s.axles[0],p.hardware?builds[weight].values.propY:.06,0])),mul(s.B[1],s.thrust*k*(p.hardware?-1:1)),'Empuxo','#3054ae')
+  arrow(add(hub,world(s.B,[s.axles[0],p.hardware?builds[weight].values.propY:.06,p.hardware?builds[weight].values.motorZ:0])),mul(s.B[1],s.thrust*k*(p.hardware?-1:1)),'Empuxo','#3054ae')
   if(hypot(...s.wind)>.01)arrow(zero,mul(s.wind,.08),'Vento','#7555a0')
  }
  if(!focus){
@@ -80,14 +80,14 @@ function scene(){
  }
 }
 function drawAssembly(ctx,view,inside=false){
- const pose=jet.motion({phase:s.phase,roll:s.bank,pitch:s.tilt,flap:s.flap*rad,prop:-s.prop[0],gear:s.skidAngle,layout:calibrated})
+ const pose=jet.motion({phase:s.phase,roll:s.bank,pitch:s.tilt,flap:s.flap*rad,prop:-s.prop[0],gear:s.skidAngle,layout:calibrated},builds[weight].values)
  const root=jet.origin(s.B,hubPosition())
  const list=[]
  for(const part of jet.parts(params.hardware===2)){
   if(part.frame==='legs'&&!s.skid)continue
   if(inside&&part.frame==='camera')continue
   let matrix=jet.combine(root,pose(part))
-  if(part.code==='L2'&&s.compression>0){
+  if((part.code==='L2'||part.code==='L3')&&s.compression>0){
    const a=(Number(part.key.slice(-2))-1)*PI/2+s.skidAngle
    const tip=add(hubPosition(),world(s.B,[s.skid*cos(a),s.skid*sin(a),-.12]))
    const dz=Math.max(0,-s.pos[2]-tip[2])

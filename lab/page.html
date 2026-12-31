@@ -24,10 +24,10 @@
 <option value="9">Manobra completa</option><option value="3">Arrancada e freada</option><option value="16">Inversão de rumo</option><option value="17">Voo seguindo a mira</option><option value="2">Rajada e câmera</option><option value="18">Varredura do gimbal</option><option value="19">Comandos combinados</option><option value="12">Giro livre e retomada</option><option value="15">Guinada livre em manobra</option><option value="14">Vento sustentado</option><option value="7">Trajetória em oito</option><option value="6">Subida e parada</option><option value="1">Pairado</option><option value="10">Rajadas por 1 min</option><option value="5">Partida na guia</option><option value="13">Guia nivelada</option><option value="8">Corte de motor</option>
 </select></label>
 <label class="tool vehicle"><span>Aeronave</span><select id="vehicle" aria-label="Selecionar aeronave e motor">
-<optgroup label="Sâmara S1 · PETG"><option value="rs">S1 · RS2205S</option><option value="mt">S1 · MT2204</option></optgroup>
+<optgroup label="Sâmara S1 · PETG e carbono"><option value="rs">S1 · RS2205S</option><option value="mt">S1 · MT2204</option></optgroup>
 <optgroup label="Sâmara 02 · conceitual"><option value="150">02 · 150 g</option><option value="209">02 · 209 g</option></optgroup>
 </select></label>
-<div id="buildSummary" class="air-summary"><div>Massa estimada<b id="buildMass"></b></div><div>Raio da asa<b id="buildSpan"></b></div><div>Hélice<b>APC 5 × 4E-3</b></div></div>
+<div id="buildSummary" class="air-summary"><div>Massa estimada<b id="buildMass"></b></div><div>Raio da asa<b id="buildSpan"></b></div><div>Hélice<b>S1-H1 · PA12</b></div></div>
 <div class="tool" id="legacyProfile"><span>Controle</span><div class="switch" id="profileChoice"><button data-profile="standard">Normal</button><button data-profile="rapid">Rápido</button><button data-profile="edge">Limite</button></div></div>
 <button id="design" class="icon-button"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 5H6M10 5H17M1 13H10M14 13H17"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="13" r="2"/></svg><span>Ajustar projeto</span></button>
 </div>
@@ -114,7 +114,7 @@
 <details class="card" id="detail"><summary>Telemetria detalhada</summary><div class="numbers" id="readings"></div></details>
 </section>
 <section id="ensaios" class="page docs" hidden><div id="s1Results">{{S1_RESULTS}}</div>{{DATA_PAGE}}</section>
-<section id="modelo" class="page docs" hidden><div class="before-legacy"><b>Sâmara S1 · PETG</b><a data-hardware href="projeto.html">Montagem e componentes ↗</a><a href="manual.html#eletrica">Circuitos ↗</a><a href="manual.html#ensaios">Hipóteses do S1 ↗</a><p>O S1 usa massas do CAD e do fatiador, dados de uma hélice comercial e um modelo de motor com limites de corrente, potência e tensão. A junta transmite reação entre rotor e módulo. Os quatro pés tocam o piso separadamente. A visão segue os ângulos calculados para o gimbal.</p><p>O estudo abaixo documenta o Sâmara 02. A geometria, o trem de pouso e a propulsão mudaram no S1.</p></div>{{METHOD}}</section>
+<section id="modelo" class="page docs" hidden><div class="before-legacy"><b>Sâmara S1 · PETG e carbono</b><a data-hardware href="projeto.html">Montagem e componentes ↗</a><a href="manual.html#eletrica">Circuitos ↗</a><a href="manual.html#ensaios">Hipóteses do S1 ↗</a><p>O S1 usa massas do CAD e do fatiador, coeficientes calculados para a hélice S1-H1, de projeto próprio, e um modelo de motor com limites de corrente, potência e tensão. A junta transmite reação entre rotor e módulo. Os quatro pés tocam o piso separadamente. A visão segue os ângulos calculados para o gimbal.</p><p>O estudo abaixo documenta o Sâmara 02. A geometria, o trem de pouso e a propulsão mudaram no S1.</p></div>{{METHOD}}</section>
 </main>
 <footer class="shell"><span>Simulação experimental · Sem validação física</span><a href="anterior.html">Versão anterior</a><a href="samara-laboratorio.zip" download>Baixar laboratório</a><a href="https://github.com/DyegoMaas/samara-monocopter">Código no GitHub</a></footer>
 <dialog id="drawer" aria-labelledby="drawerTitle">
@@ -123,7 +123,7 @@
 <div class="drawer-footer"><button type="button" id="factory">Restaurar</button><button class="btn-solid push" type="submit">Aplicar e reiniciar</button></div></form>
 </dialog>
 <dialog id="guide"><div class="section-head"><h2>Como pilotar</h2><button class="push" onclick="this.closest('dialog').close()">Fechar</button></div>
-<p>O <b>S1</b> usa uma asa de passo variável, uma tripá de tração e quatro hastes. A massa vem da lista de peças e do fatiamento. Compare os motores em <b>Aeronave</b>. O Sâmara 02 mantém o modelo conceitual anterior.</p>
+<p>O <b>S1</b> usa uma asa de passo variável, uma tripá de tração S1-H1 e quatro hastes de carbono. A massa vem da lista de peças e do fatiamento. Compare os motores em <b>Aeronave</b>. O Sâmara 02 mantém o modelo conceitual anterior.</p>
 <p>Em <b>Voo livre · solo</b>, toque em <b>Decolar</b> ou pressione <b>I</b>. A asa parte do repouso. Ao sair do chão, o piloto procura manter o centro de massa a 1 m. <b>Pousar</b> ou <b>L</b> freia o deslocamento, reduz a altura e freia a asa no toque. Use o mesmo botão durante a partida para interrompê-la ou durante a descida para arremeter. Assim que o apoio estabilizar, você pode decolar do mesmo ponto. A asa do S1 continua em giro residual após o toque.</p>
 <p><b>V</b> alterna entre <b>3ª pessoa</b>, que acompanha o drone por trás da direção de voo escolhida, e <b>A bordo</b>, que mostra a imagem da lente. A troca preserva a mira e o movimento. <b>Dois pousos</b> executa uma demonstração completa em 26 s.</p>
 <p class="touch-guide"><b>Arraste os discos</b> depois de decolar. O esquerdo move o drone. O direito gira e inclina a câmera. Quanto mais longe do centro, mais rápido. Use os dois ao mesmo tempo e segure <b>Subir</b> ou <b>Descer</b> para mudar de altura. Solte para frear com a assistência ativa e manter a mira. Toque em <b>⛶</b> para ampliar a câmera.</p>

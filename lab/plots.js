@@ -152,10 +152,10 @@ function updateReadings(){
  entry('Maior giro na junta',r.spinMax,'rpm',0),entry('Menor altura livre',s.t>.2?r.minClearance*100:null,'cm',1),
  entry('Peso',s.mass*9.81,'N'),entry('Força vertical',s.vertical,'N'),entry('Empuxo tangencial',s.thrust,'N'),entry('Reação da junta',s.reaction,'N'),
  entry('Potência do motor',s.watts,'W'),entry('Consumo acumulado',s.wh,'Wh',4),entry('Pico elétrico do motor',r.peakW,'W'),entry('Rotação da hélice',s.propRpm,'rpm',0),
- entry('Hélice · avanço J',s.advance,''),entry(params.hardware?'Fora da faixa APC':'Fora do ajuste UIUC',100*r.extrap,'%',1),entry('Área em ângulo alto',s.stall*100,'%',1),entry('Saturação do passo',r.flapSat*100,'%',1),
+ entry('Hélice · avanço J',s.advance,''),entry(params.hardware?'Fora da faixa da hélice':'Fora do ajuste UIUC',100*r.extrap,'%',1),entry('Área em ângulo alto',s.stall*100,'%',1),entry('Saturação do passo',r.flapSat*100,'%',1),
  entry('Elevação mecânica',params.load?s.tilt/rad:null,'°',1),entry('Erro de mira RMS',params.load?r.camRms:null,'°',3),entry('Rolagem RMS',params.load?r.rollRms:null,'°',3),entry('Erro máximo da lente',params.load?r.camMax:null,'°'),
  entry('Giro axial do módulo',params.load?s.q*30/PI:null,'rpm'),entry('Torque total na junta',s.joint,'mN·m'),entry('Saturação do gimbal',r.camSat*100,'%',1),
- entry(params.hardware?'Posição X da travessa':'Braço das baterias',(params.hardware?-1:1)*s.back*1000,'mm',1),entry(params.hardware?'Bateria 3S · Y':'Distância lateral ±',params.spread*1000,'mm',1),entry(params.hardware?'Massa da 3S':'Massa das baterias',s.battery*1000,'g',1),entry('Área da asa',s.area*1e4,'cm²',1),entry('Massa da asa',s.wingMass*1000,'g',1),
+ entry(params.hardware?'Posição X do motor':'Braço das baterias',(params.hardware?s.axles[0]:s.back)*1000,'mm',1),entry(params.hardware?'Bateria 3S · Y':'Distância lateral ±',(params.spread+(calibrated?.dy||0))*1000,'mm',1),entry(params.hardware?'Massa da 3S':'Massa das baterias',s.battery*1000,'g',1),entry('Área da asa',s.area*1e4,'cm²',1),entry('Massa da asa',s.wingMass*1000,'g',1),
  entry('Reserva no equilíbrio',100*(1-s.share),'%',1),entry('Rotação de equilíbrio',s.rpm0,'rpm',1),entry('Cone de equilíbrio',s.cone,'°'),entry('Inércia axial',r.Iz*1e3,'g·m²',3),
  entry('Velocidade da ponta',s.w[2]*params.radius,'m/s',1)
  ].join('')

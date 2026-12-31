@@ -2,17 +2,28 @@
 from math import radians, sin, cos, asin, degrees
 from itertools import product
 import argparse
+import json
 import numpy as np
 from trimesh.collision import CollisionManager
 from trimesh.transformations import rotation_matrix
 from meshes import read
 from hub import PIVOT, YAW_Y, GROUND
-from propulsion import MOTOR
-from kit import RECORDS, X, Y, Z, ORIGIN, csv_file
+from kit import CONE, RECORDS, X, Y, Z, ORIGIN, csv_file
 
 
 def turn(angle,axis=Z,pivot=ORIGIN):
     return rotation_matrix(radians(angle),axis,pivot)
+
+
+# The pitch hinge and its linkage are drawn level, then coned about Y.
+LEVEL = turn(CONE,Y)
+HINGE = (cos(radians(CONE)),0,sin(radians(CONE)))
+
+
+def coned_motion(motion):
+    """Express poses drawn in the level hinge frame in the assembled one."""
+    raised=np.linalg.inv(LEVEL)
+    return ((posture,raised@t@LEVEL) for posture,t in motion)
 
 
 class Group:
@@ -55,6 +66,8 @@ def run(tag):
         return Group({k:meshes[k] for k,p in parts.items()
                       if (p['frame'] in nodes.split() and p['code'] not in remove.split()) or p['code'] in keep.split()})
     pivot=(0,0,PIVOT)
+    sizes=json.loads((RECORDS/f"dimensions{'-mt' if tag=='mt' else ''}.json").read_text())['values']
+    shaft_axis=(sizes['motorX']*1000,0,sizes['motorZ']*1000)
     def track(steps,axis,centre=ORIGIN):
         return ((a,turn(a,axis,centre))for a in steps)
     def roll(a):
@@ -66,31 +79,31 @@ def run(tag):
     result=[]
     def check(*args):
         result.append(closest(*args))
-    check(filter_parts(keep='H1'),filter_parts('rotor legs yaw roll camera'),track(full,Y,(MOTOR,0,0)),'H1')
-    check(filter_parts('wing','A07 A08 A01 A09 W10'),filter_parts('rotor legs yaw roll camera'),track(range(-9,10),X),'wing')
-    check(filter_parts(keep='W10'),filter_parts('rotor','C04 B02'),track(range(-9,10),X),'horn')
-    check(filter_parts(keep='A08 A07 A09 A01'),filter_parts(keep='C1 C2'),track(range(-9,10),X),'spar')
+    check(filter_parts(keep='H1'),filter_parts('rotor legs yaw roll camera'),track(full,Y,shaft_axis),'H1')
+    check(filter_parts('wing','A07 A08 A01 A09 A12 W10'),filter_parts('rotor legs yaw roll camera'),track(range(-9,10),HINGE),'wing')
+    check(filter_parts(keep='W10'),filter_parts('rotor','C04 B02'),track(range(-9,10),HINGE),'horn')
+    check(filter_parts(keep='A08 A07 A09 A01'),filter_parts(keep='C1 C2'),track(range(-9,10),HINGE),'spar')
     def link():
         for pitch in range(-9,10):
             lever=degrees(asin(1.25*sin(radians(pitch))))
             t=turn(lever,X,(70.5,-38,3))
             yield lever,t
-    check(filter_parts(keep='C03'),filter_parts('rotor','C03 C04 S1'),link(),'crank')
+    check(filter_parts(keep='C03'),filter_parts('rotor','C03 C04 S1'),coned_motion(link()),'crank')
     def rod():
         for pitch in range(-9,10):
             t=np.eye(4)
             t[1,3]=-15*sin(radians(pitch))
             t[2,3]=15*(cos(radians(pitch))-1)
             yield pitch,t
-    check(filter_parts(keep='C04'),filter_parts('rotor','C03 C04'),rod(),'rod')
+    check(filter_parts(keep='C04'),filter_parts('rotor','C03 C04'),coned_motion(rod()),'rod')
     check(filter_parts('legs'),filter_parts('rotor wing'),track(full,Z),'legs-top')
-    check(filter_parts('legs'),filter_parts('yaw roll camera','J01 J02 J03 J1 J3 E01 J04'),track(full,Z),'legs-lower')
+    check(filter_parts('legs','B01'),filter_parts('yaw roll camera','J01 J02 J03 J1 J3 E01 J04'),track(full,Z),'legs-lower')
     check(filter_parts('yaw','J01 J02 J03 J1 J3 J04 E01'),filter_parts('rotor wing prop'),track(full,Z),'lower-top')
     check(filter_parts('roll','G05'),filter_parts('yaw'),track(range(-18,19),Y,pivot),'roll')
     check(filter_parts('camera'),filter_parts('yaw'),camera(),'camera-yaw')
     check(filter_parts('camera','G07 G08'),filter_parts('roll'),track(range(-82,83),X,pivot),'pitch')
     check(filter_parts(keep='G07'),filter_parts('roll','S3'),track(range(-82,83),X,pivot),'pitch-horn')
-    check(filter_parts(keep='M1R'),filter_parts(keep='P1 RPM D01 D03 D04'),track(range(0,90,3),Y,(MOTOR,0,0)),'bell')
+    check(filter_parts(keep='M1R'),filter_parts(keep='P1 RPM D01 D03 D04'),track(range(0,90,3),Y,shaft_axis),'bell')
     def shaft():
         return track(range(360),Z,(0,YAW_Y,0))
     check(filter_parts(keep='J2 J07'),filter_parts('rotor','J2 M2 J07'),shaft(),'pinion')

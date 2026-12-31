@@ -16,9 +16,11 @@ function getScale(measure,hardware,query){
  const changes=Object.fromEntries(scaleKeys.map((key,i)=>[key,quantities[i]]))
  return {...measure(hardware,quantities),changes,query:values.join('-')}
 }
-function scaleMotion(part,layout){
+// Rebalancing slides the motor mount along the drooped arm and the 3S cradle along its boom.
+const motorEnd=new Set(['P1','RPM','M1','M1R','H1','D02','D03','D04','F01'])
+function scaleMotion(part,layout,values){
  if(!layout?.fits)return [0,0,0]
- if(part.group==='Energia')return [layout.dx,layout.dy,layout.dz]
- if(part.group==='Travessa'||(part.group==='Aviônica'&&!['F01','F02'].includes(part.code)))return [layout.dx,0,0]
+ if(part.group==='Energia')return [0,layout.dy,0]
+ if(motorEnd.has(part.code))return [layout.dx,0,layout.dx*values.motorZ/values.motorX]
  return [0,0,0]
 }

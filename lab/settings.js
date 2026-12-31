@@ -84,7 +84,7 @@ const hardwareMenus=[
   ['motorMs','Resposta do motor',15,80,1,'ms'],
   ['servoMs','Resposta do passo',8,30,1,'ms'],
   ['hingeTorque','Torque do passo',80,175,1,'mN·m']
- ],'Tripá APC 5 × 4E-3, cubo de 5 mm. Os limites elétricos são hipóteses do modelo. Alterá-los pode exceder a corrente ou a potência dos componentes.'],
+ ],'Tripá S1-H1 de projeto próprio, em PA12, com furo de 5 mm. Os coeficientes vêm do nosso modelo de elemento de pá, sem ensaio de bancada. Os limites elétricos são hipóteses do modelo. Alterá-los pode exceder a corrente ou a potência dos componentes.'],
  ['Gimbal e junta',[
   ['freeRpm','N20 em vazio',500,1100,10,'rpm'],['yawTorque','Torque de bloqueio',0,12,.5,'mN·m'],
   ['jointFriction','Arrasto da junta',0,30,.5,'µN·m·s'],['camTorque','Torque de câmera',5,100,1,'mN·m'],

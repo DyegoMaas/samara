@@ -14,8 +14,12 @@ const matrix=jet.combine
 const named={iso:[-31,22],top:[0,90],front:[180,0],side:[-90,0]}
 const frames={rotor:'Rotor',wing:'Passo da asa',legs:'Apoio livre',yaw:'Guinada',roll:'Rolagem',camera:'Elevação',prop:'Hélice'}
 const instructions={
- P1:'Face de 4 mm. Quatro rasgos M3 em raios de 8 a 9,5 mm. Confira o comprimento dos parafusos sem tocar nas bobinas.',
- H1:'Gabarito da APC 5 × 4E-3 comercial. Não imprimir nem usar o STEP como hélice funcional.',
+ P1:'Face de 3 mm. Quatro rasgos M3 em raios de 8 a 9,5 mm. Confira o comprimento dos parafusos sem tocar nas bobinas. D03 trava o suporte no braço D01.',
+ H1:'Projeto próprio em PA12, SLS ou MJF, a partir do sólido do STEP. Não imprima em PETG. Faça o ensaio de giro com proteção antes de voar.',
+ D01:'Tubo de carbono Ø10 × 9. O suporte P1 desliza até 20 mm para cada lado da referência. Fure e corte a sobra depois da prova de equilíbrio.',
+ T01:'Tubo de carbono Ø10 × 9 preso ao núcleo por C02. O berço T3 desliza sobre ele.',
+ T10:'Tubo de carbono Ø10 × 9 preso ao núcleo por C02. Sustenta a bandeja T4, travada por T09.',
+ L1:'Aloja o rolamento B01 e recebe as quatro hastes L2. Dois ressaltos levam os parafusos da tampa L5. As hastes entram 14 mm nos soquetes.',
  M1:'Desenho de envelope. Confira rosca, sentido, furação e avanço do eixo na unidade comprada.',
  M2:'O pinhão J2 recebe o eixo D de 3 mm. Ajuste o engrenamento antes de apertar.',
  S1:'O braço C03 de 12 mm move o W10 de 15 mm. A biela trabalha entre os dois pontos a 38 mm.',
@@ -25,15 +29,14 @@ const instructions={
  J06:'Par de parafusos M1,6 × 4. A cabeça deve ficar dentro do rebaixo, livre do pinhão.',
  J07:'M2 × 4 de ponta plana. Encosta no plano do eixo D. A rosca está representada pelo diâmetro de núcleo.',
  E02:'A leitura do ângulo relativo usa o ímã diametral E01. O vão nominal até o encapsulamento é 1 mm.',
- L4:'Luva superior. A aba e a tampa L5 capturam a coroa e a pista externa de B01, com quatro parafusos L06.',
- L5:'Tampa inferior do colar. O ressalto fica para cima, em contato com a pista externa. Confira se a junta gira livre.',
- L06:'Quatro M2 × 16 com porca travante, ao redor da luva. Cabeças para cima. Não esmagar o PETG.',
- L2:'Quatro hastes D11 removíveis. A raiz é travada por L3. Confirme o apoio dos quatro pés com lastro.',
+ L5:'Tampa parafusada sobre a aranha L1. Encosta na pista externa de B01. Confira se a junta gira livre.',
+ L06:'Par de M2 × 5 para plástico, um de cada lado do eixo. Aperte só até encostar. Não esmagar o PETG.',
+ L2:'Quatro tubos de carbono Ø3 × 2, encaixados em L1 e nas sapatas L3. Confirme o apoio dos quatro pés com lastro.',
  G4:'Passe primeiro os parafusos pelo lado interno. Depois prenda o módulo de câmera com retenção flexível.',
- T3:'Use a manta de isolamento. A cabeça de T09 precisa ficar abaixo da face da bandeja.',
+ T3:'O berço desliza na lança T01 entre as estações 86 e 116 mm. Use a manta de isolamento. T09 atravessa a luva, a lança e a bucha T11, de lado a lado.',
  A10:'Apoio de alumínio de 0,5 mm logo após W9. Verifique se a face encosta na região maciça da nervura.',
  A11:'Trava positiva da ponta. O furo transversal de 1,26 mm fica a 2 mm do fim de A01. Verifique as bordas e a retenção.',
- A01:'A referência é um tubo de alumínio 10 × 8 × 500 mm. Os pinos A08 impedem deslocamento axial.',
+ A01:'Tubo de carbono Ø10 × 9 × 500 mm. As buchas A12 reforçam os furos dos pinos A08, que impedem o deslocamento axial.',
  FLOW:'Sensor de fluxo óptico e distância voltado para o piso. Mantenha o cone de visão livre.',
  CAM:'A lente do simulador segue o berço. A montagem física prevê gravação em microSD.',
  J01:'Os circuitos se comunicam por rádio. Nenhum fio cruza o eixo de guinada contínua.'
@@ -61,8 +64,8 @@ function exploded(p,k){
   'Junta':[p.code==='J07'?30:0,-(['J2','M2','J06','J07'].includes(p.code)?52:0),p.code==='J01'?0:z<0?-44+z*1.55:32+z*2.15],
   'Energia':[-22,90,2.5*z+70],
   'Aviônica':[-30,-133,2.5*z+64],
-  'Travessa':[0,0,2*z-16],
-  'Trem':[x*1.28,y*1.28,p.code==='L3'?-140:p.code==='L4'?-56:p.code==='L5'?-148:p.code==='L06'?-78:-102],
+  'Lanças':[0,y>0?34:-34,0],
+  'Trem':[x*1.28,y*1.28,({L3:-140,L5:-68,L06:-50,B01:-84})[p.code]??-102],
   'Módulo':[x*.8,y*.8,-116+1.45*z],
   'Gimbal':[x*.65,y*.65,-200+1.2*z]
  }[p.group]
@@ -72,7 +75,7 @@ function exploded(p,k){
 }
 function poseList(){
  const joint=jet.motion({phase:+$('yaw').value*rad,roll:+$('roll').value*rad,pitch:+$('elev').value*rad,
-  flap:+$('flap').value*rad,prop:-.42,gear:Math.PI/4,layout})
+  flap:+$('flap').value*rad,prop:-.42,gear:Math.PI/4,layout},model().values)
  const k=+$('explode').value/100
  return allParts().filter(p=>visible(p)&&(!solo||p.code===highlighted)).map(part=>{
   const offset=jet.translate(exploded(part,k))
@@ -100,7 +103,7 @@ function labelPins(items,project,w,h){
  ['P1','Motor',.17,.31],['W6','Asa',.81,.26],['G4','Câmera',.51,.83]
  ]:[
  ['M1','Tração',.12,.30],['BT1','3S',.37,.19],['W6','Asa',.79,.17],
- ['L2','Pés D11',.13,.82],['G4','Câmera',.54,.85],['J1','Junta',.61,.67]
+ ['L2','Trem',.13,.82],['G4','Câmera',.54,.85],['J1','Junta',.61,.67]
  ]
  const node=$('pins')
  const show=pressed($('tag'))&&!highlighted&&magnification<1.55
@@ -165,7 +168,7 @@ function showPart(){
   const matching=allParts().filter(q=>q.code===highlighted)
   const mass=matching.reduce((s,r)=>s+gramsFor(r),0)
   const dim=p.bounds[1].map((x,i)=>fmt(x-p.bounds[0][i],1)).join(' × ')
-  const desc=highlighted==='A08'?'Um pino de 14 mm em X = 21 mm e um de 16 mm em X = 71 mm.':highlighted==='J02'?'Distanciadores de Ø11 × 8 mm, comprimentos de 9,3 mm, 1 mm (2×) e 0,7 mm.':instructions[highlighted]||(p.printed?'Peça em PETG, bico de 0,4 mm. ':'Volume de referência. ')+'Caixa no conjunto '+dim+' mm.'
+  const desc=highlighted==='A08'?'Um pino de 13 mm a 21 mm do eixo de guinada e um de 15 mm a 71 mm, medidos ao longo da longarina.':highlighted==='J02'?'Distanciadores de Ø9,6 × 8 mm, comprimentos de 10 mm e 1 mm (2×).':instructions[highlighted]||(p.printed?'Peça em PETG, bico de 0,4 mm. ':'Volume de referência. ')+'Caixa no conjunto '+dim+' mm.'
   $('summary').innerHTML='<div class="row"><span class="intro">'+p.code+' · '+frames[p.frame]+'</span><strong>'+fmt(mass,2)+' g</strong></div><h2>'+(p.code==='A08'?'Retentores do eixo da asa':p.name)+'</h2><p>'+desc+'</p><p>'+matching.length+' un. · '+(p.printed?'STL · ':'')+(adjusted.has(p)?'pesagem do grupo':p.basis)+'</p>'
   const card=cardFor[p.code]
   if(card)$('summary').insertAdjacentHTML('beforeend','<a href="manual.html?placa='+card+'#placas">Ver placa '+card+' ↗</a>')
@@ -197,7 +200,7 @@ function list(){
   const entry=codes.get(p.code)||{p,n:0,m:0}
   entry.n++;entry.m+=gramsFor(p);codes.set(p.code,entry)
  }
- $('parts').innerHTML=[...codes.values()].map(({p,n,m})=>'<button data-select="'+p.code+'" aria-pressed="'+(p.code===highlighted)+'"><i class="swatch" style="background:#'+p.color+'"></i><code>'+p.code+'</code><span>'+(n===1?'':n+'× ')+(p.code==='A08'?'Retentores Ø2 · 14 e 16 mm':p.name)+'</span><span class="amount">'+fmt(m,2)+' g</span></button>').join('')||'<p style="padding:14px">Nenhuma peça encontrada.</p>'
+ $('parts').innerHTML=[...codes.values()].map(({p,n,m})=>'<button data-select="'+p.code+'" aria-pressed="'+(p.code===highlighted)+'"><i class="swatch" style="background:#'+p.color+'"></i><code>'+p.code+'</code><span>'+(n===1?'':n+'× ')+(p.code==='A08'?'Retentores Ø2 · 13 e 15 mm':p.name)+'</span><span class="amount">'+fmt(m,2)+' g</span></button>').join('')||'<p style="padding:14px">Nenhuma peça encontrada.</p>'
  $('parts').scrollTop=0
  $('counter').textContent=[...codes.values()].reduce((sum,x)=>x.n+sum,0)+' itens'
 }
@@ -213,6 +216,9 @@ const inputs=[
   ['Servo S1',p=>p.code==='S1']
  ]
 let layout,adjusted=new Map()
+const motorTravel=20
+// Distance in mm from the hub end of D01 to the D03 hole, along the drooped arm.
+const armStation=(values,{dx})=>Math.hypot(1,values.motorZ/values.motorX)*Math.abs(values.motorX+dx)*1000-9
 const gramsFor=part=>adjusted.get(part)??part.mass
 function armLinks(code,suffix,available){
  const flight='index.html?motor='+code+suffix
@@ -255,7 +261,7 @@ function applyReading(record){
  const printed=allParts().reduce((s,p)=>s+(p.printed?p.mass:0),0)
  $('massNote').textContent=layout.query?'As pesagens foram distribuídas proporcionalmente entre os itens de cada grupo. O STEP corresponde à montagem de referência.':
   'PETG fatiado sem suportes · '+fmt(printed,2)+' g. Os demais '+fmt(mass-printed,2)+' g combinam fichas técnicas, volume e estimativas.'
- $('balance').textContent='Com o '+motor+', o cruzamento fica em X = '+fmt((values.trayX+layout.dx)*1000,2)+' mm. A bandeja 3S fica na estação '+fmt((values.packStation+layout.station)*1000,2)+' mm. Confira as marcas na montagem.'
+ $('balance').textContent='Com o '+motor+', o eixo do motor fica em X = '+fmt((values.motorX+layout.dx)*1000,2)+' mm. O berço da 3S fica na estação '+fmt((values.packStation+layout.station)*1000,2)+' mm. Confira as marcas na montagem.'
  list();showPart()
 }
 function massForm(query=''){
@@ -282,15 +288,15 @@ function massForm(query=''){
   const suffix=ok&&reading.query?'&balanca='+reading.query:''
   armLinks(code,suffix,ok)
   applyReading(ok?reading:baseline)
-  updatePattern(ok,200+(values.trayX+layout.dx)*1000,(values.packStation+layout.station)*1000,digits)
+  updatePattern(ok,armStation(values,layout),(values.packStation+layout.station)*1000,digits)
   if(!reading){
    $('resolved').textContent='Confira '+invalid+'. Use de 0,01 a 499,99 g, com até duas casas decimais. Vista em referência.'
    return
   }
-  const mount=(values.trayX+reading.dx)*1000
+  const mount=(values.motorX+reading.dx)*1000
   const slot=(values.packStation+reading.station)*1000
-  $('resolved').innerHTML='<span>Massa <b>'+fmt(reading.mass*1000,2)+' g</b></span><span>Travessa X <b>'+fmt(mount,2)+' mm</b></span><span>Estação 3S <b>'+fmt(slot,2)+' mm</b></span>'+
-   (ok?'':'<strong>Fora do curso verificado. Use X entre −72 e −52 mm e estação entre 67 e 103 mm. A vista voltou à referência.</strong>')
+  $('resolved').innerHTML='<span>Massa <b>'+fmt(reading.mass*1000,2)+' g</b></span><span>Motor X <b>'+fmt(mount,2)+' mm</b></span><span>Estação 3S <b>'+fmt(slot,2)+' mm</b></span>'+
+   (ok?'':'<strong>Fora do curso verificado. Use o motor entre X = '+fmt(values.motorX*1000-motorTravel)+' e '+fmt(values.motorX*1000+motorTravel)+' mm e a estação 3S entre 86 e 116 mm. A vista voltou à referência.</strong>')
  }
  $('weights').oninput=resolve
  $('restoreMass').onclick=()=>massForm()
@@ -304,7 +310,7 @@ function update(query=''){
  const cart=supply.filter(i=>!i.variant||i.variant===code)
  const subtotal=cart.reduce((sum,r)=>sum+(r.price||0)*r.qty,0)
  $('shopLead').innerHTML='<b>'+money(subtotal)+'</b> nos itens com preço em reais para o '+motor+'. Faltam cotações, frete, ferragens, matéria-prima e acessórios.'
- $('prices').innerHTML=cart.map(item=>'<div class="line-price"><b>'+item.qty+' × '+item.item+'</b><span>'+item.note+'</span><span class="amount">'+(item.price?money(item.price*item.qty):'A cotar')+'</span><div class="stores"><a href="'+item.link+'" target="_blank" rel="noopener noreferrer">'+item.shop+' ↗</a>'+(item.alternative?'<a href="'+item.alternative+'" target="_blank" rel="noopener noreferrer">DigiKey ↗</a>':'')+'</div></div>').join('')
+ $('prices').innerHTML=cart.map(item=>'<div class="line-price"><b>'+item.qty+' × '+item.item+'</b><span>'+item.note+'</span><span class="amount">'+(item.price?money(item.price*item.qty):'A cotar')+'</span><div class="stores">'+(item.link?'<a href="'+item.link+'" target="_blank" rel="noopener noreferrer">'+item.shop+' ↗</a>':item.shop)+(item.alternative?'<a href="'+item.alternative+'" target="_blank" rel="noopener noreferrer">DigiKey ↗</a>':'')+'</div></div>').join('')
  massForm(query)
 }
 function angle(name){

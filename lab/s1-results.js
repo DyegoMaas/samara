@@ -1,8 +1,9 @@
 // Replay the archived inputs. No trajectory samples are used to drive the simulation.
+const wingGrams=Number((builds.rs.values.wing*1000).toFixed(2))
 const seriesS1={
  load_g:['Carga adicional','g','Massa colocada no centro do módulo inferior.','alt',40],
- wing_g:['Massa da asa','g','Asa completa. Reposicionamos a travessa e a bateria. A marca de 68,55 g usa o valor do CAD sem arredondar.','rpm',68.55],
- pack_g:['Massa da bateria 3S','g','Mesma capacidade e volume. A bateria e a travessa mudam de posição para recuperar o equilíbrio.','rpm',59],
+ wing_g:['Massa da asa','g','Asa completa. O motor desliza no braço e a bateria na lança. A marca de '+fmt(wingGrams,2)+' g usa o valor do CAD sem arredondar.','rpm',wingGrams],
+ pack_g:['Massa da bateria 3S','g','Mesma capacidade e volume. A bateria e o motor mudam de posição para recuperar o equilíbrio.','rpm',59],
  yaw_rpm:['N20 em vazio','rpm','Velocidade livre a 5 V. Torque de bloqueio mantido em 6 mN·m. O eixo precisa acompanhar o giro da asa durante a varredura.','error',550],
  hinge_mNm:['Torque do passo','mN·m','Teto no eixo da asa. Mantemos o tempo de resposta e a velocidade máxima do servo.','hinge',145],
  unseen_ms:['Atraso desconhecido','ms','O piloto compensa 4 ms. O atraso real do motor e do passo varia de 0 a 24 ms.','x',20],
@@ -132,7 +133,7 @@ function s1Study(){
    const r=models[id].sweep[key][i]
    const c=statusCode(r)
    const scale=weighedSample(id,key,value)
-   const mount=scale?-1000*r.armBack:0
+   const mount=scale?1000*(builds[id].values.motorX+scale.dx):0
    const pack=scale?1000*(builds[id].values.packStation+scale.station):0
    const warning=r.refinement==='outside'?'Passos menores saem da meta.':r.refinement?'O motivo da interrupção varia com o passo.':''
    const label=c===3?'Fora do curso verificado':r.end?(reason[r.end]||statusName[c])+' · '+fmt(r.time)+' s':r.missed.length?'Rever '+r.missed.map(k=>targetsS1[k]).join(', '):statusName[c]
@@ -141,7 +142,7 @@ function s1Study(){
    const side=item('Desvio lateral',fmt((r.moveCross||0)*100,1)+' cm')
    const dynamic=key==='known_ms'||key==='unseen_ms'?side+item('Duração',fmt(r.time,2)+' s'):
     item('Aceleração',fmt(r.acc)+' m/s²')+item('Frenagem',fmt(r.brake)+' m/s²')
-   const dimensions=scale?item('Massa total',fmt(r.weight,2)+' g')+item('Travessa X',fmt(mount,2)+' mm')+
+   const dimensions=scale?item('Massa total',fmt(r.weight,2)+' g')+item('Motor X',fmt(mount,2)+' mm')+
     item('Estação 3S',fmt(pack,2)+' mm'):''
    const data=scale?dimensions+(r.end?'':motion+side):r.end?(r.moveCross?side:''):dynamic+motion+error
    const detail=c===3?'<div class="weigh-link"><a href="projeto.html?motor='+id+'&balanca='+scale.query+'#calibrate">Rever pesos ↗</a></div>':action(id,'sample','▶ Reproduzir')

@@ -11,9 +11,12 @@ import trimesh
 from assembly import assembly
 from kit import OUT
 
+# Blades, bolts and bushes would swamp the browser mesh at the fit tolerance.
+COARSE = set('H1 A12 C02 C05 C06 D03 D04 D05 D06 J06 L06 T09 T11 T12'.split())
 
-def triangulate(shape):
-    points, triangles=shape.tessellate(.006, .15)
+
+def triangulate(shape,tolerance=.006,angle=.15):
+    points, triangles=shape.tessellate(tolerance,angle)
     mesh=trimesh.Trimesh([p.toTuple() for p in points], triangles, process=True)
     mesh.update_faces(mesh.nondegenerate_faces())
     mesh.remove_unreferenced_vertices()
@@ -34,7 +37,7 @@ def save(kit, step=False):
         key=f'{part.code}_{count[part.code]:02d}'
         rgb=[c/255 for c in bytes.fromhex(part.color)]
         compound.add(part.body,name=key,color=cq.Color(*rgb))
-        model=triangulate(part.body)
+        model=triangulate(part.body,.03,.35) if part.code in COARSE else triangulate(part.body)
         index[key]=dict(code=part.code,name=part.label,color=part.color,group=part.group,frame=part.node,
                        mass=round(part.grams,4),basis=part.basis,printed=part.flat is not None,
                        centre=part.center.round(4).tolist(),bounds=model.bounds.round(3).tolist())

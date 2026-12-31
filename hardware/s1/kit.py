@@ -15,7 +15,14 @@ RECORDS = HERE / "records"
 
 AL = 0.0027
 PETG = 0.00127
+CARBON = 0.00155
+PA12 = 0.00101
+WOOD = 0.00060
 STEEL = 0.00785
+# The spar and the three booms share one tube size.
+TUBE, TUBE_BORE = 10, 9
+# Built-in coning in degrees. In hover the lift and the spin load balance with the yaw shaft upright.
+CONE, DROOP = 9.0, 4.0
 ORIGIN = (0, 0, 0)
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
@@ -77,6 +84,21 @@ def pack(*items):
 
 def rot(body, axis, degrees, at=ORIGIN):
     return body.rotate(at, tuple(a + b for a, b in zip(at, axis)), degrees)
+
+
+def plug(end, axis=X, hole=Z):
+    """Wood bush that keeps a tube wall from collapsing under a cross bolt. end is the bolt centre."""
+    half = [4*a for a in axis]
+    body = bar(tuple(p-h for p, h in zip(end, half)), tuple(p+h for p, h in zip(end, half)), TUBE_BORE - .1)
+    return cut(body, bar(tuple(p-6*h for p, h in zip(end, hole)), tuple(p+6*h for p, h in zip(end, hole)), 2.1))
+
+
+def coned(body):
+    return rot(body, Y, -CONE)
+
+
+def drooped(body):
+    return rot(body, Y, -DROOP)
 
 
 def corners(body):
@@ -150,6 +172,9 @@ class Kit:
 
     def select(self, *nodes):
         return [item for item in self.parts if item.node in nodes]
+
+    def select_group(self, *groups):
+        return [item for item in self.parts if item.group in groups]
 
     def printed(self):
         return {p.code: p for p in self.parts if p.flat is not None}

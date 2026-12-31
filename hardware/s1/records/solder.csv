@@ -5,9 +5,9 @@ chicote,BUS_R,R-A.WP2,X1.1,25,18
 chicote,ESC_IN,X1.2,C1.1 + D1.1 + ESC1.B+,30,18
 chicote,G_R,BT1.-,R-A.WP3,190,18
 chicote,G_R,R-A.WP4,C1.2 + D1.2 + ESC1.B-,35,18
-chicote,PH_U,ESC1.A,M1.U,285,20
-chicote,PH_V,ESC1.B,M1.V,285,20
-chicote,PH_W,ESC1.C,M1.W,285,20
+chicote,PH_U,ESC1.A,M1.U,420,20
+chicote,PH_V,ESC1.B,M1.V,420,20
+chicote,PH_W,ESC1.C,M1.W,420,20
 chicote,BUS_R,R-A.WP5,U8.I+,50,22
 chicote,G_R,R-A.WP6,U8.I-,50,22
 chicote,5V_R,C2.1 + U8.O+,R-B.WP1,80,24
@@ -29,9 +29,9 @@ chicote,3V3_R,R-B.WP11,E1.WP1,145,28
 chicote,G_R,R-B.WP10,E1.WP2,145,28
 chicote,SDA_R,R-B.WP8,E1.WP3,145,28
 chicote,SCL_R,R-B.WP9,E1.WP4,145,28
-chicote,IR_A,R-B.WP23,E2.WP1,250,28
-chicote,IR_C,R-B.WP24,E2.WP3,250,28
-chicote,G_R,R-B.WP25,E2.WP2,250,28
+chicote,IR_A,R-B.WP23,E2.WP1,400,28
+chicote,IR_C,R-B.WP24,E2.WP3,400,28
+chicote,G_R,R-B.WP25,E2.WP2,400,28
 chicote,Y_A,R-C.WP4,C15.1 + M2.A,105,26
 chicote,Y_B,R-C.WP5,C15.2 + M2.B,105,26
 chicote,5V_R,C2.1 + U8.O+,S1.P,230,24

@@ -3,11 +3,12 @@
 import json
 import numpy as np
 from assembly import assembly
-from kit import LAB, ORIGIN, RECORDS, cg, mass, inertia, csv_file
+from kit import CONE, LAB, ORIGIN, RECORDS, cg, mass, inertia, csv_file
 from hub import PIVOT,GROUND
 from wing import ROOT,TIP,CHORD,DELTA,PITCH,TWIST,PIVOT as HINGE
-from propulsion import MOTOR, PROP_Y, HEIGHT_MT, HEIGHT_RS
-from balance import TRAY, PACK, AVIONICS
+from propulsion import PROP_Y, HEIGHT_MT, HEIGHT_RS
+from balance import MOTOR_END, TRAY, PACK, AVIONICS, AFT, PACK_Z
+from hub import AFT_X
 
 R = ('rotor','wing','prop')
 L = ('yaw','roll','camera')
@@ -25,9 +26,12 @@ def props(kit):
     ig=inertia(gear,origin)*1e-9
     transverse=.5*(il[0,0]+il[1,1]+ig[0,0]+ig[1,1])
     pivot=[0,0,PIVOT]
-    blade=inertia(kit.select('wing'),ORIGIN)*1e-9
-    propeller=json.loads((RECORDS/'apc.json').read_text())
-    shaft=inertia([p for p in items if p.code in ('M1R','D02')],[MOTOR,PROP_Y,0])[1,1]
+    # The pitch hinge follows the coned spar, so the wing tensor is given in that frame.
+    c,s=np.cos(np.radians(CONE)),np.sin(np.radians(CONE))
+    frame=np.array([[c,0,-s],[0,1,0],[s,0,c]])
+    blade=frame.T@inertia(kit.select('wing'),ORIGIN)@frame*1e-9
+    motor_x,motor_z=(kit.adjustment[k] for k in ('motor_x','motor_z'))
+    shaft=inertia([p for p in items if p.code in ('M1R','D02','H1')],[motor_x,PROP_Y,motor_z])[1,1]
     out=dict(rotor=mass(rotating)*.001, lower=mass(lower)*.001, gear=mass(gear)*.001,
              mass=mass(items)*.001,upper=-origin[2]*.001,loadHeight=-cg(lower)[2]*.001,
              cameraDrop=-PIVOT*.001, gearDrop=GROUND*.001,station=.110,
@@ -36,14 +40,14 @@ def props(kit):
              ixy=ir[0,1],ixz=ir[0,2],iyz=ir[1,2],
              yawI=il[2,2],rollI=inertia(kit.select("roll","camera"),pivot)[1,1]*1e-9,
              cameraI=inertia(kit.select("camera"),pivot)[0,0]*1e-9,
-             hingeI=blade[0,0],wingYZ=blade[1,2],wingYY=blade[1,1],wingZZ=blade[2,2],
-             propI=propeller['inertia_kgm2']+shaft*1e-9,
+             hingeI=blade[0,0],wingXY=blade[0,1],wingXZ=blade[0,2],wingYZ=blade[1,2],wingYY=blade[1,1],wingZZ=blade[2,2],
+             propI=shaft*1e-9,
              wing=mass(kit.select("wing"))*.001, battery=component("BT1"),
-             motor=component('M1','M1R','H1','D02'),motorX=MOTOR*.001,propY=(PROP_Y-(HEIGHT_MT-HEIGHT_RS if kit.economy else 0))*.001,
+             motor=component('M1','M1R','H1','D02'),motorX=motor_x*.001,motorZ=motor_z*.001,cone=np.radians(CONE),propY=(PROP_Y-(HEIGHT_MT-HEIGHT_RS if kit.economy else 0))*.001,
              root=ROOT*.001,radius=TIP*.001,chord=CHORD*.001,flare=DELTA/CHORD,
              pitch=PITCH,twist=TWIST,pivot=HINGE,
              trayX=kit.adjustment['beam_x']*.001,trayY=kit.adjustment['battery_y']*.001,
-             bank=kit.adjustment['bank'],packStation=kit.adjustment['pack_station']*.001)
+             packZ=PACK_Z*.001,aftX=AFT_X*.001,aftY=AFT*.001,packStation=kit.adjustment['pack_station']*.001)
     assert abs(sum(out[k] for k in ['rotor','lower','gear'])-out['mass'])<1e-10
     assert np.linalg.norm(cg(rotating)[:2])<.01, cg(rotating)
     assert np.linalg.norm(cg(lower)[:2])<1.0,cg(lower)
@@ -72,12 +76,12 @@ def scales(kit):
         [p for p in items if p.code == 'BT1'],
         [p for p in items if p.code == 'ESC'],
         [p for p in items if p.code == 'S1'],
-        [p for p in items if p.group in (TRAY, AVIONICS) and p.code not in ('F01', 'F02', 'ESC')],
+        [p for p in items if p.code in MOTOR_END and p.code not in ('M1', 'M1R', 'H1')],
         [p for p in items if p.group == PACK and p.code != 'BT1']
     ]
     assert len({id(p) for row in groups for p in row}) == sum(map(len, groups))
-    shaft = inertia([p for p in items if p.code == 'M1R'], [MOTOR, 0, 0])[1, 1]*1e-9
-    prop = json.loads((RECORDS/'apc.json').read_text())['inertia_kgm2']
+    axis = [kit.adjustment['motor_x'], 0, kit.adjustment['motor_z']]
+    shaft, prop = (inertia([p for p in items if p.code == code], axis)[1, 1]*1e-9 for code in ('M1R', 'H1'))
     for i, row in enumerate(groups):
         center = cg(row)
         tensor = inertia(row, center)*1e-9

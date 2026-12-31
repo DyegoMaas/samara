@@ -3,8 +3,9 @@
 from collections import Counter
 from pathlib import Path
 import hashlib
-from kit import OUT, corners, csv_file
+from kit import OUT, PA12, X, corners, csv_file, rot
 from assembly import assembly
+from propulsion import MOTOR, SPINNER, propeller
 import trimesh as tm
 
 
@@ -32,5 +33,19 @@ def export_prints(kit):
     csv_file(directory/'mesa.csv',rows)
 
 
+def export_propeller():
+    """Write S1-H1 for a PA12 print service, axis along Z and mounting face at zero. Kept apart from the PETG parts."""
+    folder=OUT/'helice-PA12'
+    folder.mkdir(exist_ok=True,parents=True)
+    body=rot(propeller().translate((-MOTOR,-SPINNER,0)),X,-90)
+    assert len(body.Solids())==1 and body.isValid()
+    body.exportStep(str(folder/'S1-H1.step'))
+    body.exportStl(str(folder/'S1-H1.stl'),tolerance=.01,angularTolerance=.1,relative=False,parallel=False)
+    mesh=tm.load_mesh(folder/'S1-H1.stl')
+    assert mesh.is_volume and mesh.body_count==1
+    print('S1-H1 PA12',mesh.extents.round(2),round(mesh.volume*PA12,2),'g')
+
+
 if __name__=='__main__':
     export_prints(assembly(False))
+    export_propeller()

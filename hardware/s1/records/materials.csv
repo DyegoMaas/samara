@@ -1,45 +1,49 @@
 family,ref,quantity,item,fit
-Asa,A01,1,Tubo redondo Al Ø10 × Ø8 × 500 mm,Confira Ø10 real e a liga antes de furar
+Asa,A01,1,Tubo de carbono Ø10 × Ø9 × 500 mm,"Sai do mesmo tubo de D01, T01 e T10. Confira Ø10 real antes de furar"
 Asa,A02 A03,2,Vareta reta de madeira Ø2 × 435 mm,Recorte o excesso junto às pontas
-Asa,A04 A05,2,Filme leve 45 g/m² · retalho 460 × 185 mm,Acerte o recorte no conjunto a seco
-Asa,A06,1,Fita de bordo e adesivo compatível com filme e PETG,Orçamento líquido de 3 g
-Asa,A07,1,Anel Al Ø10 int. × Ø14 ext. × 6 mm,Furo radial de 2 mm no meio conforme o pino
-Asa,A08,2,Aço Ø2 × 14 e Ø2 × 16 mm,Travar nas extremidades e conferir o giro
+Asa,A04 A05,2,Filme leve 25 g/m² · retalho 460 × 185 mm,Acerte o recorte no conjunto a seco
+Asa,A06,1,Fita de bordo e adesivo compatível com filme e PETG,"Orçamento líquido de 1,8 g"
+Asa,A07,1,Anel Al Ø10 int. × Ø13 ext. × 6 mm,Furo radial de 2 mm no meio conforme o pino
+Asa,A08,2,Aço Ø2 × 13 e Ø2 × 15 mm,Travar nas extremidades e conferir o giro
+Asa,A12,2,Bucha de madeira Ø9 × 8 mm,Colar dentro da longarina e furar junto com o pino
 Asa,A09,1,"Arruela Al Ø10,1 int. × Ø13 ext. × 0,6 mm",Na pista interna
 Asa,A10,1,"Arruela Al Ø10,2 int. × Ø13 ext. × 0,5 mm",Depois da W9
 Asa,A11,1,"Aço Ø1,2 mm · 14 mm após rebater","Cabeça Ø2,4 mm em cada lado. Margem curta até a borda"
-Asa,B02,2,6800 ZZ · 10 × 19 × 5 mm,Medir folga e capacidade axial do fabricante
+Asa,B02,2,6700 ZZ · 10 × 15 × 4 mm,Medir folga e capacidade axial do fabricante
 Passo,C03,1,Cruzeta do MG90S · raio de 12 mm,Conferir estriado e parafuso central
 Passo,C04,1,"Biela de aço Ø1,5 mm · 38 entre centros",Duas dobras com retenção nas duas pontas
-Tração,D01,1,Al quadrado 10 × 10 × 1 × 188 mm,Medir a partir da extremidade do motor
-Tração,D02,1,Porca M5 compatível com a rosca de M1,Verificar o engate com o cubo da APC
-Tração,D03,1,M3 × 18 + porca travante,Furo a 20 mm
-Tração,D04,4,M3 × 6 cabeça cilíndrica,Confirmar profundidade sem tocar cobre
-Tração,C02,2,M3 × 20 + porca travante,Conferir engate após apertar
-Travessa,T01,1,Al quadrado 8 × 8 × 1 × 274 mm,Furos só depois de equilibrar
-Travessa,T02,4,M2 × 30 cabeça baixa + trava,Cantos externos da sela
-Travessa,T08,1,M3 × 30 + porca travante,Atravessa os dois tubos
-Travessa,T09,2,M2 × 14 escareado + porca travante,Um por bandeja
-Travessa,T03 T04,1,Manta 32 × 59 × 1 mm e 2 cintas de 5 mm,Sem cantos vivos contra o pack
-Travessa,T06 T07,4,Cintas 4 mm e espaçadores isolantes,Cada bandeja presa em dois pontos
-Junta,B01 B03,3,688 ZZ · 8 × 16 × 5 mm,Duas unidades em C1 e uma no trem
-Junta,J01,1,Al Ø8 × Ø6 × 83 mm,Conferir concentricidade da região do ímã
-Junta,J02,4,"Al Ø8 int. × Ø11 ext. · comprimentos 9,3 + 1 + 1 + 0,7 mm",Apoiar só na pista interna
-Junta,J03,3,Colar Al Ø8 int. × 5 mm · Ø14 ext. em C1 e Ø13 junto à mesa,Inclua a cabeça de fixação dentro desse diâmetro
-Junta,J04 J05,2,Pino aço Ø2 × 14 e Ø2 × 19 mm,Travar sem pontas salientes
+Tração,D01,1,Tubo de carbono Ø10 × 9 · 284 mm no RS e 303 mm no MT,Inclui 20 mm de sobra. Cortar rente a P1 depois do equilíbrio
+Tração,D02,1,Porca M5 compatível com a rosca de M1,Verificar o engate com o cubo da S1-H1
+Tração,D03,1,M2 × 18 + porca travante,Furar D01 só depois do equilíbrio a seco
+Tração,D04,4,M3 × 5 cabeça abaulada,Confirmar profundidade sem tocar cobre
+Tração,C02,4,M2 × 18 + porca travante,Dois no braço e um em cada lança
+Tração,H1,1,Hélice S1-H1 em PA12 · SLS ou MJF,Encomendar a um serviço de impressão. Nunca em PETG. Sem ensaio de rotação
+Lanças,A01 D01 T01 T10,2,Tubo de carbono Ø10 × 9 · 1 de 1 m e 1 de 500 mm,"Longarina 500, braço 284 ou 303, lanças 135 e 141 mm. Reserve a perda de corte"
+Lanças,T01,1,Lança da bateria · Ø10 × 9 × 135 mm,Furo de T09 só depois de equilibrar
+Lanças,T10,1,Lança da eletrônica · Ø10 × 9 × 141 mm,Furos comuns aos dois motores
+Lanças,T09,2,M2 × 18 + porca travante,"Um no berço e um na bandeja, na horizontal, de lado a lado"
+Lanças,D05 D06 T11 T12,7,"Bucha de madeira Ø8,9 × 8 mm","Colar dentro dos tubos em cada parafuso, antes de furar"
+Lanças,T03,1,"Manta isolante 30 × 56 × 0,4 mm",Entre a bateria e o berço
+Lanças,T04,2,Cinta de 5 mm para a bateria,Sem cantos vivos contra o pack
+Lanças,T06 T07,2,Cintas de 4 mm e espaçadores isolantes,Bandeja da eletrônica presa em dois pontos
+Junta,B01 B03,3,"MR128 ZZ · 8 × 12 × 3,5 mm",Duas unidades em C1 e uma no trem
+Junta,J01,1,Tubo de carbono Ø8 × Ø6 × 80 mm,Conferir concentricidade da região do ímã
+Junta,J02,3,"Al Ø8 int. × Ø9,6 ext. · comprimentos 10 + 1 + 1 mm",Apoiar só na pista interna
+Junta,J03,2,"Colar Al Ø8 int. × Ø12,5 ext. × 4 mm",Inclua a cabeça de fixação dentro desse diâmetro
+Junta,J04 J05,2,Pino aço Ø2 × 14 mm,Travar sem pontas salientes
 Junta,E01 E03,1,"Ímã diametral Ø6 × 2,5 e calço de 0,3 mm",Centralizar e reter na J3
 Junta,J06,2,"M1,6 × 4 para caixa N20. Cabeça até Ø3,2 × 1,3 mm","Confirmar rosca e penetração de 2,5 mm antes de comprar"
-Junta,J07,1,"Parafuso sem cabeça M2 × 4 de ponta plana","Rosquear no cubo de J2 contra o D. Validar retenção em amostra"
-Trem,L06,4,M2 × 16 cabeça baixa + porca travante,Fixar a tampa L5 sem bloquear B01
-Trem,L3,4,"Trava de arame ou contrapino leve no furo de 1,2 mm",Uma por chaveta
+Junta,J07,1,Parafuso sem cabeça M2 × 4 de ponta plana,Rosquear no cubo de J2 contra o D. Validar retenção em amostra
+Trem,L06,2,M2 × 5 para plástico,Fixar a tampa L5 sem bloquear B01
+Trem,L2,4,Tubo de carbono Ø3 × Ø2 × 104 mm,Colar na aranha L1 e na sapata L3
 Módulo,G01,2,Cinta de 5 mm e proteção das quinas da 2S,Inspecione o percurso em guinada
-Módulo,G10,2,"M2 × 30 + trava + tubo de 22,5 mm com furo M2",Espaçar o cartão G02
+Módulo,G10,2,"M2 × 30 de nylon + trava + tubo de 22,5 mm com furo M2",Espaçar o cartão G02
 Módulo,G03,4,"M2 + espaçador de 3,25 mm para U13",Escolha o comprimento com a placa real. Livre dos componentes
 Módulo,G02 G03,1,Isolamento e fixadores para os cartões e antena,Rever furação dos adaptadores físicos
-Gimbal,G2,2,"M2 × 14 para o estribo",Ajustar engate na peça com o cupom antes de instalar
+Gimbal,G2,2,M2 × 14 para o estribo,Ajustar engate na peça com o cupom antes de instalar
 Gimbal,S1 S2 S3,6,M2 para abas de servo + travas,Provar 10 mm em S1 e S3 e 14 mm em S2
 Gimbal,G05 G07,2,Cruzeta MG90S e parafuso central do servo,Verificar o estriado das três unidades
-Gimbal,G05 G07,4,"Parafuso para plástico Ø1,6 mm · cabeça até Ø3,2","Aproximar o comprimento pela espessura real. Não ultrapassar a cruzeta"
+Gimbal,G05 G07,4,"Parafuso para plástico Ø1,6 mm · cabeça até Ø3,2",Aproximar o comprimento pela espessura real. Não ultrapassar a cruzeta
 Gimbal,G08,1,Pivô M2 liso + porca travante,Verificar rotação sem folga lateral
 Gimbal,G09,1,Fita de retenção do berço e cabo flexível,Confirmar a folga do microSD
 Elétrica,T05,1,XT30 de contrapartida e laço XT30 removível com capa,Usar terminais isolados

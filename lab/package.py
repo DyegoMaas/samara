@@ -25,7 +25,7 @@ curves.py fields.py study.py robust.py protocol.py longtest.py dashboard.py site
 requirements.txt controls.cjs controls.json clearance.json delay.cjs delay.json check.cjs parity.log wasm.sh
 engine.wasm report.json app.css docs.css touch.css sticks.js page.html method.html results.html main.js
 extras.js engine.js flight.js input.js plots.js render.js results.js settings.js original.html package.py
-apc.h assets.py balance.h bench.py weigh.js cad.js dimensions.h paint.cpp paint.wasm parts.bin parts.json powertrain.h
+h1.h assets.py balance.h bench.py weigh.js cad.js dimensions.h paint.cpp paint.wasm parts.bin parts.json powertrain.h
 s1-mt.json s1-preset.h s1-results.html s1-results.js s1-tuning.json s1.css s1.json s1_trials.py s1-baseline.json qualification.py
 fonts/LICENSE fonts/barlow-latin-500-normal.woff2 fonts/barlow-latin-600-normal.woff2
 fonts/barlow-latin-700-normal.woff2
@@ -33,13 +33,13 @@ fonts/barlow-latin-700-normal.woff2
 HARDWARE_FILES = """
 README.md requirements.txt manual.html manual.css manual.js handbook.py inspector.html inspector.css
 bom.py cards.js cards.css cards.py adapters.py board.py lands.py fill.py
-inspector.js pattern.js viewer.py airframe.py apc.py assembly.py balance.py check_plates.py checks.py drawings.py
+inspector.js pattern.js viewer.py airframe.py assembly.py balance.py bemt.py blade.py check_plates.py checks.py design_prop.py drawings.py foil.py h1.py
 electrical_test.py fabricate.py harness.py hub.py jigs.py kit.py legs.py loads.py meshes.py model.py plate_map.py
 payload.py plates.py profile.py properties.py propulsion.py schematics.py sweeps.py travel.py weigh.py wing.py
 wiring.py bancada-s1.csv gabaritos-s1.pdf
 """.split()
 RECORDS = """
-apc.json campaign.json bench.csv time_steps.csv bom.csv catalog.json clearance-mt.csv clearance-rs.csv d11.csv dimensions-mt.json dimensions.json
+h1.json h1-design.json polars.npz gear.csv campaign.json bench.csv time_steps.csv bom.csv catalog.json clearance-mt.csv clearance-rs.csv dimensions-mt.json dimensions.json
 cards.csv cards.json mounts.csv contacts.csv solder.csv electrical.csv loads.csv layouts.json locations.csv looms.csv mass-mt.csv mass.csv materials.csv plates.csv power.csv
 slices.csv spread.csv supply.json trials.csv wires.csv travel-rs.csv travel-mt.csv qualification.json qualification.csv
 """.split()
@@ -135,6 +135,8 @@ def printed():
         assert hashlib.sha256((parts/name).read_bytes()).hexdigest() == row['sha256']
         files['STL/'+name] = parts/name
     assert 'STL/H1.stl' not in files
+    for name in ('S1-H1.step','S1-H1.stl'):
+        files['helice-PA12/'+name] = BUILD/'helice-PA12'/name
     for ix in range(1,6):
         files[f'gabaritos/Q{ix}.stl'] = tools/f'Q{ix}.stl'
     assert records(tools/'fatiamento.csv') == records(DATA/'plates.csv')

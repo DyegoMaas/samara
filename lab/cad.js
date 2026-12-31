@@ -60,22 +60,24 @@ function makeCad(catalog,encoded,painter){
   ctx.drawImage(surface,0,0,view.w,view.h)
   if(view.interactive)return (x,y)=>list[raster.pick(Math.floor(x*ratio),Math.floor(y*ratio))-1]?.part
  }
- function motion(state){
-  const {phase,roll,pitch,flap,prop,gear}=state
+ // Pose every part for one state. The values come from the selected build's dimensions.
+ function motion(state,values){
+  const {phase,roll,pitch,flap,prop,gear,layout}=state
   const yaw=rotation(2,phase),pivot=[0,0,-.087]
+  const coned=level=>combine(rotation(1,-values.cone),combine(level,rotation(1,values.cone)))
   const fork=combine(yaw,rotation(1,roll,pivot))
   const cradle=combine(fork,rotation(0,pitch,pivot))
   const frames={rotor:translate(),yaw,roll:fork,camera:cradle,legs:rotation(2,gear-Math.PI/4),
-   prop:rotation(1,prop,[-.180,0,0]),wing:rotation(0,flap)}
+   prop:rotation(1,prop,[values.motorX,0,values.motorZ]),wing:coned(rotation(0,flap))}
   const lever=Math.asin(Math.sin(flap)*1.25)
-  const crank=rotation(0,lever,[.0705,-.038,.003])
-  const pushrod=translate([0,-.015*Math.sin(flap),.015*(Math.cos(flap)-1)])
+  const crank=coned(rotation(0,lever,[.0705,-.038,.003]))
+  const pushrod=coned(translate([0,-.015*Math.sin(flap),.015*(Math.cos(flap)-1)]))
   const pinion=rotation(2,-phase,[0,-.0362,0])
   return part=>{
    if(part.code==='C03')return crank
    if(part.code==='C04')return pushrod
    if(part.code==='J2'||part.code==='J07')return pinion
-   if(state.layout?.query&&part.frame==='rotor')return translate(scaleMotion(part,state.layout))
+   if(layout?.query&&/^(rotor|prop)$/.test(part.frame))return combine(translate(scaleMotion(part,layout,values)),frames[part.frame])
    return frames[part.frame]
   }
  }

@@ -1,5 +1,5 @@
 #pragma once
-#include "apc.h"
+#include "h1.h"
 #include "dimensions.h"
 
 namespace S1 {
@@ -9,7 +9,7 @@ inline PropPoint coefficients(double rpm,double j){
  auto mix=[](PropPoint x,PropPoint y,double t){
   return PropPoint{x.ct+t*(y.ct-x.ct),x.cp+t*(y.cp-x.cp)};
  };
- auto row=[&](int i){return mix(apc54[i][b],apc54[i][b+1],u-b);};
+ auto row=[&](int i){return mix(h1Table[i][b],h1Table[i][b+1],u-b);};
  auto c=mix(row(a),row(a+1),r-a);
  if(j>.90){
   c.ct*=max2(0,1-(j-.90)/.055);
@@ -30,7 +30,12 @@ inline MotorPoint motorPoint(const Params& p,double speed,double demand){
  const double current=torque>0?torque/kt+p.idleCurrent:0;
  return {torque,(emf+r*current)*current/p.escEfficiency,current,demand/max2(1e-8,torqueLimit)};
 }
-inline double restore(double flap,double bodyRate){
- return sq(bodyRate)*(rs.wingYZ*cos(2*flap)-.5*(rs.wingZZ-rs.wingYY)*sin(2*flap));
+// Spin moment about the pitch hinge. The wing centroid sits behind the spar, so coning adds a steady share.
+inline double restore(const Dimensions& d,double flap,Vec spin){
+ const double c=cos(flap),s=sin(flap);
+ const Vec w={spin.x,c*spin.y+s*spin.z,c*spin.z-s*spin.y};
+ const double hy=d.wingXY*w.x+d.wingYY*w.y+d.wingYZ*w.z;
+ const double hz=d.wingXZ*w.x+d.wingYZ*w.y+d.wingZZ*w.z;
+ return w.z*hy-w.y*hz;
 }
 }

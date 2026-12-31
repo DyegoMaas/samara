@@ -96,7 +96,7 @@ function resetFlight(running=false){
  if(s.skid&&!params.load)notes.push('Sem o módulo, o centro de massa muda. Em 100 g, o ajuste padrão perdeu estabilidade no ensaio Dois pousos. Com aro de 22 cm e rampa de 3 s, o ensaio terminou.')
  if(calibrated?.query){
   const dim=builds[weight].values
-  notes.push('Pesagens da bancada · X '+fmt(1000*(dim.trayX+calibrated.dx),2)+' mm · 3S '+fmt(1000*(dim.packStation+calibrated.station),2)+' mm. Ensaios arquivados usam o projeto de referência.')
+  notes.push('Pesagens da bancada · Motor X '+fmt(1000*(dim.motorX+calibrated.dx),2)+' mm · 3S '+fmt(1000*(dim.packStation+calibrated.station),2)+' mm. Ensaios arquivados usam o projeto de referência.')
  }else if(custom&&!eventName)notes.push('Projeto modificado. Os resultados arquivados correspondem ao projeto de referência.')
  notices=notes.join(' ')
  const holder=$('notice');holder.hidden=!notices;holder.textContent=notices

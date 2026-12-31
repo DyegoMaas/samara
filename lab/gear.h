@@ -2,10 +2,10 @@
 #include "model.h"
 
 enum class GroundPhase { Disabled, Parked, Starting, Flying, Approach, Braking };
-// D11, seated single-leg projection from the PETG bench. Deflection in m, force in N.
+// One S1 foot: carbon strut on a PETG arm, from hardware/s1/legs.py. Deflection in m, force in N.
 inline double legCurve(double x,bool inverse=false){
- constexpr double travel[]={0,.000587709595,.001221253017,.002535464288,.005476828085,.008896867305,.012872342542,.020030451864};
- constexpr double force[]={0,.4903325,1,2,4,6,8,11};
+ constexpr double travel[]={0,0.000715,0.00143,0.0028601,0.0057201,0.0085802,0.0114402,0.0157303};
+ constexpr double force[]={0,0.5,1,2,4,6,8,11};
  const auto u=inverse?force:travel,v=inverse?travel:force;
  int j=1;
  while(j<7&&x>u[j])++j;
@@ -16,7 +16,7 @@ struct Support{
  double load=0,travel=0,peakFoot=0;
 };
 
-// The free D11 collar has four discrete contacts. The reference ring uses sixteen.
+// The free S1 collar has four discrete contacts. The reference ring uses sixteen.
 struct Gear{
  GroundPhase phase=GroundPhase::Disabled;
  static constexpr double stiffness=420,damping=10,friction=.48,stroke=.018;
@@ -26,7 +26,7 @@ struct Gear{
  Support support;
  bool enabled()const{return phase!=GroundPhase::Disabled;}
  bool stopped()const{return phase==GroundPhase::Parked||phase==GroundPhase::Braking;}
- static constexpr double slack=.001300695;
+ static constexpr double slack=0;
  double height(const Geometry &d)const{return d.cfg.hardware>.5?S1::rs.gearDrop-d.upper:d.lower+gearDrop;}
  double rest(const Geometry& d)const{
   return d.cfg.hardware>.5?slack+legCurve(d.m*g*.25,true):d.m*g/stiffness;

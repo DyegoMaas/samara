@@ -1,60 +1,69 @@
 code,part,group,frame,grams,x_mm,y_mm,z_mm,basis
-W1,Nervura 1 · 112 mm,Asa,wing,1.4,82.0,-14.782,-3.522,fatiador
-W2,Nervura 2 · 116.5 mm,Asa,wing,1.52,136.0,-15.175,-3.51,fatiador
-W3,Nervura 3 · 121 mm,Asa,wing,1.63,190.0,-15.584,-3.498,fatiador
-W4,Nervura 4 · 125.5 mm,Asa,wing,1.75,244.0,-15.995,-3.48,fatiador
-W5,Nervura 5 · 130 mm,Asa,wing,1.88,298.0,-16.405,-3.457,fatiador
-W6,Nervura 6 · 134.5 mm,Asa,wing,2.01,352.0,-16.825,-3.431,fatiador
-W7,Nervura 7 · 139 mm,Asa,wing,2.14,406.0,-17.251,-3.4,fatiador
-W8,Nervura 8 · 143.5 mm,Asa,wing,2.27,460.0,-17.682,-3.365,fatiador
-W9,Nervura 9 · 148 mm,Asa,wing,2.42,514.0,-18.116,-3.325,fatiador
-A01,Longarina Al 10 × 8 × 500,Asa,wing,38.1259,268.175,-0.0,0.0,volume × densidade
-A10,"Arruela de ponta · 10,2 × 13 × 0,5",Asa,wing,0.0689,515.13,-0.0,0.0,volume × densidade
-A11,"Pino rebatido Ø1,2 · 14 após fechar",Asa,wing,0.1456,516.0,0.0,-0.0,volume × densidade
-A02,Vareta de madeira Ø2 × 435,Asa,wing,0.8182,298.0,28.633,5.926,volume × densidade
-A03,Vareta de madeira Ø2 × 435,Asa,wing,0.8189,298.0,-66.175,-13.695,volume × densidade
-A04,Dorso · filme 45 g/m²,Asa,wing,2.523,307.966,-28.419,1.137,área × gramatura
-A05,Ventre · filme 45 g/m²,Asa,wing,2.5229,307.967,-25.603,-12.384,área × gramatura
-A06,"Fita de bordo, adesivo e emendas",Asa,wing,3.0,298.0,-90.991,-18.83,estimativa
-A07,Anel de encosto 10 × 14 × 6,Asa,wing,1.1839,21.0,0.0,0.0,volume × densidade
-A09,"Arruela axial 10,1 × 13 × 0,6",Asa,wing,0.0852,68.3,-0.0,-0.0,volume × densidade
-W10,Braço de passo 15 mm,Asa,wing,1.2,71.358,0.0,4.057,fatiador
-A08,Retentor Ø2 × 14 · eixo da asa,Asa,wing,0.52,21.0,0.0,-0.0,pino e retenção
-A08,Retentor Ø2 × 16 · eixo da asa,Asa,wing,0.52,71.0,0.0,-0.0,pino e retenção
-P1,Suporte radial M3,Tração,rotor,7.91,-180.0,13.866,0.768,fatiador
-RPM,QRE1113 em placa fina · leitura da campana,Tração,rotor,0.4,-180.0,-2.0,16.817,estimativa
-D01,Braço Al 10 × 10 × 1 × 188,Tração,rotor,18.093,-106.333,22.0,0.0,volume × densidade
-M1,EMAX RS2205S 2300 KV · estator,Tração,rotor,17.8,-180.0,2.978,0.0,"parte de 28,8 g"
-M1R,Campana e eixo M5,Tração,prop,11.0,-180.0,-4.063,0.0,"parte de 28,8 g"
-H1,APC 5×4E-3 · referência,Tração,prop,6.356,-180.0,-12.568,0.0,APC PE0
-D02,Porca M5 do fabricante,Tração,prop,1.6,-180.0,-18.229,0.0,estimativa
-D03,Parafuso do braço M3 × 18 + trava,Tração,rotor,2.0,-180.0,22.0,-1.0,estimativa
-D04,Fixação M3 do estator,Tração,rotor,0.7,-188.0,9.859,0.0,estimativa
-D04,Fixação M3 do estator,Tração,rotor,0.7,-172.0,9.859,0.0,estimativa
-D04,Fixação M3 do estator,Tração,rotor,0.7,-180.0,9.859,-9.5,estimativa
-D04,Fixação M3 do estator,Tração,rotor,0.7,-180.0,9.859,9.5,estimativa
-C1,Núcleo portante,Núcleo,rotor,39.79,14.807,-2.783,1.172,fatiador
-B02,6800 ZZ · apoio de passo,Núcleo,rotor,5.0,26.5,0.0,-0.0,estimativa
-B02,6800 ZZ · apoio de passo,Núcleo,rotor,5.0,65.5,0.0,-0.0,estimativa
-C02,M3 × 20 + trava · braço,Núcleo,rotor,2.0,-22.0,22.0,-0.524,estimativa
-C02,M3 × 20 + trava · braço,Núcleo,rotor,2.0,-35.0,22.0,-0.524,estimativa
-S1,MG90S · passo,Núcleo,rotor,13.4,54.898,-43.943,3.0,Tower Pro
-C03,Cruzeta do servo · raio 12,Núcleo,rotor,0.8,70.5,-38.0,7.135,estimativa
-C04,"Biela Z Ø1,5 · entre centros 38",Núcleo,rotor,0.75,74.225,-18.643,15.0,estimativa
-B03,688 ZZ · eixo central,Junta,rotor,4.0,-0.0,0.0,-9.5,estimativa
-B03,688 ZZ · eixo central,Junta,rotor,4.0,-0.0,0.0,9.5,estimativa
-J01,Eixo 8 × 6 × 83 · Al,Junta,yaw,4.8896,-0.0,0.0,-11.531,volume × densidade
+W1,Nervura 1 · 112 mm,Asa,wing,0.74,81.551,-15.03,9.29,fatiador
+W2,Nervura 2 · 116.5 mm,Asa,wing,0.8,134.883,-15.411,17.754,fatiador
+W3,Nervura 3 · 121 mm,Asa,wing,0.86,188.216,-15.81,26.217,fatiador
+W4,Nervura 4 · 125.5 mm,Asa,wing,0.93,241.548,-16.211,34.686,fatiador
+W5,Nervura 5 · 130 mm,Asa,wing,0.99,294.879,-16.619,43.158,fatiador
+W6,Nervura 6 · 134.5 mm,Asa,wing,1.06,348.21,-17.034,51.635,fatiador
+W7,Nervura 7 · 139 mm,Asa,wing,1.13,401.54,-17.454,60.115,fatiador
+W8,Nervura 8 · 143.5 mm,Asa,wing,1.21,454.869,-17.882,68.599,fatiador
+W9,Nervura 9 · 148 mm,Asa,wing,1.28,508.198,-18.311,77.088,fatiador
+A01,Longarina de carbono Ø10 × 9 × 500,Asa,wing,11.5522,264.864,0.0,41.95,volume × densidade
+A12,Bucha de madeira Ø9 × 8 · furo do pino,Asa,wing,0.2802,21.794,0.0,3.452,volume × densidade
+A12,Bucha de madeira Ø9 × 8 · furo do pino,Asa,wing,0.2802,71.178,0.0,11.274,volume × densidade
+A10,"Arruela de ponta · 10,2 × 13 × 0,5",Asa,wing,0.0689,508.788,0.0,80.584,volume × densidade
+A11,"Pino rebatido Ø1,2 · 14 após fechar",Asa,wing,0.1456,509.647,0.0,80.72,volume × densidade
+A02,Vareta de madeira Ø2 × 435,Asa,wing,0.8182,293.404,28.633,52.47,volume × densidade
+A03,Vareta de madeira Ø2 × 435,Asa,wing,0.8189,296.473,-66.175,33.091,volume × densidade
+A04,Dorso · filme 25 g/m²,Asa,wing,1.4016,303.996,-28.419,49.299,área × gramatura
+A05,Ventre · filme 25 g/m²,Asa,wing,1.4016,306.113,-25.603,35.945,área × gramatura
+A06,"Fita de bordo, adesivo e emendas",Asa,wing,1.8,297.277,-90.991,28.019,estimativa
+A07,Anel de encosto 10 × 13 × 6,Asa,wing,0.8497,20.741,-0.0,3.285,volume × densidade
+A09,"Arruela axial 10,1 × 13 × 0,6",Asa,wing,0.0852,67.459,-0.0,10.684,volume × densidade
+W10,Braço de passo 15 mm,Asa,wing,0.98,69.681,-0.0,16.199,fatiador
+A08,Retentor Ø2 × 13 · eixo da asa,Asa,wing,0.42,20.741,0.0,3.285,pino e retenção
+A08,Retentor Ø2 × 15 · eixo da asa,Asa,wing,0.42,70.126,0.0,11.107,pino e retenção
+P1,Suporte radial M3,Tração,rotor,3.84,-259.415,11.835,-16.879,fatiador
+RPM,QRE1113 em placa fina · leitura da campana,Tração,rotor,0.4,-260.5,-2.0,-1.358,estimativa
+D01,Braço de carbono Ø10 × 9 × 284,Tração,rotor,6.5518,-150.732,17.0,-10.54,volume × densidade
+D05,"Bucha de madeira do braço Ø8,9 × 8",Tração,rotor,0.2802,-15.961,17.0,-1.116,volume × densidade
+D05,"Bucha de madeira do braço Ø8,9 × 8",Tração,rotor,0.2802,-30.924,17.0,-2.162,volume × densidade
+D06,"Bucha de madeira sob P1 Ø8,9 × 8",Tração,rotor,0.2802,-259.327,17.0,-18.134,volume × densidade
+M1,EMAX RS2205S 2300 KV · estator,Tração,rotor,17.8,-259.327,2.978,-18.134,"parte de 28,8 g"
+M1R,Campana e eixo M5,Tração,prop,11.0,-259.327,-4.063,-18.134,"parte de 28,8 g"
+H1,Hélice S1-H1 · Ø127 · PA12,Tração,prop,3.9133,-259.319,-13.934,-18.131,volume × densidade
+D02,Porca M5 do fabricante,Tração,prop,1.6,-259.327,-18.23,-18.134,estimativa
+D03,Parafuso do braço M2 × 18 + trava,Tração,rotor,0.75,-259.226,17.0,-19.577,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-267.307,8.346,-18.692,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-251.346,8.346,-17.576,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-258.664,8.346,-27.611,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-259.989,8.346,-8.657,estimativa
+F01,"Três fases, sinal e capa · trecho do braço",Aviônica,rotor,5.9,-152.089,25.8,-10.635,estimativa
+C1,Núcleo portante,Núcleo,rotor,24.22,14.071,-2.894,2.971,fatiador
+B02,6700 ZZ · apoio de passo,Núcleo,rotor,2.1,25.68,-0.0,4.067,estimativa
+B02,6700 ZZ · apoio de passo,Núcleo,rotor,2.1,65.187,-0.0,10.325,estimativa
+C02,M2 × 18 + trava · braço,Núcleo,rotor,0.75,-15.86,17.0,-2.559,estimativa
+C02,M2 × 18 + trava · braço,Núcleo,rotor,0.75,-30.824,17.0,-3.606,estimativa
+C02,M2 × 18 + trava · lança,Núcleo,rotor,0.75,28.0,24.0,-9.447,estimativa
+C02,M2 × 18 + trava · lança,Núcleo,rotor,0.75,15.5,-26.0,2.553,estimativa
+S1,MG90S · passo,Núcleo,rotor,13.4,53.753,-43.943,11.551,Tower Pro
+C05,M2 × 8 para plástico · servo,Núcleo,rotor,0.2,60.739,-58.5,12.658,estimativa
+C05,M2 × 8 para plástico · servo,Núcleo,rotor,0.2,60.739,-29.5,12.658,estimativa
+C06,"Cola das buchas, hastes e pinos",Núcleo,rotor,1.5,46.915,0.0,7.431,estimativa
+C03,Cruzeta do servo · raio 12,Núcleo,rotor,0.8,68.516,-38.0,18.076,estimativa
+C04,"Biela Z Ø1,5 · entre centros 38",Núcleo,rotor,0.75,70.965,-18.643,26.427,estimativa
+B03,MR128 ZZ · eixo central,Junta,rotor,1.4,0.0,-0.0,-10.25,estimativa
+B03,MR128 ZZ · eixo central,Junta,rotor,1.4,0.0,-0.0,10.25,estimativa
+J01,Eixo de carbono 8 × 6 × 80,Junta,yaw,2.7047,-0.0,0.0,-10.019,volume × densidade
 J04,Pino da coroa Ø2 × 14,Junta,yaw,0.35,0.0,-0.0,26.0,estimativa
-J05,Pino da mesa Ø2 × 19,Junta,yaw,0.47,0.0,0.0,-41.25,estimativa
-J02,Distanciador pista interna,Junta,yaw,1.1241,0.0,-0.0,-22.65,volume × densidade
-J02,Distanciador pista interna,Junta,yaw,0.1209,0.0,-0.0,-12.5,volume × densidade
-J02,Distanciador pista interna,Junta,yaw,0.1209,0.0,-0.0,12.5,volume × densidade
-J02,Distanciador pista interna,Junta,yaw,0.0846,0.0,-0.0,-32.65,volume × densidade
-J03,Colar metálico Ø8 × 5,Junta,yaw,2.0,0.0,-0.0,-35.5,estimativa
-J03,Colar metálico Ø8 × 5,Junta,yaw,2.0,-0.0,0.0,-15.5,estimativa
-J03,Colar metálico Ø8 × 5,Junta,yaw,2.0,-0.0,0.0,15.5,estimativa
-J1,Coroa 36 dentes · Ø8,Junta,yaw,5.97,-0.0,-0.0,21.412,fatiador
-J2,Pinhão 36 dentes · D3,Junta,rotor,5.92,-0.006,-36.2,20.511,fatiador
+J05,Pino da mesa Ø2 × 14,Junta,yaw,0.35,0.0,0.0,-41.25,estimativa
+J02,Distanciador pista interna,Junta,yaw,0.5972,-0.0,-0.0,-22.0,volume × densidade
+J02,Distanciador pista interna,Junta,yaw,0.0597,-0.0,-0.0,-12.5,volume × densidade
+J02,Distanciador pista interna,Junta,yaw,0.0597,-0.0,-0.0,12.5,volume × densidade
+J03,"Colar de alumínio Ø8 × 12,5 × 4",Junta,yaw,0.9,0.0,-0.0,-15.0,estimativa
+J03,"Colar de alumínio Ø8 × 12,5 × 4",Junta,yaw,0.9,0.0,-0.0,15.0,estimativa
+J1,Coroa 36 dentes · Ø8,Junta,yaw,3.76,-0.0,-0.0,20.597,fatiador
+J2,Pinhão 36 dentes · D3,Junta,rotor,3.56,-0.008,-36.2,19.552,fatiador
 J06,"M1,6 × 4 de cabeça baixa",Junta,rotor,0.12,-4.5,-36.2,12.498,estimativa
 J06,"M1,6 × 4 de cabeça baixa",Junta,rotor,0.12,4.5,-36.2,12.498,estimativa
 J07,Trava do pinhão · M2 × 4 sem cabeça,Junta,rotor,0.08,3.05,-36.2,16.6,estimativa
@@ -63,72 +72,65 @@ J3,Tampa do eixo e base do ímã,Junta,yaw,0.13,0.0,0.0,29.271,fatiador
 E01,"Ímã diametral 6 × 2,5",Junta,yaw,0.55,-0.0,0.0,31.85,estimativa
 E02,AS5600 · placa e sensor,Junta,rotor,2.1,-0.0,0.0,36.322,estimativa
 E03,"Calço adesivo do encoder 0,3",Junta,rotor,0.1,0.0,0.0,37.35,estimativa
-C2,Ponte do encoder,Núcleo,rotor,7.17,-1.181,2.87,29.46,fatiador
-L1,Coroa D11,Trem,legs,5.6,0.0,0.0,-29.495,fatiador
-L2,Haste D11,Trem,legs,3.88,47.473,47.473,-59.169,fatiador
-L3,"Chaveta D11 2,6 · com trava",Trem,legs,0.13,13.671,12.919,-30.4,fatiador
-L2,Haste D11,Trem,legs,3.88,-47.473,47.473,-59.169,fatiador
-L3,"Chaveta D11 2,6 · com trava",Trem,legs,0.13,-12.919,13.671,-30.4,fatiador
-L2,Haste D11,Trem,legs,3.88,-47.473,-47.473,-59.169,fatiador
-L3,"Chaveta D11 2,6 · com trava",Trem,legs,0.13,-13.671,-12.919,-30.4,fatiador
-L2,Haste D11,Trem,legs,3.88,47.473,-47.473,-59.169,fatiador
-L3,"Chaveta D11 2,6 · com trava",Trem,legs,0.13,12.919,-13.671,-30.4,fatiador
-L06,M2 × 16 e trava · colar,Trem,legs,0.68,17.0,0.0,-32.684,estimativa
-L06,M2 × 16 e trava · colar,Trem,legs,0.68,-17.0,0.0,-32.684,estimativa
-L06,M2 × 16 e trava · colar,Trem,legs,0.68,-0.0,17.0,-32.684,estimativa
-L06,M2 × 16 e trava · colar,Trem,legs,0.68,-0.0,-17.0,-32.684,estimativa
-L4,Luva do colar,Trem,legs,3.59,0.0,-0.0,-28.203,fatiador
-L5,Tampa de retenção,Trem,legs,1.19,0.0,-0.0,-34.652,fatiador
-B01,Rolamento 688 ZZ · colar,Trem,legs,4.0,-0.0,0.0,-29.8,estimativa
-F01,"Três fases, sinal e capa",Aviônica,rotor,5.0,-125.0,25.0,9.0,estimativa
-F02,Chicote e conectores,Aviônica,rotor,6.6,-39.0,-10.0,2.0,estimativa
-T01,Travessa Al 8 × 8 × 1 × 274,Travessa,rotor,20.6249,-54.2,0.136,-8.919,volume × densidade
-T02,M2 × 30 + trava · cabeça baixa,Travessa,rotor,1.06,-61.2,14.35,-2.198,estimativa
-T02,M2 × 30 + trava · cabeça baixa,Travessa,rotor,1.06,-61.2,29.65,-2.198,estimativa
-T02,M2 × 30 + trava · cabeça baixa,Travessa,rotor,1.06,-47.2,14.35,-2.198,estimativa
-T02,M2 × 30 + trava · cabeça baixa,Travessa,rotor,1.06,-47.2,29.65,-2.198,estimativa
-T08,Trava do cruzamento · M3 × 30,Travessa,rotor,2.58,-54.2,22.0,-4.545,estimativa
-T1,Sela superior,Travessa,rotor,1.52,-54.2,22.0,6.5,fatiador
-T2,Cunha de incidência da travessa,Travessa,rotor,1.35,-54.2,23.746,-6.445,fatiador
-T5,Sela inferior inclinada,Travessa,rotor,1.65,-54.2,20.575,-17.275,fatiador
-T09,Trava da bandeja · M2 × 14 escareado,Aviônica,rotor,0.67,-54.2,-83.457,-0.713,estimativa
-T4,Bandeja da eletrônica,Aviônica,rotor,10.68,-54.2,-82.388,7.686,fatiador
-ESC,Skywalker V2 20 A · 5 V / 3 A,Aviônica,rotor,19.0,-54.2,-99.721,14.067,Hobbywing
-U1,Waveshare ESP32-S3-Zero,Aviônica,rotor,3.1,-49.2,-51.265,6.693,estimativa
-U2,Ponte DRV8833 · N20,Aviônica,rotor,2.4,-58.2,-51.247,14.755,estimativa
-U8,UBEC 5 V / 3 A · rotor,Aviônica,rotor,7.0,-54.2,-110.262,26.295,Action Modelismo
-U3,INA226 e shunt Kelvin,Aviônica,rotor,4.3,-54.2,-78.645,21.265,estimativa
-U4,"Proteções, portas e adaptador",Aviônica,rotor,4.6,-54.2,-50.697,11.157,estimativa
-T06,Cintas da travessa · par,Aviônica,rotor,0.8,-54.2,-83.72,-2.787,estimativa
-T07,"Espaçadores, tração de fios, fixação",Aviônica,rotor,2.8,-54.2,-68.129,8.838,estimativa
-T09,Trava da bandeja · M2 × 14 escareado,Energia,rotor,0.67,-54.2,73.875,-20.728,estimativa
-T3,Bandeja com cintas · 3S,Energia,rotor,7.66,-54.2,74.97,-12.124,fatiador
-BT1,Tattu 3S 650 mAh XT30,Energia,rotor,59.0,-54.2,76.072,-3.458,Helitec
-T03,Manta isolante 1 mm,Energia,rotor,0.65,-54.2,75.0,-11.89,estimativa
-T04,Cinta travada · bateria,Energia,rotor,1.2,-54.2,60.281,7.119,estimativa
-T04,Cinta travada · bateria,Energia,rotor,1.2,-54.2,94.009,2.829,estimativa
-T05,"Cabo XT30, desconector e fusível",Energia,rotor,6.0,-54.2,77.524,7.95,estimativa
-T06,Cintas da travessa · par,Energia,rotor,0.8,-54.2,73.612,-22.802,estimativa
-G10,"M2 × 30 e espaçadores 22,5 · par",Módulo,yaw,2.6,15.5,-20.0,-57.586,estimativa
-G1,Mesa inferior Ø80,Módulo,yaw,19.57,0.386,2.543,-45.702,fatiador
-G2,Estribo do eixo de rolagem,Gimbal,yaw,7.8,-5.8,-34.96,-64.979,fatiador
-BT2,Tattu 2S 450 mAh JST-SYP,Módulo,yaw,29.0,17.0,6.0,-60.0,Helitec
-G01,Cinta · bateria inferior,Módulo,yaw,0.8,17.0,-8.0,-67.5,estimativa
-G01,Cinta · bateria inferior,Módulo,yaw,0.8,17.0,19.0,-67.5,estimativa
+C2,Ponte do encoder,Núcleo,rotor,2.05,-1.245,6.568,32.053,fatiador
+L1,Aranha do trem,Trem,legs,8.9,0.0,0.0,-30.709,fatiador
+L2,Haste de carbono Ø3 × 2 × 104,Trem,legs,0.6308,56.09,56.09,-72.459,volume × densidade
+L3,Sapata,Trem,legs,0.41,77.12,77.12,-116.568,fatiador
+L2,Haste de carbono Ø3 × 2 × 104,Trem,legs,0.6308,-56.09,56.09,-72.459,volume × densidade
+L3,Sapata,Trem,legs,0.41,-77.12,77.12,-116.568,fatiador
+L2,Haste de carbono Ø3 × 2 × 104,Trem,legs,0.6308,-56.09,-56.09,-72.459,volume × densidade
+L3,Sapata,Trem,legs,0.41,-77.12,-77.12,-116.568,fatiador
+L2,Haste de carbono Ø3 × 2 × 104,Trem,legs,0.6308,56.09,-56.09,-72.459,volume × densidade
+L3,Sapata,Trem,legs,0.41,77.12,-77.12,-116.568,fatiador
+L5,Tampa do rolamento,Trem,legs,0.18,0.0,-0.0,-25.956,fatiador
+L06,M2 × 5 para plástico,Trem,legs,0.18,-8.3,-0.0,-26.17,estimativa
+L06,M2 × 5 para plástico,Trem,legs,0.18,8.3,-0.0,-26.17,estimativa
+B01,MR128 ZZ · trem,Trem,legs,1.4,0.0,-0.0,-28.75,estimativa
+F02,Chicote e conectores,Aviônica,rotor,6.6,20.0,-13.0,-15.5,estimativa
+T10,Lança da eletrônica · carbono Ø10 × 9 × 141,Lanças,rotor,3.2505,15.5,-81.608,4.0,volume × densidade
+T12,"Bucha de madeira da lança Ø8,9 × 8",Lanças,rotor,0.2802,15.5,-26.0,4.0,volume × densidade
+T12,"Bucha de madeira da lança Ø8,9 × 8",Lanças,rotor,0.2802,15.5,-72.0,4.0,volume × densidade
+T4,Bandeja da eletrônica,Aviônica,rotor,8.49,15.5,-109.251,9.303,fatiador
+T09,M2 × 18 + trava · bandeja,Aviônica,rotor,0.75,14.053,-72.0,4.0,estimativa
+F03,Três fases e sinal · trecho da lança,Aviônica,rotor,3.1,20.5,-57.0,-4.6,estimativa
+ESC,Skywalker V2 20 A · 5 V / 3 A,Aviônica,rotor,19.0,15.5,-124.0,14.4,Hobbywing
+U1,Waveshare ESP32-S3-Zero,Aviônica,rotor,3.1,20.5,-75.0,13.4,estimativa
+U2,Ponte DRV8833 · N20,Aviônica,rotor,2.4,11.5,-76.0,21.2,estimativa
+U8,UBEC 5 V / 3 A · rotor,Aviônica,rotor,7.0,15.5,-136.0,25.2,Action Modelismo
+U3,INA226 e shunt Kelvin,Aviônica,rotor,4.3,15.5,-104.0,24.2,estimativa
+U4,"Proteções, portas e adaptador",Aviônica,rotor,4.6,15.5,-75.0,17.7,estimativa
+T06,Cintas da bandeja · par,Aviônica,rotor,0.5,15.5,-122.1,18.9,estimativa
+T07,"Espaçadores, tração de fios, fixação",Aviônica,rotor,1.6,15.5,-92.0,13.0,estimativa
+T01,Lança da bateria · carbono Ø10 × 9 × 135,Lanças,rotor,3.1117,28.0,78.592,-8.0,volume × densidade
+T12,"Bucha de madeira da lança Ø8,9 × 8",Lanças,rotor,0.2802,28.0,24.0,-8.0,volume × densidade
+T3,Berço da bateria · 3S,Energia,rotor,4.12,28.0,108.213,-2.919,fatiador
+T09,M2 × 18 + trava · berço,Energia,rotor,0.75,26.553,80.27,-8.0,estimativa
+T11,"Bucha de madeira do berço Ø8,9 × 8",Energia,rotor,0.2802,28.0,80.27,-8.0,volume × densidade
+BT1,Tattu 3S 650 mAh XT30,Energia,rotor,59.0,28.0,102.27,7.0,Helitec
+T03,"Manta de isolamento 0,4",Energia,rotor,0.4,28.0,102.27,-1.2,estimativa
+T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,80.27,15.4,estimativa
+T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,124.27,15.4,estimativa
+T05,"Cabo XT30, desconector e fusível",Energia,rotor,6.0,28.0,102.27,19.4,estimativa
+G10,"M2 × 30 de nylon e espaçadores 22,5 · par",Módulo,yaw,1.1,15.5,-20.0,-58.562,estimativa
+G1,Mesa inferior Ø80,Módulo,yaw,8.34,2.452,2.841,-45.54,fatiador
+G2,Estribo do eixo de rolagem,Gimbal,yaw,3.75,-5.8,-33.969,-62.532,fatiador
+BT2,Tattu 2S 450 mAh JST-SYP,Módulo,yaw,29.0,15.0,6.0,-60.0,Helitec
+G01,Cinta · bateria inferior,Módulo,yaw,0.5,15.0,-8.0,-67.4,estimativa
+G01,Cinta · bateria inferior,Módulo,yaw,0.5,15.0,19.0,-67.4,estimativa
 U5,Waveshare ESP32-S3-Zero,Módulo,yaw,3.1,-19.0,5.0,-50.5,estimativa
 U6,GY-521 · MPU-6050,Módulo,yaw,2.0,-19.0,5.0,-58.0,estimativa
 U7,UBEC 5 V / 3 A · módulo,Módulo,yaw,7.0,36.5,6.0,-55.0,Action Modelismo
 RX,EP1 · receptor e antena,Módulo,yaw,1.3,-9.0,24.0,-52.0,estimativa
 FLOW,MicoAir MTF-01 · fluxo e distância,Módulo,yaw,4.5,-0.0,40.0,-57.5,MicoAir
 G02,"Adaptador, sinal e proteção",Módulo,yaw,3.8,17.035,-18.977,-70.5,estimativa
-G03,"Parafusos, travas e espaçadores",Módulo,yaw,4.9,-0.0,40.0,-48.625,estimativa
+G03,"Parafusos M2, travas e espaçadores",Módulo,yaw,2.6,-0.0,40.0,-48.625,estimativa
 G04,Chicote e cabos flexíveis,Módulo,yaw,4.6,-3.0,17.5,-66.0,estimativa
 S2,MG90S · rolagem,Gimbal,yaw,13.4,-5.745,-38.602,-87.0,Tower Pro
 G05,Cruzeta de rolagem · furação a 10,Gimbal,roll,0.9,0.0,-23.0,-87.0,estimativa
-G3,Forquilha de rolagem,Gimbal,roll,6.84,-18.11,-8.561,-89.351,fatiador
+G3,Forquilha de rolagem,Gimbal,roll,4.12,-15.255,-10.34,-89.225,fatiador
 S3,MG90S · elevação,Gimbal,roll,13.4,-31.598,5.745,-87.0,Tower Pro
-G06,Fixadores do garfo e chicote do servo,Gimbal,roll,1.4,-35.0,7.0,-79.0,estimativa
-G4,Berço 22 × 18 · trava por fita,Gimbal,camera,2.53,-0.26,0.0,-90.664,fatiador
+G06,Fixadores do garfo e chicote do servo,Gimbal,roll,1.1,-35.0,7.0,-79.0,estimativa
+G4,Berço 22 × 18 · trava por fita,Gimbal,camera,1.61,-0.751,-0.0,-90.837,fatiador
 G07,"Cruzeta de elevação · furação a 9,2",Gimbal,camera,0.88,-15.875,-0.0,-87.0,estimativa
 G08,Pivô liso M2 e porca,Gimbal,camera,0.5,15.9,0.0,-87.0,estimativa
 CAM,XIAO ESP32S3 Sense e microSD,Gimbal,camera,6.6,-0.0,-2.236,-87.0,estimativa

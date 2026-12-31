@@ -19,7 +19,7 @@ function main(){
   const readings=query?getScale(engine.weigh,builds[motor].params.hardware,query):null
   setupFlight(motor,'standard',mode==='missao'?21:mode==='ciclos'?20:0,false,readings)
   if(query&&!readings?.fits){
-   eventName='Pesagens inválidas ou fora do curso da travessa. Carregamos o projeto de referência. Confira os valores em Projeto.'
+   eventName='Pesagens inválidas ou fora do curso do motor ou do berço. Carregamos o projeto de referência. Confira os valores em Projeto.'
    resetFlight()
   }
  }
