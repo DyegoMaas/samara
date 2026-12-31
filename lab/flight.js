@@ -42,7 +42,7 @@ function resetFlight(running=false){
  if(scenario===21)Object.assign(trial,{start:6,span:3,burst:replayingGround?options.burst:0})
  if(params.hardware){
   trial.returnElevation=60
-  if(!scenario)restoreAim()
+  if(!scenario||scenario===19)restoreAim()
  }
  engine.start(params,scenario===19?{...trial,scenario:0,duration:11.9}:trial,scenario?'reference':airStart?'air':'ground')
  s=engine.read()
