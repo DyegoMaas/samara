@@ -1,5 +1,6 @@
 #include "tests.h"
 #include <cstdio>
+#include <iterator>
 
 static void balance(){
  unsigned rng=12;
@@ -35,8 +36,30 @@ static void balance(){
  printf("max_dH_dt_Nm=%.7g max_dT_dt_W=%.7g\n",maxError,maxEnergy);
 }
 
+// Returns whether the pilot's nominal model ignores every hidden perturbation of the aircraft.
+static bool blind(){
+ Params p=prototype();p.mismatch=1;
+ Simulation nominal;init(nominal,p);
+ double Params::*hidden[]={&Params::rho,&Params::liftScale,&Params::dragScale,&Params::bodyScale,&Params::propScale,
+  &Params::propI,&Params::inertiaScale,&Params::bearingScale,&Params::servoMs,&Params::motorMs,&Params::delay,
+  &Params::jointFriction,&Params::deltaYZ,&Params::camMs};
+ int leaks=0;
+ for(auto field:hidden){
+  Params drawn=p;drawn.*field=p.*field*1.1+.3;
+  Simulation a;init(a,drawn);
+  const double drift=(carrier(a.model,{1,1,1})-carrier(nominal.model,{1,1,1})).norm()+(a.k.offset-nominal.k.offset).norm();
+  nominal.in.tilting=a.in.tilting=0;
+  a.s=nominal.s;pointServos(nominal);pointServos(a);
+  const double aim=mag(a.c.rollTarget-nominal.c.rollTarget)+mag(a.c.pitchTarget-nominal.c.pitchTarget);
+  leaks+=drift+aim+mag(a.ref.state.e.vi-nominal.ref.state.e.vi)>1e-12;
+ }
+ printf("pilot_leaks=%d of %zu\n",leaks,std::size(hidden));
+ return !leaks;
+}
+
 int main(){
  balance();
+ const bool independent=blind();
  for(double load=.050;load<.111;load+=.059){
   for(double dt=.001;dt>.000249;dt*=.5){
    Params p;p.load=load;
@@ -58,4 +81,5 @@ int main(){
    printf("%.0fg %.2fms dH/H0=%.7g axis=%.7g\n",(load+p.rotor)*1000,dt*1000,err/H0.norm(),orth);
   }
  }
+ return !independent;
 }

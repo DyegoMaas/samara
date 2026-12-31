@@ -89,7 +89,7 @@ function updateLog(){
  let d=s.stats,body=[],tip=''
  const dash=[3,9,6].includes(scenario)
  if(scenario===21){
-  body=[entry('Saída do solo',d.liftOff>=0?d.liftOff:null,'s'),entry('Freada',d.stop>=0?d.dist:null,'m'),entry('Mira em movimento',s.t>=6?d.moveCam:null,'° RMS'),entry('Toque',s.touch>=0?s.impact:null,'m/s')]
+  body=[entry('Saída do solo',d.liftOff>=0?d.liftOff:null,'s'),entry('Freada',d.stop>=0?d.dist:null,'m'),entry('Mira em movimento',params.hardware&&s.t>=6?d.moveCam:null,'° RMS'),entry('Toque',s.touch>=0?s.impact:null,'m/s')]
   tip='Partida do solo, avanço aos 6 s, varredura da câmera com vento, freada aos 9 s e comando de pouso aos 12 s.'
  }else if(s.skid&&(!scenario||scenario===20)){
   body=[entry('Folga do trem',s.gap*100,'cm',1),entry('Reação do solo',s.support,'N'),

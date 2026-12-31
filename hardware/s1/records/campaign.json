@@ -664,21 +664,23 @@
         }
       },
       "varied": 1024,
-      "completed": 1024,
-      "passed": 1017,
+      "completed": 1017,
+      "passed": 1006,
       "codes": {
-        "0": 1024
+        "0": 1017,
+        "7": 3,
+        "10": 4
       },
       "p95": {
-        "moveDz": 0.0767777337,
-        "moveMax": 5.14441203,
-        "moveCam": 1.0917981,
-        "moveCross": 0.113705661,
-        "maxImpact": 0.119847454,
-        "maxCompression": 0.0100835348,
-        "worstLean": 17.7541684,
-        "stop": 1.451,
-        "dist": 1.26242422
+        "moveDz": 0.078864068,
+        "moveMax": 5.05217274,
+        "moveCam": 1.06854828,
+        "moveCross": 0.117929562,
+        "maxImpact": 0.124991359,
+        "maxCompression": 0.0100497847,
+        "worstLean": 17.9395639,
+        "stop": 1.468,
+        "dist": 1.27967152
       },
       "sweep": {
         "load_g": [
@@ -3434,7 +3436,7 @@
         ]
       },
       "outside": {
-        "speed": 7
+        "speed": 11
       }
     },
     "mt": {
@@ -3986,20 +3988,20 @@
       },
       "varied": 1024,
       "completed": 1024,
-      "passed": 1019,
+      "passed": 1017,
       "codes": {
         "0": 1024
       },
       "p95": {
-        "moveDz": 0.0811352808,
-        "moveMax": 4.79497985,
-        "moveCam": 1.08479965,
-        "moveCross": 0.112326925,
-        "maxImpact": 0.114155191,
-        "maxCompression": 0.0104840934,
-        "worstLean": 18.2218279,
-        "stop": 1.422,
-        "dist": 1.22388265
+        "moveDz": 0.0853640088,
+        "moveMax": 4.92097375,
+        "moveCam": 1.12980164,
+        "moveCross": 0.113060344,
+        "maxImpact": 0.116516482,
+        "maxCompression": 0.0104709862,
+        "worstLean": 18.2649748,
+        "stop": 1.45,
+        "dist": 1.24186942
       },
       "sweep": {
         "load_g": [
@@ -6744,7 +6746,8 @@
       },
       "outside": {
         "height": 2,
-        "speed": 3
+        "impact": 1,
+        "speed": 5
       }
     }
   }

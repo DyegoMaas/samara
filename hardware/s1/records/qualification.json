@@ -7,27 +7,78 @@
       "models": {
         "rs": {
           "baseline": {
-            "passed": 940,
+            "passed": 937,
             "completed": 1023,
             "codes": {
               "0": 1023,
-              "7": 1
+              "10": 1
             },
             "missed": {
-              "drift": 27,
-              "height": 2,
-              "speed": 48,
-              "brake": 7,
-              "impact": 1
+              "drift": 32,
+              "speed": 50,
+              "brake": 12,
+              "height": 4,
+              "impact": 2,
+              "aim": 1,
+              "lean": 1
             },
             "p95": {
-              "moveCross": 0.211060617,
-              "moveDz": 0.0696830355,
-              "moveMax": 4.73145884,
-              "maxImpact": 0.16235319,
-              "maxCompression": 0.0105681936,
-              "worstLean": 18.4745989,
-              "dist": 1.38170472
+              "moveCross": 0.215624329,
+              "moveDz": 0.0729008553,
+              "moveMax": 4.754462,
+              "maxImpact": 0.176594419,
+              "maxCompression": 0.0105733132,
+              "worstLean": 18.312623,
+              "dist": 1.41902756
+            }
+          },
+          "selected": {
+            "passed": 1006,
+            "completed": 1017,
+            "codes": {
+              "0": 1017,
+              "7": 3,
+              "10": 4
+            },
+            "missed": {
+              "speed": 11
+            },
+            "p95": {
+              "moveCross": 0.117929562,
+              "moveDz": 0.078864068,
+              "moveMax": 5.05217274,
+              "maxImpact": 0.124991359,
+              "maxCompression": 0.0100497847,
+              "worstLean": 17.9395639,
+              "dist": 1.27967152
+            }
+          }
+        },
+        "mt": {
+          "baseline": {
+            "passed": 904,
+            "completed": 1012,
+            "codes": {
+              "0": 1012,
+              "7": 10,
+              "10": 2
+            },
+            "missed": {
+              "speed": 60,
+              "drift": 42,
+              "impact": 4,
+              "height": 4,
+              "aim": 2,
+              "brake": 3
+            },
+            "p95": {
+              "moveCross": 0.233671694,
+              "moveDz": 0.0830200712,
+              "moveMax": 5.06243615,
+              "maxImpact": 0.126966866,
+              "maxCompression": 0.0117594368,
+              "worstLean": 17.9663543,
+              "dist": 1.37515706
             }
           },
           "selected": {
@@ -37,65 +88,18 @@
               "0": 1024
             },
             "missed": {
-              "speed": 7
+              "speed": 5,
+              "height": 2,
+              "impact": 1
             },
             "p95": {
-              "moveCross": 0.113705661,
-              "moveDz": 0.0767777337,
-              "moveMax": 5.14441203,
-              "maxImpact": 0.119847454,
-              "maxCompression": 0.0100835348,
-              "worstLean": 17.7541684,
-              "dist": 1.26242422
-            }
-          }
-        },
-        "mt": {
-          "baseline": {
-            "passed": 916,
-            "completed": 1010,
-            "codes": {
-              "0": 1010,
-              "10": 3,
-              "7": 11
-            },
-            "missed": {
-              "speed": 57,
-              "drift": 34,
-              "height": 5,
-              "aim": 1,
-              "impact": 2,
-              "brake": 4,
-              "stroke": 1
-            },
-            "p95": {
-              "moveCross": 0.23760605,
-              "moveDz": 0.0799741511,
-              "moveMax": 4.82488246,
-              "maxImpact": 0.11481496,
-              "maxCompression": 0.0117616293,
-              "worstLean": 17.9205023,
-              "dist": 1.346843
-            }
-          },
-          "selected": {
-            "passed": 1019,
-            "completed": 1024,
-            "codes": {
-              "0": 1024
-            },
-            "missed": {
-              "speed": 3,
-              "height": 2
-            },
-            "p95": {
-              "moveCross": 0.112326925,
-              "moveDz": 0.0811352808,
-              "moveMax": 4.79497985,
-              "maxImpact": 0.114155191,
-              "maxCompression": 0.0104840934,
-              "worstLean": 18.2218279,
-              "dist": 1.22388265
+              "moveCross": 0.113060344,
+              "moveDz": 0.0853640088,
+              "moveMax": 4.92097375,
+              "maxImpact": 0.116516482,
+              "maxCompression": 0.0104709862,
+              "worstLean": 18.2649748,
+              "dist": 1.24186942
             }
           }
         }
@@ -106,94 +110,98 @@
       "models": {
         "rs": {
           "baseline": {
-            "passed": 960,
-            "completed": 1024,
+            "passed": 946,
+            "completed": 1023,
             "codes": {
-              "0": 1024
+              "0": 1023,
+              "10": 1
             },
             "missed": {
-              "speed": 47,
-              "drift": 16,
-              "brake": 2
+              "speed": 53,
+              "drift": 23,
+              "brake": 4,
+              "height": 2,
+              "impact": 2
             },
             "p95": {
-              "moveCross": 0.212270474,
-              "moveDz": 0.0687913913,
-              "moveMax": 4.60425484,
-              "maxImpact": 0.162705345,
-              "maxCompression": 0.0106477069,
-              "worstLean": 18.3956269,
-              "dist": 1.38694294
+              "moveCross": 0.22233924,
+              "moveDz": 0.0726426919,
+              "moveMax": 4.77498212,
+              "maxImpact": 0.171242177,
+              "maxCompression": 0.010678326,
+              "worstLean": 18.3280075,
+              "dist": 1.42402481
             }
           },
           "selected": {
-            "passed": 1016,
-            "completed": 1024,
+            "passed": 1011,
+            "completed": 1018,
             "codes": {
-              "0": 1024
+              "0": 1018,
+              "10": 1,
+              "7": 4,
+              "1": 1
             },
             "missed": {
-              "speed": 6,
-              "drift": 2
+              "speed": 7
             },
             "p95": {
-              "moveCross": 0.111817616,
-              "moveDz": 0.0761931401,
-              "moveMax": 5.12756379,
-              "maxImpact": 0.120640933,
-              "maxCompression": 0.0101059327,
-              "worstLean": 17.938274,
-              "dist": 1.26590104
+              "moveCross": 0.112896965,
+              "moveDz": 0.0791649972,
+              "moveMax": 5.2400915,
+              "maxImpact": 0.125887025,
+              "maxCompression": 0.0101273019,
+              "worstLean": 17.9640832,
+              "dist": 1.28343713
             }
           }
         },
         "mt": {
           "baseline": {
-            "passed": 936,
-            "completed": 1016,
+            "passed": 914,
+            "completed": 1011,
             "codes": {
-              "0": 1016,
-              "7": 7,
-              "10": 1
+              "0": 1011,
+              "7": 9,
+              "10": 4
             },
             "missed": {
-              "drift": 23,
-              "speed": 54,
-              "impact": 2,
               "height": 3,
-              "brake": 1,
-              "aim": 1
+              "impact": 6,
+              "drift": 30,
+              "speed": 60
             },
             "p95": {
-              "moveCross": 0.226789011,
-              "moveDz": 0.0862427969,
-              "moveMax": 4.89863914,
-              "maxImpact": 0.131078779,
-              "maxCompression": 0.0118081813,
-              "worstLean": 17.9714982,
-              "dist": 1.35539474
+              "moveCross": 0.225652308,
+              "moveDz": 0.0894336958,
+              "moveMax": 4.84428682,
+              "maxImpact": 0.145450866,
+              "maxCompression": 0.0117214127,
+              "worstLean": 17.9279475,
+              "dist": 1.36393964
             }
           },
           "selected": {
-            "passed": 1019,
-            "completed": 1023,
+            "passed": 1017,
+            "completed": 1022,
             "codes": {
-              "0": 1023,
+              "0": 1022,
+              "10": 1,
               "7": 1
             },
             "missed": {
-              "speed": 2,
-              "drift": 1,
-              "height": 1
+              "speed": 3,
+              "impact": 1,
+              "drift": 1
             },
             "p95": {
-              "moveCross": 0.111115909,
-              "moveDz": 0.0784915682,
-              "moveMax": 4.86192771,
-              "maxImpact": 0.114273824,
-              "maxCompression": 0.0105607135,
-              "worstLean": 18.1067615,
-              "dist": 1.22902408
+              "moveCross": 0.111411398,
+              "moveDz": 0.0796023489,
+              "moveMax": 4.98730994,
+              "maxImpact": 0.119756649,
+              "maxCompression": 0.0105105928,
+              "worstLean": 18.2270425,
+              "dist": 1.24547975
             }
           }
         }
