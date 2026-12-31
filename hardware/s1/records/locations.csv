@@ -1,0 +1,86 @@
+domain,ref,point,location
+rotor,BT1,BT1,XT30 e cabo do pack superior
+rotor,F1,F1,Fusível junto ao positivo da 3S
+rotor,R1,R-A,Medição e distribuição na T4 · reserva U3
+rotor,U3,R-A,Medição e distribuição na T4 · reserva U3
+rotor,R4,R-A,Medição e distribuição na T4 · reserva U3
+rotor,R5,R-A,Medição e distribuição na T4 · reserva U3
+rotor,C5,R-A,Medição e distribuição na T4 · reserva U3
+rotor,R6,R-A,Medição e distribuição na T4 · reserva U3
+rotor,C6,R-A,Medição e distribuição na T4 · reserva U3
+rotor,X1,X1,Laço de armar acessível com o conjunto imobilizado
+rotor,ESC1,ESC1,Terminais do ESC e filtro na entrada
+rotor,C1,ESC1,Terminais do ESC e filtro na entrada
+rotor,D1,ESC1,Terminais do ESC e filtro na entrada
+rotor,M1,M1,Motor de tração P1
+rotor,U8,U8,Regulador e distribuição de 5 V na T4
+rotor,C2,U8,Regulador e distribuição de 5 V na T4
+rotor,U1,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R2,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R3,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,U4,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R7,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R8,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R9,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R10,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R11,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,Q1,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R12,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R13,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,C9,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,FB1,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,C3,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,C4,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R14,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,R15,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,U9,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,C10,R-B,"Processador, habilitação e conformador na T4 · reserva U4"
+rotor,U2,R-C,Ponte de potência na T4 · reserva U2
+rotor,C11,R-C,Ponte de potência na T4 · reserva U2
+rotor,C12,R-C,Ponte de potência na T4 · reserva U2
+rotor,C13,R-C,Ponte de potência na T4 · reserva U2
+rotor,C14,R-C,Ponte de potência na T4 · reserva U2
+rotor,R16,R-C,Ponte de potência na T4 · reserva U2
+rotor,R17,R-C,Ponte de potência na T4 · reserva U2
+rotor,R18,R-C,Ponte de potência na T4 · reserva U2
+rotor,E1,E1,Sensor de fase E02 na ponte C2
+rotor,C7,E1,Sensor de fase E02 na ponte C2
+rotor,C8,E1,Sensor de fase E02 na ponte C2
+rotor,E2,E2,Sensor de RPM na aba P1
+rotor,M2,M2,N20 e supressor na carcaça
+rotor,C15,M2,N20 e supressor na carcaça
+rotor,S1,S1,Passo na C1
+module,BT2,BT2,JST-SYP da bateria de bordo
+module,F2,F2,Fusível junto ao positivo da 2S
+module,U7,U7,Regulador e distribuição de 5 V na G1
+module,C16,U7,Regulador e distribuição de 5 V na G1
+module,C17,U7,Regulador e distribuição de 5 V na G1
+module,U10,C-A,"Interface em G02, capacitor junto ao cabo"
+module,C23,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R23,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R24,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R25,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R26,C-A,"Interface em G02, capacitor junto ao cabo"
+module,D2,C-A,"Interface em G02, capacitor junto ao cabo"
+module,C25,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R27,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R28,C-A,"Interface em G02, capacitor junto ao cabo"
+module,R29,C-A,"Interface em G02, capacitor junto ao cabo"
+module,U5,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,FB2,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,C18,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,C19,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,R19,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,R20,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,C20,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,R21,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,R22,C-B,"Processador, ADC e filtro sobre a mesa G1"
+module,U6,U6,IMU no suporte de U5
+module,C21,U6,IMU no suporte de U5
+module,U13,U13,MTF-01 voltado para o piso
+module,C22,U13,MTF-01 voltado para o piso
+module,U14,U14,Receptor EP1 na G1
+module,C24,U14,Receptor EP1 na G1
+module,U12,U12,Câmera no berço G4
+module,S2,S2,Rolagem na G2
+module,S3,S3,Elevação na G3

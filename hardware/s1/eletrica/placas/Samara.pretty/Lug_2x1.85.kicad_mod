@@ -1,0 +1,5 @@
+(footprint "Lug_2x1.85" (version 20241229)(generator "samara")(layer "F.Cu")  (attr smd)
+(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")  (effects (font (size .58 .58)(thickness .10))))
+(property "Value" "Lug_2x1.85" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size .58 .58)(thickness .10))))
+(fp_rect (start -1.0 -0.925) (end 1.0 0.925) (stroke (width .1) (type default)) (fill no) (layer "F.Fab"))
+(pad "1" smd rect (at 0 0 0) (size 2 1.85) (layers "F.Cu" "F.Mask") ))

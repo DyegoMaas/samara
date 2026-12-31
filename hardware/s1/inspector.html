@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6764">
+<title>Sâmara S1 · Projeto e montagem</title>
+{{ICON}}
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header class="bar">
+ <div class="shell pane">
+  <a href="index.html" class="logo" aria-label="Sâmara, abrir simulador">{{LOGO}}<span>SÂMARA <sup>S1</sup><small>Laboratório de voo</small></span></a>
+  <nav aria-label="Seções"><a href="index.html" id="fly">Simulador</a><a href="#montagem" aria-current="page">Projeto</a><a href="index.html#ensaios">Ensaios</a><a href="manual.html">Manual</a></nav>
+  <a class="btn strong" href="samara-s1.zip" id="kit" download>{{DOWN}}<span>Baixar kit</span></a>
+ </div>
+</header>
+<main class="shell">
+ <section id="montagem">
+  <div class="title-row">
+   <div><p class="eyebrow">MONOCÓPTERO &nbsp; / &nbsp; PROTÓTIPO EM PETG</p><h1>Montagem do S1</h1></div>
+   <div class="top-controls">
+    <div id="totals"><span><span id="massLabel">Massa estimada</span> <b id="mass"></b></span><span>Asa <b>514 mm</b></span><span>Fabricação <b>FDM · 0,4 mm</b></span></div>
+    <label class="choice" for="variant">Motor de tração<select id="variant"><option value="rs">EMAX RS2205S</option><option value="mt">EMAX MT2204</option></select></label>
+   </div>
+  </div>
+  <div class="studio">
+   <section class="visual" aria-label="Vista interativa das peças">
+    <div id="stage">
+     <canvas id="drawing" tabindex="0" aria-label="Montagem 3D. Arraste para girar, use dois dedos para zoom ou toque numa peça. No teclado, use setas e mais ou menos."></canvas>
+     <div class="tools row">
+      <div class="row tabs" id="views"><button data-angle="iso" aria-pressed="true">3D</button><button data-angle="top">Topo</button><button data-angle="front">Frente</button><button data-angle="side">Lado</button></div>
+      <button id="fit" title="Centralizar montagem" aria-label="Centralizar montagem">{{FIT}}</button>
+      <button id="skin" aria-pressed="false">Sem filme</button>
+     </div>
+     <div id="pins"></div>
+     <div class="row zoom"><button id="smaller" title="Afastar" aria-label="Afastar">−</button><button id="larger" title="Aproximar" aria-label="Aproximar">+</button></div>
+     <div id="rule"></div>
+     <span class="hint">Arraste para girar · toque para inspecionar</span>
+    </div>
+    <div class="controls">
+     <div class="row spread">
+      <button id="split" class="btn mild" aria-pressed="false">{{LAYERS}}<span>Explodir</span></button>
+      <input id="explode" type="range" min="0" max="100" value="0" aria-label="Separação visual das peças">
+      <output id="separation" for="explode">0%</output>
+      <button id="tag" aria-pressed="true" title="Mostrar ou ocultar nomes">Etiquetas</button>
+     </div>
+     <div id="axes">
+      <label>Guinada <output for="yaw"></output><input id="yaw" type="range" min="-180" max="180" value="0"></label>
+      <label>Elevação <output for="elev"></output><input id="elev" type="range" min="-82" max="82" value="0"></label>
+      <label>Rolagem <output for="roll"></output><input id="roll" type="range" min="-18" max="18" value="0"></label>
+      <label>Passo <output for="flap"></output><input id="flap" type="range" min="-9" max="9" value="0" step=".5"></label>
+      <button id="reset" aria-label="Zerar ângulos e vista" title="Zerar ângulos e vista">{{RESET}}</button>
+     </div>
+    </div>
+   </section>
+   <aside class="catalog">
+    <div id="summary" aria-live="polite"></div>
+    <div class="find">
+     <div class="row"><b>Peças</b><span id="counter"></span><button id="clear" class="link">Limpar</button></div>
+     <div class="row"><input id="search" type="search" placeholder="Código ou nome" aria-label="Buscar peça"><select id="group" aria-label="Filtrar peças"></select></div>
+    </div>
+    <div id="parts" tabindex="0" role="region" aria-label="Lista de peças"></div>
+    <div class="row actions">
+     <button id="focus" disabled>Enquadrar peça</button><button id="isolate" aria-pressed="false" disabled>Isolar</button>
+     <button id="all" aria-pressed="true">Conjunto</button>
+    </div>
+   </aside>
+  </div>
+  <div id="bench" class="row"><b>Uso em bancada</b><p>Os blocos comerciais representam o espaço ocupado. Confira encaixes e folgas com as peças em mãos. Use a tripá comercial. A hélice do CAD serve para conferir o volume varrido.</p></div>
+ </section>
+ <section class="band" id="massa">
+  <div class="band-title"><h2>De onde vem o peso</h2><a id="step" title="Geometria de referência" href="samara-s1-rs.step" download>{{DOWN}} Baixar STEP</a></div>
+  <div class="mass-box">
+   <div class="pie"><div id="wheel"><b id="wheelValue"></b><small>g no conjunto</small></div><div id="census"></div></div>
+   <div><div id="fractions"></div><p class="sub" id="massNote"></p></div>
+  </div>
+  <details id="calibrate" class="shop">
+   <summary>Recalcular o balanceamento com a balança da bancada</summary>
+   <p class="sub">Use as seis linhas “Balança” da <a href="bancada-s1.csv" download>ficha de medições</a>. Digite os pesos em gramas. Considere a asa completa com eixo, revestimento, adesivo e trava, e o motor M1 com a campana. A porca é contada separadamente.</p>
+   <div id="weights"></div>
+   <div id="resolved" aria-live="polite"></div>
+   <div class="row"><a class="btn strong" id="testWeights" href="index.html?voo=missao">Simular missão ↗</a><a class="btn" id="pilotWeights" href="index.html">Pilotar ↗</a><button id="restoreMass">Usar estimativas</button><a href="manual.html#equilibrio">Como conferir ↗</a></div>
+   <details id="pattern" hidden>
+    <summary>Gabarito A4 com as marcas desta montagem</summary>
+    <p id="positions"></p>
+    <div id="tubeDrawing"></div>
+    <div class="row"><button class="btn" id="printPattern">Imprimir A4</button><a class="btn" id="savePattern" download>Salvar SVG ↓</a></div>
+    <p class="sub">Imprima em paisagem, tamanho real, sem margens nem cabeçalhos. Meça a régua de 100 mm e confira o equilíbrio na bancada antes de usar as marcas.</p>
+   </details>
+   <p class="sub">A simulação recalcula o centro de massa e as inércias. O modelo mantém a forma de cada grupo, os cabos e a capacidade das baterias. Confira as folgas e o balanceamento dinâmico na bancada. Apenas o gabarito desta seção acompanha as novas medidas. O STEP, o PDF geral e os ensaios arquivados conservam as estimativas.</p>
+  </details>
+ </section>
+ <section class="band" id="fabricacao">
+  <div class="band-title"><h2>Da tela à bancada</h2><a href="manual.html">Guia de montagem ↗</a></div>
+  <div class="steps">
+   <article><span>01 &nbsp; / &nbsp; IMPRESSÃO</span><h3>Teste os encaixes</h3>
+    <p>Comece pelos dois gabaritos de 14,4 g. Meça os eixos e teste os rasgos M3. As 36 peças da aeronave ocupam quatro mesas de 220 × 220 mm. A mesa 05 traz os berços para montar a asa.</p>
+    <a id="printKit" href="impressao-s1.zip" download>{{DOWN}} STL + mesas 3MF</a></article>
+   <article><span>02 &nbsp; / &nbsp; ESTRUTURA</span><h3>Balanceie antes de furar</h3>
+    <p id="balance"></p>
+    <div class="links"><a href="manual.html#montagem">Montagem ↗</a><a href="gabaritos-s1.pdf">Cotas A4 ↗</a></div></article>
+   <article><span>03 &nbsp; / &nbsp; ELÉTRICA</span><h3>Dois circuitos isolados</h3>
+    <p>3S para o rotor e a junta. 2S para sensores, vídeo e gimbal. Os dados cruzam a junta por rádio. Confira as ligações antes de alimentar.</p>
+    <div class="links"><a href="samara-rotor.pdf">Rotor ↗</a><a href="samara-modulo.pdf">Módulo ↗</a><a href="manual.html#placas">Placas ↗</a><a href="manual.html#pinagem">Pinos ↗</a></div></article>
+  </div>
+ </section>
+ <section class="band" id="compras">
+  <div class="band-title"><h2>Peças para comprar</h2><a href="manual.html#compras">Fontes e ressalvas ↗</a></div>
+  <div class="shop">
+   <p id="shopLead"></p><div id="prices"></div>
+   <p class="sub">Referências de varejo consultadas no Brasil em 30/12/2026. Preços, revisões e estoque podem mudar. Não há pedido de compra.</p>
+  </div>
+ </section>
+</main>
+<footer><div class="shell row"><a id="mission" href="index.html?voo=missao">Simular ida e pouso ↗</a><a href="manual.html">Manual do S1 ↗</a></div></footer>
+<script>{{APP}}</script>
+</body>
+</html>

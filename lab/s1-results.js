@@ -112,7 +112,7 @@ function s1Study(){
    item('Aprovadas antes',integer(a.passed))+item('Aprovadas agora',integer(b.passed))+
    item('Interrupções antes',models[id].varied-a.completed)+item('Interrupções agora',models[id].varied-b.completed)+
    item('Desvio P95 antes',values(a.p95.moveCross*100,' cm'))+item('Desvio P95 agora',values(b.p95.moveCross*100,' cm'))+'</div></div>'
- }).join('')+'<p class="small">Em 95% dos voos concluídos, o desvio lateral máximo ficou até o valor P95 indicado.</p>'
+ }).join('')+'<p class="small">Em 95% dos voos concluídos, o desvio lateral máximo ficou até o valor P95 indicado. O manual traz as demais métricas e as ressalvas.</p>'
  if(s1Data.example){
   const r=s1Data.example
   $('holdoutReplay').innerHTML='<h3>Investigue o caso '+r.index+'</h3><p>O '+builds[r.model].motor+
@@ -144,7 +144,7 @@ function s1Study(){
    const dimensions=scale?item('Massa total',fmt(r.weight,2)+' g')+item('Travessa X',fmt(mount,2)+' mm')+
     item('Estação 3S',fmt(pack,2)+' mm'):''
    const data=scale?dimensions+(r.end?'':motion+side):r.end?(r.moveCross?side:''):dynamic+motion+error
-   const detail=c===3?'':action(id,'sample','▶ Reproduzir')
+   const detail=c===3?'<div class="weigh-link"><a href="projeto.html?motor='+id+'&balanca='+scale.query+'#calibrate">Rever pesos ↗</a></div>':action(id,'sample','▶ Reproduzir')
    return '<div class="study-row"><div><b>'+builds[id].motor+'</b><div class="s1-label shade'+c+'">'+label+'</div>'+(warning?'<small class="step-warning">'+warning+'</small>':'')+'</div>'+
     '<div class="sample-grid">'+data+'</div>'+detail+'</div>'
   }).join('')

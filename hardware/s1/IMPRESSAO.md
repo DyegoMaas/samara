@@ -14,8 +14,8 @@ de aquecimento, deslocamento ou extrusão.
   1,70, 2,12 e 2,35 mm. Meça nos dois eixos e compare aos componentes reais.
 - Use a régua de 100 mm no rodapé de cada folha de `gabaritos-s1.pdf`.
   Imprima em A4 paisagem, tamanho real. Desative o ajuste à página.
-- A folha 1 usa as massas nominais. Com outras
-  massas, recalcule a montagem antes de marcar. T08 atravessa T01 nas estações
+- A folha 1 usa as massas nominais. Para peças já pesadas, gere o gabarito A4
+  na balança de `projeto.html` no kit completo. T08 atravessa T01 nas estações
   +21,49 mm na face superior e +22,51 mm na inferior. Confira o equilíbrio antes de marcar.
 
 ## Mesas de montagem
@@ -29,7 +29,7 @@ de aquecimento, deslocamento ou extrusão.
 | 05 | Berços Q3, Q4 e Q5 para montagem da asa | Não |
 
 Veja códigos, quantidades, posições e dimensões em `mesas/layout.csv`.
-Os STL são uma alternativa às mesas. Use a quantidade de `impressao/mesa.csv`.
+Os STL são uma alternativa às mesas. Use a quantidade de `STL/mesa.csv`.
 As peças Q são ferramentas. As quatro mesas de voo somam 36 peças.
 
 O cálculo usa PETG Ø1,75 mm com densidade de 1,27 g/cm³, bico de 0,4 mm, camada
@@ -46,7 +46,7 @@ As hastes ficam deitadas. No núcleo, o rebaixo comum de J06 deixa 1,5 mm de
 PETG sob as cabeças. Confira o giro do pinhão e o espaço para a ferramenta.
 Prove em material separado a rosca radial de J07, a retenção da coroa, as
 chavetas, os tubos e os pinos. Meça cada peça sem os suportes e registre
-os valores.
+os valores em uma cópia de `bancada-s1.csv`.
 
 A tripá H1 é comercial. A representação da hélice no STEP serve para medir
 ocupação. Mantenha baterias, motor e hélice desconectados durante as provas

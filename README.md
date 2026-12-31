@@ -2,7 +2,7 @@
 
 O **Sâmara S1** é um projeto de bancada de um monocóptero de passo cíclico. Uma tripá comercial empurra o braço de tração. A asa de 514 mm de raio gera sustentação. Abaixo dela, uma junta de rotação contínua liga a câmera ao corpo superior. Quatro hastes apoiam o conjunto no solo.
 
-[Simulador](index.html) · [Fontes de fabricação](hardware/s1/)
+[Simulador](index.html) · [Montagem 3D](projeto.html) · [Manual e compras](manual.html) · [Fontes de fabricação](hardware/s1/)
 
 ![Montagem do S1 com asa parcialmente transparente, tripá, junta de guinada, câmera e pés de PETG](docs/imagens/s1-cad.png)
 
@@ -15,6 +15,8 @@ Abra [index.html](index.html) no navegador após clonar o repositório ou extrai
 O simulador abre em **Voo livre · solo**, com a asa e a hélice paradas. Toque em **Decolar** ou pressione **I** e solte. O piloto procura manter o centro de massa a 1 m depois da partida. Pressione **L** ou toque em **Pousar** para descer e desacelerar a asa. Quando aparecer **No solo**, decole de novo. A posição, a orientação da câmera, o tempo e a energia consumida continuam do último pouso.
 
 Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo permite rever o contato e a saída do solo. **Voo livre · no ar** inicia em equilíbrio a 1 m. A [manobra com rajada](docs/imagens/manobra.png) e os demais ensaios da campanha original mantêm suas condições de partida.
+
+Para comparar a impressão real com o modelo, abra a [balança da montagem 3D](projeto.html#calibrate). Selecione primeiro o motor e informe os pesos que mediu. **Simular missão** repete o percurso com a nova distribuição de massa. **Pilotar** abre no chão. A vista 3D acompanha a travessa e a bateria. **Restaurar** no painel de ajustes recupera as estimativas de fábrica.
 
 ![Missão do S1 durante o giro da câmera](docs/imagens/s1.png)
 
@@ -33,9 +35,11 @@ A simulação não separa os dois motores com clareza. Ambos completam a missão
 | Erro máximo de mira na manobra | 2,19° | 2,17° |
 | Validação independente dentro das metas | 1.011 de 1.024 | 1.017 de 1.024 |
 
-¹ Missão de 20 s com velocidade pedida de 1,5 m/s e rajada lateral de 1 m/s. O método e as janelas de medida estão no [guia de bancada](hardware/s1/README.md#como-interpretar-os-números) e em [tests.h](lab/tests.h). Os números descrevem condições simuladas. A aprovação requer cumprir todas as metas, além de completar a missão.
+¹ Missão de 20 s com velocidade pedida de 1,5 m/s e rajada lateral de 1 m/s. O método e as janelas de medida estão no [manual](manual.html#ensaios) e em [tests.h](lab/tests.h). Os números descrevem condições simuladas. A aprovação requer cumprir todas as metas, além de completar a missão.
 
 A montagem usa PETG, bico de 0,4 mm e mesa de 220 × 220 mm. As [quatro mesas de voo](hardware/s1/IMPRESSAO.md) têm 36 peças, que somam 171,13 g sem suportes. Os cupons vêm primeiro. A hélice é uma APC 5 × 4E-3 comercial. O desenho de H1 serve para conferir folgas e não é distribuído para impressão.
+
+A [lista elétrica](manual.html#lista) agrupa as 85 referências dos esquemas e permite separar os itens de cada placa. O [CSV consolidado](hardware/s1/records/bom.csv) inclui códigos para cotação. A estimativa de custo no manual cobre apenas os itens com preço em reais.
 
 ## Mapa do projeto
 
@@ -44,11 +48,11 @@ A montagem usa PETG, bico de 0,4 mm e mesa de 220 × 220 mm. As [quatro mesas de
 | Origem do projeto | [Imagem do Gyroptère Papin-Rouilly](docs/imagens/papin-rouilly.png) e [queda observada na primeira versão](docs/imagens/queda.png). A publicação que inspirou o projeto serve como referência visual. |
 | Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md). São notas anteriores à escolha do projeto atual. |
 | Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [contato do trem](lab/gear.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
-| Montagem | [Guia de reprodução S1](hardware/s1/README.md), [gabaritos 1∶1](hardware/s1/gabaritos-s1.pdf) e [massas](hardware/s1/records/mass.csv). |
-| Dados S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [414 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv) e [validação pareada](hardware/s1/records/qualification.json). |
+| Montagem e circuitos | [Guia de reprodução S1](hardware/s1/README.md), [gabaritos 1∶1](hardware/s1/gabaritos-s1.pdf), [elétrica](hardware/s1/ELETRICA.md), [arquivos KiCad](hardware/s1/eletrica/) e [massas](hardware/s1/records/mass.csv). |
+| Dados S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [414 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv), [validação pareada](hardware/s1/records/qualification.json) e [roteiro de pesagem](hardware/s1/bancada-s1.csv). |
 | Solo do Sâmara 02 | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
 | Dados do Sâmara 02 | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
-| Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |
+| Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O kit completo oferecido pelas páginas não inclui essa pasta. |
 | Desenvolvimento | [Guia para agentes](AGENTS.md) e [como reconstruir a interface](#reconstrução-da-interface). |
 
 No S1, a elevação comandada vai de −60° a +40°. A junta de elevação aceita até ±82° para compensar a inclinação. A de rolagem aceita ±18°. O comando de guinada é contínuo. O ensaio “Comandos combinados” usa os sinais em `lab/controls.json`. No Sâmara 02, os batentes de elevação são −130° e +110° em relação ao suporte. A rolagem é limitada a ±65°. O botão de download funciona na versão servida com o ZIP. A cópia local já inclui os mesmos dados. Os arquivos em `lab/runs/` usam ponto como separador decimal e vírgula entre colunas. A exportação do navegador usa vírgula decimal e ponto e vírgula entre colunas.
@@ -156,10 +160,12 @@ Os sinais de velocidade usam média móvel de 100 ms. Os picos de aceleração s
 Para atualizar a interface com o motor e os dados já disponíveis, execute na raiz do projeto.
 
 ```bash
+python3 hardware/s1/viewer.py
+python3 hardware/s1/handbook.py
 python3 lab/site.py
 ```
 
-O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. `python3 lab/package.py` monta as duas versões do simulador e o ZIP do laboratório em `hardware/s1/build/site/`. A opção `--output` muda o destino.
+Os dois primeiros comandos montam `projeto.html` e `manual.html`. O último atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Para montar a distribuição com os pacotes, siga antes o [roteiro completo de fabricação](hardware/s1/README.md#reprodução-a-partir-da-raiz), que gera os STEP e as mesas. Depois `python3 lab/package.py` grava as páginas e os ZIP em `hardware/s1/build/site/`. A opção `--output` muda o destino.
 
 ## Reprodução da campanha do Sâmara 02
 

@@ -1,0 +1,152 @@
+[
+  {
+    "land": "PA2512_2m",
+    "value": "2 mΩ · 2 W · 1%",
+    "part": "PA2512FKF070R002E",
+    "source": "https://www.digikey.com.br/en/products/detail/yageo/PA2512FKF070R002E/5138656"
+  },
+  {
+    "land": "R_1206",
+    "value": "0,82 Ω · 0,25 W",
+    "part": "ERJ-8RQFR82V",
+    "source": "https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-8RQFR82V/250238"
+  },
+  {
+    "land": "R_0603",
+    "value": "10 Ω",
+    "part": "RC0603FR-0710RL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "100 Ω",
+    "part": "RC0603FR-07100RL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "150 Ω",
+    "part": "RC0603FR-07150RL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "1 kΩ",
+    "part": "RC0603FR-071KL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "2,2 kΩ",
+    "part": "RC0603FR-072K2L",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "10 kΩ",
+    "part": "RC0603FR-0710KL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "33 kΩ",
+    "part": "RC0603FR-0733KL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "47 kΩ",
+    "part": "RC0603FR-0747KL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "R_0603",
+    "value": "100 kΩ",
+    "part": "RC0603FR-07100KL",
+    "source": "https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2"
+  },
+  {
+    "land": "C_0603",
+    "value": "10 nF · 25 V · X7R",
+    "part": "CC0603KRX7R9BB103",
+    "source": "https://www.yageogroup.com/download/specsheet/CC0603KRX7R9BB103#page=1"
+  },
+  {
+    "land": "C_0603",
+    "value": "100 nF",
+    "part": "885012206071",
+    "source": "https://www.digikey.com.br/en/products/detail/w%C3%BCrth-elektronik/885012206071/5453844"
+  },
+  {
+    "land": "C_0603",
+    "value": "1 µF",
+    "part": "CC0603KRX7R8BB105",
+    "source": "https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R8BB105/5195210"
+  },
+  {
+    "land": "C_0805",
+    "value": "2,2 µF · 10 V",
+    "part": "CC0805KKX7R8BB225",
+    "source": "https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R8BB225/5195290"
+  },
+  {
+    "land": "C_1206",
+    "value": "10 µF · 16 V · X7R",
+    "part": "GRM31CR71C106KA12L",
+    "source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR71C106KA12L/5027610"
+  },
+  {
+    "land": "C_1206",
+    "value": "22 µF · 10 V",
+    "part": "GRM31CR71A226KE15L",
+    "source": "https://www.digikey.com.br/en/products/detail/murata-electronics/GRM31CR71A226KE15L/2039036"
+  },
+  {
+    "land": "FB_0805",
+    "value": "600 Ω @ 100 MHz · 1 A",
+    "part": "BLM21PG601SN1D",
+    "source": "https://www.digikey.com.br/en/products/detail/murata-electronics/BLM21PG601SN1D/24763118"
+  },
+  {
+    "land": "SOT23",
+    "value": "2N7002 · SOT23",
+    "part": "2N7002",
+    "source": "https://www.digikey.com.br/en/products/detail/onsemi/2N7002/244664"
+  },
+  {
+    "land": "SO8",
+    "value": "AS5600 · SO8 · E02",
+    "part": "AS5600-ASOM-SOIC8",
+    "source": "https://br.mouser.com/pt/ProductDetail/Infineon-Technologies/AS5600-ASOM-SOIC8"
+  },
+  {
+    "land": "QRE1113GR",
+    "value": "QRE1113GR · RPM",
+    "part": "QRE1113GR",
+    "source": "https://www.digikey.com.br/pt/products/detail/onsemi/QRE1113GR/965451"
+  },
+  {
+    "land": "PWP16",
+    "value": "DRV8833 · PWP16",
+    "part": "DRV8833PWP",
+    "source": "https://www.digikey.com.br/pt/products/detail/texas-instruments/DRV8833PWP/2741746"
+  },
+  {
+    "land": "DGS10",
+    "value": "INA226 · VSSOP10",
+    "part": "INA226AIDGSR",
+    "source": "https://www.digikey.com.br/en/products/detail/texas-instruments/INA226AIDGSR/2687118"
+  },
+  {
+    "land": "SO14_D",
+    "value": "SN74AHCT125 · SO14",
+    "part": "SN74AHCT125DR",
+    "source": "https://www.digikey.com.br/en/products/detail/texas-instruments/SN74AHCT125DR/376412"
+  },
+  {
+    "land": "DBV5",
+    "value": "SN74LVC1G14 · DBV",
+    "part": "SN74LVC1G14DBVR",
+    "source": "https://www.digikey.com.br/en/products/detail/texas-instruments/SN74LVC1G14DBVR/385746"
+  }
+]

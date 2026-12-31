@@ -3,6 +3,7 @@ function main(){
   for(const link of document.querySelectorAll('a[download]'))link.hidden=true
   if(location.pathname.endsWith('/lab/index.html')){
    for(const link of document.querySelectorAll('a[href="anterior.html"]'))link.href='original.html'
+   for(const link of document.querySelectorAll('a[href^="projeto.html"],a[href^="manual.html"]'))link.href='../'+link.getAttribute('href')
   }
  }
  s1Study();initPlots();buildDrawer();bindInput();modelEvidence()
@@ -18,7 +19,7 @@ function main(){
   const readings=query?getScale(engine.weigh,builds[motor].params.hardware,query):null
   setupFlight(motor,'standard',mode==='missao'?21:mode==='ciclos'?20:0,false,readings)
   if(query&&!readings?.fits){
-   eventName='Pesagens inválidas ou fora do curso da travessa. Carregamos o projeto de referência.'
+   eventName='Pesagens inválidas ou fora do curso da travessa. Carregamos o projeto de referência. Confira os valores em Projeto.'
    resetFlight()
   }
  }

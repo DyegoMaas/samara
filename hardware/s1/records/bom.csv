@@ -1,0 +1,51 @@
+boards,quantity,refs,specification,package,candidate,source
+R-A,1,R1,2 mΩ · 2 W · 1%,PA2512_2m,PA2512FKF070R002E,https://www.digikey.com.br/en/products/detail/yageo/PA2512FKF070R002E/5138656
+R-C,1,R16,"0,82 Ω · 0,25 W",R_1206,ERJ-8RQFR82V,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-8RQFR82V/250238
+R-A,2,R4 R5,"10 Ω · 1% · 0,1 W",R_0603,RC0603FR-0710RL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-A / R-B,4,R9 R11 R25 R26,"100 Ω · 1% · 0,1 W",R_0603,RC0603FR-07100RL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+R-B,1,R14,"150 Ω · 1% · 0,1 W",R_0603,RC0603FR-07150RL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-A,2,R27 R28,"1 kΩ · 1% · 0,1 W",R_0603,RC0603FR-071KL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-B / R-B,4,R2 R3 R21 R22,"2,2 kΩ · 1% · 0,1 W",R_0603,RC0603FR-072K2L,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+R-A / R-B / R-C,5,R6 R10 R13 R15 R17,"10 kΩ · 1% · 0,1 W",R_0603,RC0603FR-0710KL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-B,1,R20,"33 kΩ · 1% · 0,1 W",R_0603,RC0603FR-0733KL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-A / R-B / R-C,7,R7 R8 R12 R18 R23 R24 R29,"47 kΩ · 1% · 0,1 W",R_0603,RC0603FR-0747KL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+C-B,1,R19,"100 kΩ · 1% · 0,1 W",R_0603,RC0603FR-07100KL,https://media.digikey.com/pdf/Data%20Sheets/Yageo%20PDFs/RC_Series_L_Suffix_Rev12_DS.pdf#page=2
+R-C,1,C11,10 nF · 25 V · X7R,C_0603,CC0603KRX7R9BB103,https://www.yageogroup.com/download/specsheet/CC0603KRX7R9BB103#page=1
+C-A / C-B / E1 / R-A / R-B / R-C,10,C4 C5 C6 C8 C9 C10 C14 C19 C20 C23,100 nF · 25 V · X7R,C_0603,885012206071,https://www.digikey.com.br/en/products/detail/w%C3%BCrth-elektronik/885012206071/5453844
+E1,1,C7,1 µF · 25 V · X7R,C_0603,CC0603KRX7R8BB105,https://www.digikey.com/en/products/detail/yageo/CC0603KRX7R8BB105/5195210
+R-C,1,C12,"2,2 µF · 10 V",C_0805,CC0805KKX7R8BB225,https://www.digikey.com/en/products/detail/yageo/CC0805KKX7R8BB225/5195290
+R-C,1,C13,10 µF · 16 V · X7R,C_1206,GRM31CR71C106KA12L,https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR71C106KA12L/5027610
+C-B / R-B,2,C3 C18,22 µF · 10 V,C_1206,GRM31CR71A226KE15L,https://www.digikey.com.br/en/products/detail/murata-electronics/GRM31CR71A226KE15L/2039036
+C-B / R-B,2,FB1 FB2,600 Ω @ 100 MHz · 1 A,FB_0805,BLM21PG601SN1D,https://www.digikey.com.br/en/products/detail/murata-electronics/BLM21PG601SN1D/24763118
+R-B,1,Q1,2N7002 · SOT23,SOT23,2N7002,https://www.digikey.com.br/en/products/detail/onsemi/2N7002/244664
+E1,1,E1,AS5600 · SO8 · E02,SO8,AS5600-ASOM-SOIC8,https://br.mouser.com/pt/ProductDetail/Infineon-Technologies/AS5600-ASOM-SOIC8
+E2,1,E2,QRE1113GR · RPM,QRE1113GR,QRE1113GR,https://www.digikey.com.br/pt/products/detail/onsemi/QRE1113GR/965451
+R-C,1,U2,DRV8833 · PWP16,PWP16,DRV8833PWP,https://www.digikey.com.br/pt/products/detail/texas-instruments/DRV8833PWP/2741746
+R-A,1,U3,INA226 · VSSOP10,DGS10,INA226AIDGSR,https://www.digikey.com.br/en/products/detail/texas-instruments/INA226AIDGSR/2687118
+C-A / R-B,2,U4 U10,SN74AHCT125 · SO14,SO14_D,SN74AHCT125DR,https://www.digikey.com.br/en/products/detail/texas-instruments/SN74AHCT125DR/376412
+R-B,1,U9,SN74LVC1G14 · DBV,DBV5,SN74LVC1G14DBVR,https://www.digikey.com.br/en/products/detail/texas-instruments/SN74LVC1G14DBVR/385746
+Rotor,1,BT1,3S · 650 mAh · XT30,Externo,Tattu 650 mAh 3S,https://helitec.com.br/TATTU-650MAH-3S-75C
+Rotor,1,F1,15 A · 32 V DC,Externo,15 A · 32 V DC,
+Rotor,1,X1,Armar · laço XT30,Externo,Armar · laço XT30,
+Rotor,1,C1,470 µF · 25 V,Externo,470 µF · 25 V,
+Rotor,1,D1,SMBJ13A,Externo,SMBJ13A,
+Rotor,1,ESC1,Skywalker V2 · 20 A,Externo,Skywalker 20 A V2,https://www.magazineluiza.com.br/controlador-de-velocidade-esc-hobbywing-skywalker-20a-v2-ubec-brushless-para-aeromodelo-motor-sem-escova-speed-controller-aeromodelismo-aviao-rc/p/hk7ba1a83a/es/mlsm/
+Rotor,1,M1,EMAX · 2300 KV,Externo,RS2205S · 2300 KV ou MT2204 · 2300 KV CCW,https://www.drivecollection.com.br/motor-brushless-e-max-rs2205s-2300kv-racespec-drone-fpv https://fedablio.com.br/loja/produto/motor-brushless-emax-2204-kv2300-ccw/
+Módulo / Rotor,2,U8 U7,THA005201 · 5 V / 3 A,Externo,UBEC THA005201,https://www.actionmodelismo.com.br/baterias-pilhas-packs/ubecbecreguladordevoltagem3a5vbrushlessreceptorservotha005201
+Rotor,1,C2,220 µF · 10 V,Externo,220 µF · 10 V,
+Módulo / Rotor,2,U1 U5,ESP32-S3-Zero,Externo,ESP32-S3-Zero,https://www.acepic.com.br/placa-esp32-s3-zero
+Módulo / Rotor,3,S1 S2 S3,MG90S,Externo,Tower Pro MG90S,https://www.casadarobotica.com.br/robotica/atuadores/servos/micro-servo-motor-tower-pro-mg90s-metal-gear-com-acessorios
+Rotor,1,M2,GA12-N20 · 6 V em 5 V,Externo,N20 · 6 V / 1.000 rpm,https://www.smartkits.com.br/mini-motor-dc-n20-com-caixa-de-reducao-6v-1000rpm
+Rotor,1,C15,100 nF · no motor,Externo,100 nF · no motor,
+Módulo,1,BT2,2S · 450 mAh · JST-SYP,Externo,Tattu 450 mAh 2S,https://helitec.com.br/baterias2s/BATERIA-TATTU-450MAH-2S-75C-JST
+Módulo,1,F2,3 A · 32 V DC,Externo,3 A · 32 V DC,
+Módulo,1,C16,100 µF · 16 V,Externo,100 µF · 16 V,
+Módulo,1,C17,470 µF · 10 V,Externo,470 µF · 10 V,
+Módulo,1,U6,GY-521 · MPU-6050,Externo,GY-521 / MPU-6050,https://www.eletrogate.com/acelerometro-e-giroscopio-3-eixos-6-dof-mpu-6050-gy-521
+Módulo,1,C21,100 nF · U6,Externo,100 nF · U6,
+Módulo,1,U13,MTF-01 · FLOW,Externo,MicoAir MTF-01,https://www.ubuy.com.br/pt/product/IDJ5DSH8S-micoair-optical-flow-lidar-sensor-mtf-01-compatible-with-ardupilot-px4-inav-inav
+Módulo,2,C22 C24,10 µF · 10 V,Externo,10 µF · 10 V,
+Módulo,1,U14,EP1 TCXO · RX,Externo,Happymodel EP1 TCXO,https://www.produtoramaxvision.com.br/loja/produto/happymodel-ep1-tcxo-receptor-elrs-2-4-ghz-ultraleve
+Módulo,1,D2,SS34 · entrada da câmera,Externo,SS34 · entrada da câmera,
+Módulo,1,C25,100 µF · 10 V,Externo,100 µF · 10 V,
+Módulo,1,U12,XIAO S3 Sense · CAM,Externo,XIAO ESP32S3 Sense,https://www.robocore.net/seeed-studio/seeed-studio-xiao-esp32s3-sense https://www.digikey.com.br/pt/products/detail/seeed-technology-co-ltd/113991115/18724504

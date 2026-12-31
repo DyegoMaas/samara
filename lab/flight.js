@@ -64,10 +64,15 @@ function resetFlight(running=false){
  updateReference(params.load>0)
  for(const el of controls)el.disabled=el.dataset.key.startsWith('Arrow')?!params.load:!assist
  $('vehicle').value=String(weight)
+ for(const link of document.querySelectorAll('[data-hardware]')){
+  const query=calibrated?.query?'&balanca='+calibrated.query+'#calibrate':''
+  link.setAttribute('href',link.getAttribute('href').split('?')[0]+(params.hardware?'?motor='+weight+query:''))
+ }
  $('legacyProfile').hidden=!!params.hardware
  $('buildSummary').hidden=$('powerBus').hidden=!params.hardware
  document.body.classList.toggle('physical',!!params.hardware)
  showValue('buildMass',fmt(s.mass*1000,1)+' g')
+ $('openScale').href='projeto.html?motor='+(params.hardware?weight:'rs')+(calibrated?.query?'&balanca='+calibrated.query:'')+'#calibrate'
  showValue('buildSpan',fmt(p.R*1000,0)+' mm')
  $('jumpResults').textContent=params.hardware?'Ensaios S1 ↗':'Ver ensaios ↗'
  for(const b of document.querySelectorAll('[data-profile]'))b.classList.toggle('on',profile===b.dataset.profile)

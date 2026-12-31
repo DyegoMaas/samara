@@ -1,0 +1,8 @@
+(footprint "SOT23" (version 20241229)(generator "samara")(layer "F.Cu")  (attr smd)
+(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab")  (effects (font (size .58 .58)(thickness .10))))
+(property "Value" "SOT23" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size .58 .58)(thickness .10))))
+(fp_rect (start -0.65 -1.45) (end 0.65 1.45) (stroke (width .1) (type default)) (fill no) (layer "F.Fab"))
+(fp_circle (center -0.43333333333333335 -0.9666666666666667)(end -0.2733333333333333 -0.9666666666666667) (stroke (width .12) (type default)) (fill yes) (layer "F.Fab"))
+(pad "1" smd rect (at -0.9375 -0.95 0) (size 1.475 0.6) (layers "F.Cu" "F.Mask" "F.Paste") )
+(pad "2" smd rect (at -0.9375 0.95 0) (size 1.475 0.6) (layers "F.Cu" "F.Mask" "F.Paste") )
+(pad "3" smd rect (at 0.9375 0 0) (size 1.475 0.6) (layers "F.Cu" "F.Mask" "F.Paste") ))
