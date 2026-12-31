@@ -17,7 +17,7 @@ O [simulador](../../index.html) compartilha a geometria, as massas e os perfis d
 | Asa e propulsão | `wing.py`, `propulsion.py`, `balance.py`. A posição de equilíbrio muda com o motor. `apc.py` reduz as curvas e a geometria publicadas pela [APC](https://www.apcprop.com/performance-data-new/). |
 | Fabricação | `fabricate.py`, `weigh.py`, `plates.py`, `check_plates.py`, `plate_map.py`, `jigs.py` e `drawings.py`. O fatiamento por peça alimenta a massa. A soma das mesas inclui suporte. |
 | Validação geométrica | `checks.py`, `sweeps.py`. Interseções estáticas e afastamento em ângulos discretos. `records/clearance-*.csv` informa o par e a posição. Não cobre todas as tolerâncias, cabos, flexão e movimento contínuo. |
-| Pesagens | `travel.py` verifica a travessa e a bandeja. `properties.py` exporta os grupos para `lab/balance.h`. O simulador lê as pesagens com `lab/weigh.js`. |
+| Pesagens | `travel.py` verifica a travessa e a bandeja. `properties.py` exporta os grupos para `lab/dimensions.h`, lidos por `lab/balance.h`. O simulador lê as pesagens com `lab/weigh.js`. |
 | Voo | `properties.py`, `meshes.py`, `airframe.py` e `profile.py` geram massas, dimensões em SI, malhas e perfis do laboratório. `lab/s1-tuning.json` é a fonte dos ganhos. |
 | Ensaios | `lab/s1_trials.py`, `lab/qualification.py`, `records/campaign.json`, `records/qualification.json` e `loads.py`. O CSV de D11 preserva a curva de uma haste do estudo original. Trocar o pé exige recalcular essa curva e atualizar `lab/gear.h`. |
 

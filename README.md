@@ -159,7 +159,7 @@ Para atualizar a interface com o motor e os dados já disponíveis, execute na r
 python3 lab/site.py
 ```
 
-O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Use `python3 lab/site.py --install` e depois `python3 lab/package.py` para montar a distribuição local em `prototypes/samara/` com as duas versões do simulador e o ZIP do laboratório.
+O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. `python3 lab/package.py` monta as duas versões do simulador e o ZIP do laboratório em `hardware/s1/build/site/`. A opção `--output` muda o destino.
 
 ## Reprodução da campanha do Sâmara 02
 

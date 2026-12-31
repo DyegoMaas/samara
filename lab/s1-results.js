@@ -111,7 +111,7 @@ function s1Study(){
    item('Aprovadas antes',integer(a.passed))+item('Aprovadas agora',integer(b.passed))+
    item('Interrupções antes',models[id].varied-a.completed)+item('Interrupções agora',models[id].varied-b.completed)+
    item('Desvio P95 antes',values(a.p95.moveCross*100,' cm'))+item('Desvio P95 agora',values(b.p95.moveCross*100,' cm'))+'</div></div>'
- }).join('')+'<p class="small">Em 95% dos voos concluídos, o desvio lateral máximo ficou até o valor P95 indicado. O manual traz as demais métricas e as ressalvas.</p>'
+ }).join('')+'<p class="small">Em 95% dos voos concluídos, o desvio lateral máximo ficou até o valor P95 indicado.</p>'
  if(s1Data.example){
   const r=s1Data.example
   $('holdoutReplay').innerHTML='<h3>Investigue o caso '+r.index+'</h3><p>O '+builds[r.model].motor+
