@@ -1,0 +1,17 @@
+test,positions,gap_mm,a,b,contact,coordinate
+crossbar-fixed,21,0.5,T1_01,C1_01,False,-52
+pack-fixed,777,5.09,T3_01,C1_01,False,-60/67
+pack-carriage,37,1.9242,T3_01,T2_01,False,67
+legs-beam-72,180,12.0766,L2_04,T02_03,False,214
+legs-pack-72/67,180,21.0714,L2_01,T3_01,False,100
+legs-pack-72/103,180,31.8983,L2_04,T3_01,False,170
+yaw-beam-72,180,27.0395,G1_01,T02_03,False,96
+yaw-pack-72/67,180,35.5651,G1_01,T06_02,False,76
+yaw-pack-72/103,180,46.4025,G1_01,T3_01,False,18
+legs-beam-52,180,6.5132,L2_03,T08_01,False,294
+legs-pack-52/67,180,11.5848,L2_02,T06_02,False,4
+legs-pack-52/103,180,24.7068,L2_01,T3_01,False,68
+yaw-beam-52,180,22.916,G1_01,T08_01,False,86
+yaw-pack-52/67,180,26.8335,G1_01,T06_02,False,66
+yaw-pack-52/103,180,39.2708,G1_01,T3_01,False,6
+H1-disc-X,1,24.5,H1_01,T3_01,False,-72
