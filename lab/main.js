@@ -24,7 +24,7 @@ function main(){
   }
  }
  if(url.has('balanca')&&['critico','atraso','compensado'].includes(mode)){
-  eventName+=' As pesagens do endereço valem apenas para a missão e o voo livre.'
+  eventName+=' As pesagens do endereço não se aplicam a este ensaio.'
   resetFlight()
  }
  tabChanged()

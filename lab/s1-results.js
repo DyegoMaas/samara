@@ -65,9 +65,10 @@ function useS1Run(id,k,v,running=true){
   if(sprint){
    const [limit,goal]=v.split('/').map(Number)
    params.accel=limit
-   Object.assign(options,{goal,pan:0,elevation:0,wind:0})
+   Object.assign(options,{goal,pan:0,elevation:0,wind:0,burst:0})
+   replayingGround=true
   }
-  eventName=caseTitle(k,v)+'. '+(sprint?'Ar calmo, câmera nivelada.':'')
+  eventName=caseTitle(k,v)+'. '+(sprint?'Ar calmo, câmera nivelada. Troque de missão para restaurar o projeto.':'')
  }
  $('quantity').value=cycle?'gap':k==='holdout'?'alt':seriesS1[k]?.[3]||'along'
  $('rate').value='1'
