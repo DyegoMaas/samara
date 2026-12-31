@@ -147,6 +147,11 @@ def printed():
 
 
 def build(dest):
+    needed = [BUILD/'cad/samara-s1-rs.step', BUILD/'cad/samara-s1-mt.step',
+              BUILD/'impressao/mesa.csv', BUILD/'mesas/fatiamento.csv']
+    missing = [str(p) for p in needed if not p.is_file()]
+    if missing:
+        raise SystemExit('Rebuild the CAD and the plates first, see hardware/s1/README.md. Missing: '+', '.join(missing))
     dest.mkdir(parents=True,exist_ok=True)
     pages = {f:ROOT/f for f in PAGES}
     exports = {f:S1/f for f in ('gabaritos-s1.pdf','bancada-s1.csv')}

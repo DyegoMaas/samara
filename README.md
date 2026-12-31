@@ -165,7 +165,7 @@ python3 hardware/s1/handbook.py
 python3 lab/site.py
 ```
 
-Os dois primeiros comandos montam `projeto.html` e `manual.html`. O último atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Use `python3 lab/site.py --install` e depois `python3 lab/package.py` para montar a distribuição local em `prototypes/samara/` com as duas versões do simulador e o ZIP do laboratório.
+Os dois primeiros comandos montam `projeto.html` e `manual.html`. O último atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Para montar a distribuição com os pacotes, siga antes o [roteiro completo de fabricação](hardware/s1/README.md#reprodução-a-partir-da-raiz), que gera os STEP e as mesas. Depois `python3 lab/package.py` grava as páginas e os ZIP em `hardware/s1/build/site/`. A opção `--output` muda o destino.
 
 ## Reprodução da campanha do Sâmara 02
 

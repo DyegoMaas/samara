@@ -30,12 +30,20 @@ function setPerspective(outside){
 function selectedFlight(){
  return !scenario&&airStart?'air':String(scenario)
 }
+// Free flight needs a positive pan rate and a tilt limit, even after a replay that held the camera still.
+function restoreAim(){
+ trial.pan=Math.abs(trial.pan)||60
+ if(trial.elevation===0)trial.elevation=40
+}
 function resetFlight(running=false){
  playing=false;releaseControls();lastTime=performance.now();carry=ticks=groundIdle=0;nextSample=10;home=false;gustAt=-1
  done=false;locked=true
  trial={...schema.Trial,...options,scenario,assist:+assist}
  if(scenario===21)Object.assign(trial,{start:6,span:3,burst:replayingGround?options.burst:0})
- if(params.hardware)trial.returnElevation=60
+ if(params.hardware){
+  trial.returnElevation=60
+  if(!scenario)restoreAim()
+ }
  engine.start(params,scenario===19?{...trial,scenario:0,duration:11.9}:trial,scenario?'reference':airStart?'air':'ground')
  s=engine.read()
  p={...params,R:params.radius,m:s.mass,upper:s.upper,lower:s.lower,payload:params.load}
@@ -108,10 +116,7 @@ function setupFlight(w,mode,test,running=false,readings=null){
 function takeControl(){
  if(!scenario)return
  airStart=scenario!==20&&scenario!==21
- if(params.hardware){
-  trial.pan=Math.abs(trial.pan)||60
-  if(trial.elevation===0)trial.elevation=40
- }
+ if(params.hardware)restoreAim()
  locked=!!s.locked;scenario=0;trial.scenario=0;engine.manual()
  $('scenario').value=selectedFlight()
  $('timeline').hidden=true;$('scenarioInfo').hidden=false
