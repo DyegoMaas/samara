@@ -9,7 +9,7 @@ static Params input;
 static double params[sizeof(Params)/sizeof(double)];
 static double config[sizeof(Trial)/sizeof(double)];
 static double metrics[sizeof(Metrics)/sizeof(double)];
-static double state[128];
+static double state[144];
 static double angle[2],clockAt;
 
 extern "C" {
@@ -17,6 +17,20 @@ double *paramsPtr(){return params;}
 double *trialPtr(){return config;}
 double *metricsPtr(){return metrics;}
 double *statePtr(){return state;}
+
+// Return the six nominal masses and the fitted tray positions for an independent bench reading.
+double *weigh(double hardware,double motor,double prop,double wing,double battery,double esc,double servo){
+ static double data[12];
+ Params p;
+ p.hardware=hardware;
+ p.massM1=motor;p.massH1=prop;p.massWing=wing;p.massBT1=battery;p.massESC=esc;p.massS1=servo;
+ const auto b=S1::weigh(p);
+ auto groups=S1::scale(hardware);
+ for(int i=0;i<6;i++)data[i]=groups[i].mass;
+ data[6]=S1::data(hardware).mass+b.mass;
+ data[7]=b.dx;data[8]=b.dy;data[9]=b.dz;data[10]=b.station;data[11]=b.fits;
+ return data;
+}
 
 void restart(int mode){
  decode(params,input);
@@ -28,6 +42,10 @@ void restart(int mode){
  if(!sim.s.guide&&!sim.gear.stopped()&&!sim.s.end){
   sim.o.watts=sim.t.watts;
   sim.o.total=sim.t.watts+.75+(input.mode!=0?input.flapPower:0)+(input.load>0?input.camPower:0);
+  if(input.hardware>.5){
+   sim.o.upperW=sim.t.watts+1.35+input.flapPower;sim.o.lowerW=input.camPower;
+   sim.o.total=sim.o.upperW+sim.o.lowerW;
+  }
  }else sim.o.air={};
  mission={};
  mission.lock=trial.lock>.5;
@@ -78,7 +96,7 @@ void snapshot(){
  scalar(angle[0]);scalar(angle[1]);scalar(s.e.flap/rad);scalar(s.e.vi);
  scalar(o.air.L);scalar(o.air.ml);scalar(o.air.prop);scalar(o.watts);scalar(o.total);scalar(o.wh);
  scalar(o.aTilt/rad);scalar(o.jointTilt/rad);
- scalar(o.acc.z);scalar(s.B.z.z*o.air.L+s.B.y.z*(o.air.prop-o.air.D));
+ scalar(o.acc.z);scalar(s.B.z.z*o.air.L+s.B.y.z*((d.cfg.hardware>.5?-1:1)*o.air.prop-o.air.D));
  scalar(d.upper);scalar(d.lower);scalar(d.arm);scalar(d.bx);scalar(d.battery);
  scalar(d.wingMass);scalar(d.hubMass);scalar(d.motorMass);scalar(d.area);scalar(d.prop.d);
  scalar(d.count);scalar(d.axle[0]);scalar(d.axle[1]);scalar(d.m);
@@ -93,5 +111,7 @@ void snapshot(){
  scalar(int(h.phase));scalar(d.skid);scalar(h.height(d));scalar(h.azimuth);
  scalar(max2(0,h.gap(d,s.B,s.pos)));scalar(h.support.load);scalar(h.support.travel);
  scalar(h.liftOff);scalar(h.touch);scalar(h.impact);scalar(o.spinTorque*1000);
+ scalar(o.amps);scalar(o.upperW);scalar(o.lowerW);scalar(o.upperWh);scalar(o.lowerWh);
+ scalar(c.flowReady);scalar(c.opticalHeight);scalar(h.support.peakFoot);scalar(h.landings);
 }
 }

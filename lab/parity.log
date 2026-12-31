@@ -6,3 +6,5 @@
   takeovers: 14
 }
 { groundCases: 35, manualMasses: 2, movingDescents: 3 }
+{ calibratedMissions: 2, oversized: 2 }
+{ s1Missions: 16, readings: 1040, reserveLandings: 2 }

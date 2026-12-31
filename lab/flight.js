@@ -1,8 +1,9 @@
 let p,s,playing=false,historyData=[],weight=150,profile='standard',params=preset(150,'standard'),options={goal:2.5,wind:2,pan:90,elevation:45,angle:90},trial
 let scenario=0,airStart=false,external=true,custom=false,done=false,locked=true,assist=true,home=false,gustAt=-1,pausedByPage=false
 let verticalSpeed=1,canvasDirty=true,currentTab='voo',eventName='',notices='',replayingGround=false
+let calibrated=null
 let ticks=0,lastTime=0,carry=0,lastHUD=0,nextSample=10,groundIdle=0
-const reason={1:'Estrutura tocou o solo',2:'Inclinação fora do limite',3:'Fora do modelo',4:'Fim de curso do gimbal',5:'Rotação insuficiente',6:'Sem decolagem',7:'Curso do trem esgotado',8:'Dois pousos incompletos',11:'Sem espaço para o contrapeso',12:'Hélice fora da asa',13:'Inércia incompatível',14:'Sem equilíbrio calculável',15:'Módulo sem folga para girar'}
+const reason={1:'Estrutura tocou o solo',2:'Inclinação fora do limite',3:'Fora do modelo',4:'Fim de curso do gimbal',5:'Rotação insuficiente',6:'Sem decolagem',7:'Curso do trem esgotado',8:'Dois pousos incompletos',9:'Pouso por reserva de energia',10:'Missão sem pouso válido',11:'Sem espaço para o contrapeso',12:'Hélice fora da asa',13:'Inércia incompatível',14:'Sem equilíbrio calculável',15:'Módulo sem folga para girar'}
 const phaseName={parked:'No solo',starting:'Partida',flying:'Em voo',approach:'Pousando',braking:'Freando asa'}
 const held=new Map()
 const controls=[...document.querySelectorAll('[data-key]')]
@@ -33,6 +34,8 @@ function resetFlight(running=false){
  playing=false;releaseControls();lastTime=performance.now();carry=ticks=groundIdle=0;nextSample=10;home=false;gustAt=-1
  done=false;locked=true
  trial={...schema.Trial,...options,scenario,assist:+assist}
+ if(scenario===21)Object.assign(trial,{start:6,span:3,burst:replayingGround?options.burst:0})
+ if(params.hardware)trial.returnElevation=60
  engine.start(params,scenario===19?{...trial,scenario:0,duration:11.9}:trial,scenario?'reference':airStart?'air':'ground')
  s=engine.read()
  p={...params,R:params.radius,m:s.mass,upper:s.upper,lower:s.lower,payload:params.load}
@@ -48,18 +51,24 @@ function resetFlight(running=false){
  $('lock').disabled=$('north').disabled=!params.load
  for(const option of $('quantity').options)option.disabled=!s.skid&&['support','gap','compression'].includes(option.value)
  if($('quantity').selectedOptions[0]?.disabled)$('quantity').value='alt'
- $('movePad').disabled=!assist||s.end>=10
- $('aimPad').disabled=!params.load||s.end>=10
+ $('movePad').disabled=!assist||s.end>=11
+ $('aimPad').disabled=!params.load||s.end>=11
  updateReference(params.load>0)
  for(const el of controls)el.disabled=el.dataset.key.startsWith('Arrow')?!params.load:!assist
- for(const b of document.querySelectorAll('[data-weight]'))b.classList.toggle('on',!custom&&+b.dataset.weight===weight)
+ $('vehicle').value=String(weight)
+ $('legacyProfile').hidden=!!params.hardware
+ $('buildSummary').hidden=$('powerBus').hidden=!params.hardware
+ document.body.classList.toggle('physical',!!params.hardware)
+ showValue('buildMass',fmt(s.mass*1000,1)+' g')
+ showValue('buildSpan',fmt(p.R*1000,0)+' mm')
+ $('jumpResults').textContent=params.hardware?'Ensaios S1 ↗':'Ver ensaios ↗'
  for(const b of document.querySelectorAll('[data-profile]'))b.classList.toggle('on',profile===b.dataset.profile)
  $('design').querySelector('span').textContent=custom?fmt(1000*s.mass,0)+' g · Editar':'Ajustar projeto'
  $('design').setAttribute('aria-label','Ajustar projeto de '+fmt(1000*s.mass,0)+' g')
  if(!params.load&&focus)setView('orbit')
  let notes=[]
  if(scenario===19)notes.push('Sequência de WASD, I/K e setas com referência na câmera. Curso mecânico inferior de '+fmt(params.pitchDown,0)+'°. Cada comando manual assume o voo.')
- if(scenario===18)notes.push('Guinada a '+fmt(trial.pan,0)+'°/s. Elevação a 45°/s até +55° e −78°, com rajada e frenagem.')
+ if(scenario===18)notes.push('Guinada a '+fmt(trial.pan,0)+'°/s. Elevação até '+(params.hardware?'+40° e −60°':'+55° e −78°')+', com rajada e frenagem.')
  if(scenario===17)notes.push('O piloto segue o azimute comandado durante 15 s, inverte a curva duas vezes e recebe vento lateral.')
  if(scenario===15)notes.push('Guinada livre de 1 a 4 s durante a arrancada. A câmera tenta retomar a mira na frenagem.')
  if(eventName)notes.push(eventName)
@@ -72,22 +81,32 @@ function resetFlight(running=false){
  else if(s.share>.85)notes.push('Reserva de potência inferior a 15% no equilíbrio inicial.')
  if(params.mode===0)notes.push('Asa fixa. O motor tangencial faz todo o controle cíclico.')
  if(s.skid&&!params.load)notes.push('Sem o módulo, o centro de massa muda. Em 100 g, o ajuste padrão perdeu estabilidade no ensaio Dois pousos. Com aro de 22 cm e rampa de 3 s, o ensaio terminou.')
- if(custom&&!eventName)notes.push('Projeto modificado. Os resultados arquivados correspondem ao projeto de referência.')
+ if(calibrated?.query){
+  const dim=builds[weight].values
+  notes.push('Pesagens da bancada · X '+fmt(1000*(dim.trayX+calibrated.dx),2)+' mm · 3S '+fmt(1000*(dim.packStation+calibrated.station),2)+' mm. Ensaios arquivados usam o projeto de referência.')
+ }else if(custom&&!eventName)notes.push('Projeto modificado. Os resultados arquivados correspondem ao projeto de referência.')
  notices=notes.join(' ')
  const holder=$('notice');holder.hidden=!notices;holder.textContent=notices
  if(playing&&!scenario&&s.stage==='parked')startRotor()
  canvasDirty=true;refresh(true)
 }
-function setupFlight(w,mode,test,running=false){
+function setupFlight(w,mode,test,running=false,readings=null){
  weight=w;profile=mode;params=preset(w,mode);scenario=+test
- custom=false;assist=true;eventName='';replayingGround=false
+ calibrated=readings?.query&&readings.fits?readings:null
+ if(calibrated)Object.assign(params,calibrated.changes)
+ custom=!!calibrated;assist=true;eventName='';replayingGround=false
  options={...schema.Trial,angle:90,goal:mode==='standard'?2.5:3.5}
- verticalSpeed=1
+ if(params.hardware)Object.assign(options,{goal:params.speed,wind:1,pan:60,elevation:40,skid:.110})
+ verticalSpeed=params.hardware?.65:1
  resetFlight(running)
 }
 function takeControl(){
  if(!scenario)return
- airStart=scenario!==20
+ airStart=scenario!==20&&scenario!==21
+ if(params.hardware){
+  trial.pan=Math.abs(trial.pan)||60
+  if(trial.elevation===0)trial.elevation=40
+ }
  locked=!!s.locked;scenario=0;trial.scenario=0;engine.manual()
  $('scenario').value=selectedFlight()
  $('timeline').hidden=true;$('scenarioInfo').hidden=false
@@ -154,7 +173,7 @@ function advance(n){
   if(!scenario&&s.stage==='parked'){
    const busy=held.size||home||aimStick.x||aimStick.y||s.t-gustAt<.8
    groundIdle=busy?0:groundIdle+step
-   if(braking||groundIdle>=400){
+   if((braking||groundIdle>=400)&&(!params.hardware||s.rpm<1)){
     playing=false;groundIdle=0;releaseControls();break
    }
   }
@@ -174,14 +193,14 @@ function landingAction(){
  refresh(true)
 }
 function playPause(){
- if(s.end>=10)return
+ if(s.end>=11)return
  if(done||s.end)resetFlight(true)
  else if(!scenario&&s.stage==='parked'){startRotor();playing=true;lastTime=performance.now()}
  else{playing=!playing;lastTime=performance.now();if(!playing)releaseControls()}
  refresh(true)
 }
 function press(source,key){
- if(!available.has(key)||s.end>=10)return
+ if(!available.has(key)||s.end>=11)return
  if(key.startsWith('Arrow')?!params.load:!assist)return
  if(s.end||done)resetFlight()
  takeControl()
@@ -192,20 +211,27 @@ function press(source,key){
  refresh(true)
 }
 function beginManual(){
- if(s.end>=10)return false
+ if(s.end>=11)return false
  if(s.end||done)resetFlight()
  takeControl();if(!playing)lastTime=performance.now()
  playing=true
  return true
 }
+function reserve(){
+ return params.hardware&&(s.upperWh>=.8*11.1*.65||s.lowerWh>=.8*7.4*.45)
+}
 function scenarioAction(){
  if(s.end)return reason[s.end]
  if(done)return 'Ensaio concluído'
+ if(reserve())return 'Reserva · pouso automático'
+ if(s.stage==='parked'&&params.hardware&&s.rpm>1)return 'Giro residual · '+fmt(s.rpm,0)+' rpm'
  if(s.stage==='parked')return s.stats.landings?fmt(s.stats.landings,0)+(s.stats.landings===1?' pouso':' pousos'):'Apoio '+fmt(s.support)+' N'
  if(s.stage==='starting'||s.stage==='braking')return fmt(s.rpm,0)+' rpm'
  if(s.stage==='approach')return s.xy>.35?'Freando':'Folga '+fmt(s.gap)+' m'
  if(s.stage==='flying'&&s.liftOff>=0&&s.t-s.liftOff<2.3&&s.gap<.86&&s.avg[2]>=0)return 'Subindo'
+ if(scenario===21)return s.t<6?'Pairando':s.t<7?'Avançando':s.t<9?'Avanço e varredura':s.t<11?'Freada e varredura':'Aproximação'
  if(scenario===20)return Math.abs(s.pan)>.01?'Girando a câmera':'Mantendo posição'
+ if(!scenario&&params.hardware&&s.stage==='flying'&&!s.flowReady)return 'Sem fluxo óptico'
  if(!scenario)return !assist?'Sem assistência':!playing?'':hypot(...s.wind)>.02?'Rajada lateral':hypot(...s.command)>.1?'Comando manual':s.xy>.16?'Freando':'Mantendo posição'
  if(s.guide)return 'Acelerando na guia'
  if(scenario===5||scenario===13)return s.t>0?'Subida assistida':'Partida'
@@ -216,7 +242,7 @@ function scenarioAction(){
  if(hypot(...s.wind)>.01)return scenario===14?'Vento sustentado':'Rajada lateral'
  if(hypot(...s.push)>.001)return 'Impulso externo'
  if(scenario===19)return ticks<8700?'Comandos combinados':'Estabilização'
- if(scenario===18)return elapsed<1.6?'Olhando para cima':elapsed<2?'No limite superior':elapsed<5.6?'Olhando para baixo':elapsed<6?'No limite inferior':elapsed<8?'Nivelando a câmera':'Mantendo posição'
+ if(scenario===18)return elapsed<1.6?'Olhando para cima':elapsed<2?'No limite superior':elapsed<5.6?'Olhando para baixo':elapsed<6?'No limite inferior':elapsed<6+trial.returnElevation/45?'Nivelando a câmera':'Mantendo posição'
  if(scenario===16)return elapsed<trial.span?'Avançando':elapsed<2*trial.span?'Comando invertido':'Frenagem'
  if(scenario===17)return elapsed<15?'Seguindo a mira':'Frenagem'
  if(scenario===7)return elapsed<12?'Trajetória em oito':'Frenagem'
@@ -257,23 +283,26 @@ function refresh(force=false){
  const now=performance.now()
  if(!force&&playing&&now-lastHUD<65)return
  lastHUD=now
- $('play').disabled=$('step').disabled=s.end>=10
+ $('play').disabled=$('step').disabled=s.end>=11
+ const coasting=params.hardware&&['braking','parked'].includes(s.stage)&&s.rpm>1
+ $('coast').hidden=!coasting
+ if(coasting)showValue('coast','Asa girando · '+fmt(s.rpm,0)+' rpm')
  const ready=!scenario&&s.stage==='parked'
  $('play').innerHTML=s.end||done?'<span>↺</span>Repetir':ready?'<span>▲</span>Decolar':playing?'<span>Ⅱ</span>Pausar':s.t>0?'<span>▶</span>Retomar':'<span>▶</span>Iniciar'
  $('land').hidden=!!scenario||!s.skid
- $('land').disabled=!!s.end||ready||s.stage==='braking'
+ $('land').disabled=!!s.end||reserve()||ready||s.stage==='braking'
  $('land').textContent=s.stage==='starting'?'Parar':s.stage==='approach'?'Arremeter':'Pousar'
  $('land').title=$('land').textContent+' (L)'
  showValue('scenarioInfo',s.skid?'I / K altura · L pouso · V câmera':'WASD para voar · setas para mirar')
  showValue('clock',fmt(s.t)+' s')
  if(scenario)$('seek').value=s.t
- $('badge').className=s.end?'alert':playing?'go':done?'done':''
+ $('badge').className=s.end||coasting?'alert':playing?'go':done?'done':''
  showValue('badge',s.end?'Interrompido':done?'Concluído':ready||playing?phaseName[s.stage]||'Em voo':'Pausado')
  showValue('liveHint',scenarioAction())
  keyStatus()
  showValue('fpvTilt',external?fmt(s.rpm,0)+' rpm':fmt(s.pitch,1)+'°')
  const clearance=s.gap<.1?fmt(s.gap*100,1)+' cm':fmt(s.gap)+' m'
- showValue('fpvAlt',external&&s.skid?'Aro '+clearance:fmt(s.pos[2])+' m')
+ showValue('fpvAlt',external&&s.skid?(params.hardware?'Pés ':'Aro ')+clearance:fmt(s.pos[2])+' m')
  showValue('stickHeight',fmt(s.pos[2])+' m')
  showValue('stickSpeed',fmt(s.xy)+' m/s')
  showValue('aimError',params.load?fmt(s.error)+'°':'—')
@@ -283,6 +312,13 @@ function refresh(force=false){
  writeMetric('height',s.pos[2],'m');writeMetric('speedXY',s.xy,'m/s');writeMetric('speedZ',s.avg[2],'m/s')
  writeMetric('rotor',s.rpm,'rpm',0);writeMetric('incline',s.incline,'°',1)
  writeMetric('power',s.total,'W',1)
+ if(params.hardware){
+  for(const [id,out,rem] of [['upperCell','batA',1-s.upperWh/(11.1*.65)],['lowerCell','batB',1-s.lowerWh/(7.4*.45)]]){
+   $(id).value=100*clamp(rem,0,1)
+   showValue(out,fmt($(id).value,1)+'%')
+  }
+  showValue('flowState',reserve()?'Reserva · pouso automático':s.flowReady?'Fluxo óptico ativo':s.stage==='parked'?'Apoio em quatro pés':'Sem fluxo óptico')
+ }
  updateLog()
  if($('detail').open)updateReadings()
  drawHistory()

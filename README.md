@@ -1,8 +1,12 @@
 # Sâmara · Monocóptero experimental
 
-O Sâmara 02 é um simulador de voo de um monocóptero de asa única com passo cíclico e câmera estabilizada. A asa e o módulo da câmera são dois corpos rígidos ligados por uma junta rotacional. Os resultados são simulações numéricas. A aeronave ainda não foi validada em voo.
+O **Sâmara S1** é um projeto de bancada de um monocóptero de passo cíclico. Uma tripá comercial empurra o braço de tração. A asa de 514 mm de raio gera sustentação. Abaixo dela, uma junta de rotação contínua liga a câmera ao corpo superior. Quatro hastes apoiam o conjunto no solo.
 
-![Sâmara na decolagem, com o aro de pouso, a vista em terceira pessoa e a curva de rotação da asa](docs/imagens/decolagem.png)
+[Simulador](index.html) · [Fontes de fabricação](hardware/s1/)
+
+![Montagem do S1 com asa parcialmente transparente, tripá, junta de guinada, câmera e pés de PETG](docs/imagens/s1-cad.png)
+
+**Fase experimental.** A simulação usa massas estimadas, dados de catálogo e fatiamento de PETG. Não houve voo real. Comece por conferir dimensões sem hélice nem baterias conectadas. Falta validar a estrutura, a corrente, o balanceamento dinâmico e os atuadores. O código de voo executa no simulador. Ainda não há firmware para o veículo.
 
 ## Como abrir
 
@@ -12,6 +16,27 @@ O simulador abre em **Voo livre · solo**, com a asa e a hélice paradas. Toque 
 
 Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo permite rever o contato e a saída do solo. **Voo livre · no ar** inicia em equilíbrio a 1 m. A [manobra com rajada](docs/imagens/manobra.png) e os demais ensaios da campanha original mantêm suas condições de partida.
 
+![Missão do S1 durante o giro da câmera](docs/imagens/s1.png)
+
+## Qual montagem testar
+
+Eu começaria pelo RS2205S. O MT2204 custa menos e também completou a missão nominal. Com os ganhos fixos, o RS concluiu as 1.024 missões de validação, enquanto o MT esgotou o curso do trem em uma delas. Em **Ensaios**, o caso 841 permite reproduzir a diferença com as mesmas perturbações.
+
+| Cálculo do S1 | RS2205S | MT2204 |
+|---|---:|---:|
+| Massa total estimada | 607,23 g | 603,43 g |
+| Saída do chão | 2,32 s | 2,30 s |
+| Rotação da asa em voo estacionário | 504 rpm | 479 rpm |
+| Pico de aceleração horizontal¹ | 1,44 m/s² | 1,38 m/s² |
+| Pico de frenagem¹ | 1,60 m/s² | 1,54 m/s² |
+| Distância de parada | 1,10 m | 1,08 m |
+| Erro máximo de mira na manobra | 2,19° | 2,17° |
+| Validação independente dentro das metas | 1.016 de 1.024 | 1.019 de 1.024 |
+
+¹ Missão de 20 s com velocidade pedida de 1,5 m/s e rajada lateral de 1 m/s. O método e as janelas de medida estão no [guia de bancada](hardware/s1/README.md#como-interpretar-os-números) e em [tests.h](lab/tests.h). Os números descrevem condições simuladas. A aprovação requer cumprir todas as metas, além de completar a missão.
+
+A montagem usa PETG, bico de 0,4 mm e mesa de 220 × 220 mm. As [quatro mesas de voo](hardware/s1/IMPRESSAO.md) têm 36 peças, que somam 171,13 g sem suportes. Os cupons vêm primeiro. A hélice é uma APC 5 × 4E-3 comercial. O desenho de H1 serve para conferir folgas e não é distribuído para impressão.
+
 ## Mapa do projeto
 
 | Interesse | Onde começar |
@@ -19,35 +44,42 @@ Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo pe
 | Origem do projeto | [Imagem do Gyroptère Papin-Rouilly](docs/imagens/papin-rouilly.png) e [queda observada na primeira versão](docs/imagens/queda.png). A publicação que inspirou o projeto serve como referência visual. |
 | Pesquisa inicial | [Monocópteros e controle](docs/voos.md) e [propulsão](docs/propulsao.md). São notas anteriores à escolha do projeto atual. |
 | Física e interface | [Fontes do laboratório](lab/), [dinâmica](lab/plant.h), [contato do trem](lab/gear.h), [controle](lab/pilot.h) e [cenários](lab/tests.h). |
-| Montagem do S1 em CAD | [Guia de fabricação](hardware/s1/README.md), [primeira impressão](hardware/s1/IMPRESSAO.md), [gabaritos 1∶1](hardware/s1/gabaritos-s1.pdf), [massas](hardware/s1/records/mass.csv) e [vista do conjunto](docs/imagens/s1-cad.png). Projeto de bancada, ainda sem ensaio físico. |
-| Operação no solo | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
-| Dados atuais | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
+| Montagem | [Guia de reprodução S1](hardware/s1/README.md), [gabaritos 1∶1](hardware/s1/gabaritos-s1.pdf) e [massas](hardware/s1/records/mass.csv). |
+| Dados S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [414 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv) e [validação pareada](hardware/s1/records/qualification.json). |
+| Solo do Sâmara 02 | [35 simulações](lab/ground.csv) e [roteiro de reprodução](lab/ground.py). |
+| Dados do Sâmara 02 | [28 tabelas da campanha](lab/runs/), [resumo](lab/report.json) e [medições das hélices](lab/refs/). |
 | Histórico | A pasta `history/` do repositório preserva fontes e tabelas das rodadas anteriores. O ZIP oferecido pelo simulador inclui apenas o laboratório atual e a documentação. |
 | Desenvolvimento | [Guia para agentes](AGENTS.md) e [como reconstruir a interface](#reconstrução-da-interface). |
 
-O ensaio “Comandos combinados” usa os sinais em `lab/controls.json`. Os batentes de elevação são −130° e +110° em relação ao suporte. A rolagem é limitada a ±65°. O botão de download funciona na versão servida com o ZIP. A cópia local já inclui os mesmos dados. Os arquivos em `lab/runs/` usam ponto como separador decimal e vírgula entre colunas. A exportação do navegador usa vírgula decimal e ponto e vírgula entre colunas.
+No S1, a elevação comandada vai de −60° a +40°. A junta de elevação aceita até ±82° para compensar a inclinação. A de rolagem aceita ±18°. O comando de guinada é contínuo. O ensaio “Comandos combinados” usa os sinais em `lab/controls.json`. No Sâmara 02, os batentes de elevação são −130° e +110° em relação ao suporte. A rolagem é limitada a ±65°. O botão de download funciona na versão servida com o ZIP. A cópia local já inclui os mesmos dados. Os arquivos em `lab/runs/` usam ponto como separador decimal e vírgula entre colunas. A exportação do navegador usa vírgula decimal e ponto e vírgula entre colunas.
 
 ## Como pilotar no celular
 
-Arraste o [disco verde](docs/imagens/celular.png) para deslocar o drone e o laranja para girar ou inclinar a câmera. Use os dois ao mesmo tempo. O primeiro décimo do curso é neutro. A partir daí, a velocidade pedida aumenta até o limite configurado. Segure **Subir** ou **Descer** para mudar de altura. Ao soltar os controles, a assistência de voo freia o drone e o gimbal mantém a mira.
+Arraste o [disco de voo](docs/imagens/s1-celular.png) para deslocar o drone e o disco de câmera para girar ou inclinar a câmera. Use os dois ao mesmo tempo. O primeiro décimo do curso é neutro. A partir daí, a velocidade pedida aumenta até o limite configurado. Segure **Subir** ou **Descer** para mudar de altura. Ao soltar os controles, a assistência de voo freia o drone e o gimbal mantém a mira.
 
 No seletor de direção, **Câmera** faz o avanço acompanhar o rumo da mira. **Norte** mantém o avanço voltado para o norte. Toque no ícone de ampliar no canto da câmera para pilotar pela imagem. Na horizontal, os dois discos ficam nos cantos inferiores.
 
-**3ª pessoa** acompanha o centro de massa por trás, com o horizonte nivelado. O azimute segue a mira comandada ou o norte, conforme a referência escolhida. **A bordo** usa a posição e a orientação da lente física, inclusive o atraso do gimbal. Em alguns ângulos, o aro e as hastes entram na imagem. **V** alterna entre essas vistas sem mudar a simulação.
+**3ª pessoa** acompanha o centro de massa por trás, com o horizonte nivelado. O azimute segue a mira comandada ou o norte, conforme a referência escolhida. **A bordo** usa a posição e a orientação da lente física, inclusive o atraso do gimbal. Em alguns ângulos, as hastes entram na imagem. **V** alterna entre essas vistas sem mudar a simulação.
 
 Com teclado, use **WASD** para voar, **I/K** para subir e descer e as **setas** para mirar. **L** interrompe a partida, inicia o pouso ou comanda a arremetida durante a aproximação. **Espaço** inicia ou pausa e **R** reinicia. O controle **Rastro** mostra o percurso e o sentido do giro da ponta.
 
-Na descida manual com **K** ou **Descer**, o piloto assistido começa a frear o avanço quando a folga do aro cai abaixo de 35 cm. Enquanto a velocidade horizontal estimada passa de 0,35 m/s, o piloto pede velocidade vertical zero. Ao soltar o comando de descida, você retoma o controle horizontal. Com **L**, a frenagem começa assim que você pede o pouso.
+Na descida manual com **K** ou **Descer**, o piloto assistido começa a frear o avanço quando a folga do trem cai abaixo de 35 cm. Enquanto a velocidade horizontal estimada passa de 0,35 m/s, o piloto pede velocidade vertical zero. Ao soltar o comando de descida, você retoma o controle horizontal. Com **L**, a frenagem começa assim que você pede o pouso.
 
 Durante um ensaio, tocar em um disco assume o voo manual. O controle da câmera também reativa a estabilização da guinada. Pausar, mudar a orientação da tela ou sair do simulador solta os comandos ativos.
 
 ## O que testar primeiro
 
-1. Em 209 g e controle normal, rode “Manobra completa”. Observe a lente girar enquanto o piloto segue para norte, enfrenta vento e freia. Selecione o gráfico de erro da câmera.
+1. Selecione “Missão · ida e pouso” no S1 ou “Manobra completa” no Sâmara 02. Observe a lente girar enquanto o piloto segue para norte, enfrenta vento e freia. Selecione o gráfico de erro da câmera.
 2. Rode “Guinada livre em manobra”. O motor de guinada fica sem torque de 1 a 4 s. A junta ainda tem atrito e transmite reação. Elevação, rolagem e controle de voo continuam ativos. O tempo de recuperação exige mira e horizonte dentro de 1° por 0,5 s consecutivo.
 3. Em “Arrancada e freada”, compare os perfis na aba Ensaios com a mesma velocidade. Em “Inversão de rumo”, o comando muda diretamente para o sentido contrário aos 4 s. O tempo até cruzar zero difere do tempo até permanecer parado.
 4. No voo livre, use WASD, I/K e as setas. Na referência Câmera, W segue o azimute comandado com a guinada ativa e o azimute real com a guinada livre. No modo Norte, W segue +Y e D segue +X. O botão Campo mostra o percurso visto de cima. Ao assumir um ensaio, o piloto cancela as forças programadas e preserva o movimento que a aeronave já adquiriu.
 5. Consulte as células de velocidade e de geometria. Em “Onde o controle falhou”, reproduza a falta de torque no passo, a falta de velocidade na junta e o maior desvio lateral em um caso extremo.
+
+## Arquivo do Sâmara 02
+
+Os resultados a seguir descrevem a geometria anterior com aro, em 150 g e 209 g. Seus perfis continuam disponíveis no seletor de aeronave. Para refazer a campanha do S1, use o [guia de bancada](hardware/s1/README.md).
+
+![Sâmara 02 durante a decolagem com o aro](docs/imagens/decolagem.png)
 
 ## Decolagem e pouso no solo
 
@@ -129,7 +161,7 @@ python3 lab/site.py
 
 O comando atualiza `index.html` e `anterior.html` na raiz e grava uma cópia do simulador em `lab/index.html`. Edite as fontes em `lab/`, pois a montagem substitui as páginas geradas. Use `python3 lab/site.py --install` e depois `python3 lab/package.py` para montar a distribuição local em `prototypes/samara/` com as duas versões do simulador e o ZIP do laboratório.
 
-## Reprodução
+## Reprodução da campanha do Sâmara 02
 
 A pasta `lab/` contém os dados e as fontes para reconstruir a simulação. Versões usadas em Linux foram Python 3.12, NumPy 2.6.0, SciPy 1.18.1, Zig 0.14.1, Node.js 22 e g++ 15.2. O visor usa JavaScript puro. Abra o HTML diretamente ou rode os comandos abaixo a partir da pasta que contém este arquivo. A instalação de dependências é necessária só para recalcular ou recompilar. A reprodução substitui os CSV da sua cópia.
 

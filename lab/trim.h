@@ -31,13 +31,18 @@ inline Trim equilibrium(const Geometry& d,const double *x){
  }
  t.state.vel=t.state.B.global(air);
  t.state.pos={0,0,1};
- Vec H=d.inertia.mul(w)+Z*(d.K*t.state.r.q)+t.flow.spin-t.state.r.omega()*d.camI;
+ Vec H=carrier(d,w)+Z*(d.K*t.state.r.q)+t.flow.spin-t.state.r.omega()*d.camI;
  Vec torque=t.flow.moment-w.cross(H);
  t.cost[0]=torque.x/.04;t.cost[1]=torque.y/.25;t.cost[2]=torque.z/.06;
  t.cost[3]=(t.flow.force.dot(n)-d.m*g)/(d.m*g);
  for(double v:t.cost)t.residual+=v*v;
  t.watts=t.flow.shaft/p.efficiency;
  for(int i=0;i<d.count;i++)t.powerShare=max2(t.powerShare,d.count*t.flow.Q[i]*omega/(p.watts*p.efficiency));
+ if(p.hardware>.5){
+  auto m=S1::motorPoint(p,omega,t.flow.Q[0]);
+  t.watts=m.watts;
+  t.powerShare=max2(m.share,omega*30/pi/d.rpmLimit);
+ }
  t.ok=t.residual<1e-8&&t.tilt<.55&&t.flow.L>0;
  return t;
 }

@@ -15,12 +15,16 @@
 struct Job{Params p;Trial t;Metrics result;};
 bool validJob(const Job& job){
  const auto& t=job.t;
+ const auto& p=job.p;
+ for(double mass:{p.massM1,p.massH1,p.massWing,p.massBT1,p.massESC,p.massS1})
+  if(mass<0||mass>=.5||(mass>0&&p.hardware<.5))return false;
  double prop=job.p.prop;
  return prop>=0&&prop<std::size(props)&&prop==std::floor(prop)
-     &&((t.scenario>=Free&&t.scenario<=FullView)||t.scenario==Circuit)&&t.scenario==std::floor(t.scenario)
+     &&((t.scenario>=Free&&t.scenario<=FullView)||t.scenario==Circuit||t.scenario==FieldRun)&&t.scenario==std::floor(t.scenario)
      &&t.seed>=0&&t.seed<=UINT_MAX
-     &&t.skid>0&&t.ramp>0
-     &&t.dt>=.00025&&t.dt<=.002&&t.duration>=0&&horizon(t)/t.dt+.5<=INT_MAX;
+     &&t.skid>0&&t.ramp>0&&t.dt>=.00025&&t.dt<=.002
+     &&p.delay>=0&&p.delay*.001/t.dt+.5<Simulation::capacity
+     &&t.duration>=0&&horizon(t)/t.dt+.5<=INT_MAX;
 }
 template<size_t N,class T>
 bool set(T& target,const char* const (&labels)[N],const std::string& name,double value){
@@ -68,7 +72,7 @@ int main(){
    }
   }
   if(!validJob(job)){
-   std::cerr<<"Invalid prop, scenario, seed, skid, ramp, dt or duration on line "<<jobs.size()+1<<"\n";
+   std::cerr<<"Invalid mass, prop, scenario, seed, skid, ramp, delay, dt or duration on line "<<jobs.size()+1<<"\n";
    return 2;
   }
   jobs.push_back(job);

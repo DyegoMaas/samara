@@ -8,7 +8,7 @@ struct Output{
  Frame lens;
  double shaft=0,bearingDrive=0,rate=0,aTilt=0,jointTilt=0,joint=0,reaction=0;
  double watts=0,total=0,peakShare=0,wh=0,tSat=0,tFlap=0,tCamera=0,pointError=0,rollError=0;
- double relative=0,alt=0,spinTorque=0;
+ double relative=0,alt=0,spinTorque=0,amps=0,upperWh=0,lowerWh=0,upperW=0,lowerW=0;
 };
 
 inline Vec servo(const Geometry& d,const State& s,const Input& in,Vec disturbance={},Vec angularAccel={}){
@@ -25,9 +25,9 @@ inline Vec servo(const Geometry& d,const State& s,const Input& in,Vec disturbanc
  Vec rateError=aimRate-omega;
  double bandwidth=2*pi*p.camHz;
  Vec desired=error*sq(bandwidth)+rateError*(1.65*bandwidth);
- const double speed=20;
+ const double speed=p.hardware>.5?8.73:20;
  double pitch=(desired.dot(o.pitchAxis)-600*(r.pitchRate-clip(r.pitchRate,speed)))*d.camI;
- double roll=(desired.dot(o.rollAxis)-600*(r.rollRate-clip(r.rollRate,speed)))*d.camI;
+ double roll=(desired.dot(o.rollAxis)-600*(r.rollRate-clip(r.rollRate,speed)))*d.rollI;
  // Resolve the spin required to keep an inclined optical axis fixed during coning.
  Vec up=o.pitchAxis.cross(o.rollAxis);
  double twist=error.dot(up)*sq(2*pi*p.yawHz)+rateError.dot(up)*(1.65*2*pi*p.yawHz);
@@ -72,11 +72,20 @@ inline Drive actuate(const Geometry& d,const State& s,const Input& in,const Flow
   drive.gimbal.z=shaftLimit(gimbal.z,speed/p.freeRpm,p.yawTorque*.001);
  }
  out.bearingDrive=drive.gimbal.z;
- out.watts=0;out.peakShare=0;
+ out.watts=0;out.peakShare=0;out.amps=0;
  double ceiling=p.watts*p.efficiency/d.count;
  for(int i=0;i<d.count;i++){
   double w=s.e.omega[i],limit=d.rpmLimit*pi/30;
   double dw=(bound(in.power,0.,limit)-w)/(p.motorMs*.001);
+  if(p.hardware>.5){
+   auto point=S1::motorPoint(p,w,in.off?0:f.Q[i]+d.prop.inertia*dw);
+   drive.rotor[i]=(point.torque-f.Q[i])/d.prop.inertia;
+   if(in.power<1&&w>0)drive.rotor[i]-=min2(4000.,40*w);
+   out.amps=point.amperes;
+   out.watts=point.watts;
+   out.peakShare=bound(point.share,0.,1.);
+   continue;
+  }
   double m=ceiling/max2(w,limit*.45);
   double driveTorque=in.off?0:bound(f.Q[i]+d.prop.inertia*dw,-.35*m,m);
   drive.rotor[i]=(driveTorque-f.Q[i])/d.prop.inertia;
@@ -86,9 +95,11 @@ inline Drive actuate(const Geometry& d,const State& s,const Input& in,const Flow
  drive.flap=p.mode==0?0:clip((clip(in.flap,p.travel*rad)-s.e.flap)/(.001*p.servoMs),p.slew*rad);
  if(d.hingeI>0){
   double speed=s.e.flapRate;
-  double need=(drive.flap-speed)*d.hingeI/.0025-f.hingeMoment;
+  double hinge=f.hingeMoment;
+  if(p.hardware>.5)hinge+=S1::restore(s.e.flap,s.r.w.z)*(d.wingMass/S1::data(p.hardware).wing);
+  double need=(drive.flap-speed)*d.hingeI/.0025-hinge;
   drive.hinge=shaftLimit(need,speed/(p.slew*rad),p.hingeTorque*.001);
-  drive.flapAccel=(drive.hinge+f.hingeMoment)/d.hingeI;
+  drive.flapAccel=(drive.hinge+hinge)/d.hingeI;
   drive.flap=speed;
  }
  out.rate=drive.flap;out.shaft=drive.hinge;
@@ -107,6 +118,26 @@ inline double clearance(const Geometry& d,const State& s){
  auto B=s.B;
  double offset=d.skid>0?p.imbalance*B.x.z:0;
  double z=s.pos.z+d.upper*B.z.z-offset;
+ if(p.hardware>.5){
+  const auto& dim=S1::data(p.hardware);
+  const auto optics=optical(d,s.r);
+  const Frame lens=B.transform(optics.lens);
+  const Vec front=B.global(optics.rollAxis);
+  const double pivot=z-dim.cameraDrop*B.z.z;
+  const double cell=pivot-.021*mag(lens.x.z)-.0105*mag(lens.y.z)-.0115*mag(lens.z.z);
+  const double fork=pivot-.0124*lens.x.z-.0314*mag(lens.x.z)-.023*mag(front.z)-.0095*mag(lens.x.cross(front).z);
+  const double yoke=pivot-.039*front.z-.012*mag(front.z)-.023*mag(B.global(X.rotate(s.r.phase)).z)-.007;
+  double h=min2(cell,min2(fork,yoke));
+  h=min2(h,z-d.bx*B.x.z-.020*mag(B.x.z)-.137*mag(B.y.z)-.032);
+  h=min2(h,z+dim.motorX*B.x.z+dim.propY*B.y.z-.0635*root(max2(0,1-sq(B.y.z)))-.012*mag(B.y.z));
+  for(double t=0;t<=1;t+=1){
+   double theta=(p.pitch+p.twist*(.7-t))*rad+s.e.flap;
+   double chord=p.chord*(1+p.flare*(t-.5));
+   double projection=B.y.z*cos(theta)+B.z.z*sin(theta);
+   h=min2(h,z+(dim.root+t*d.span)*B.x.z+chord*(min2(0,-projection)+dim.pivot*projection)-.004);
+  }
+  return h;
+ }
  double h=d.K>0?s.pos.z-d.lower*B.z.z-offset-.023:z-.032;
  h=min2(h,z-.031);
  h=min2(h,z-d.bx*B.x.z-p.spread*mag(B.y.z)-.018);
@@ -190,13 +221,20 @@ inline void stepPlant(const Geometry& d,const Trim& t,State& s,const Input& in,V
  s.t+=dt;out.joint=k2.joint;
  double camW=max2(0,drv.gimbal.z*(mid.q-mid.w.z))+max2(0,servoTorque.x*mid.pitchRate)+max2(0,servoTorque.y*mid.rollRate);
  out.total=out.watts+max2(0,drv.hinge*e.flapRate)/.55+(d.K>0?p.camPower+camW/.65:0)+(p.mode!=0?p.flapPower:0)+.75;
+ if(p.hardware>.5){
+  double yawW=max2(0,drv.gimbal.z*(mid.q-mid.w.z));
+  out.upperW=out.watts+1.35+p.flapPower+max2(0,drv.hinge*e.flapRate)/.55+yawW/.22;
+  out.lowerW=p.camPower+max2(0,camW-yawW)/.5;
+  out.total=out.upperW+out.lowerW;
+  out.upperWh+=out.upperW*dt/3600;out.lowerWh+=out.lowerW*dt/3600;
+ }
  out.wh+=out.total*dt/3600;
  if(out.peakShare>.995)out.tSat+=dt;
  if(mag(in.flap)>=.995*p.travel*rad||mag(drv.flap)>=.995*p.slew*rad)out.tFlap+=dt;
  if(d.K>0&&(mag(drv.gimbal.z-servoTorque.z)>1e-8||mag(servoTorque.x)>=p.camTorque*.000995||mag(servoTorque.y)>=p.camTorque*.000995||mag(servoTorque.z)>=p.yawTorque*.000995))out.tCamera+=dt;
  if(s.B.z.z<.25)s.end=2;
  if(!(s.r.w.norm2()<350*350&&s.vel.norm2()<18*18&&mag(s.r.q)<400&&s.pos.norm2()<1e6))s.end=3;
- if(d.K>0&&(s.r.pitch < -p.pitchDown*rad||s.r.pitch>110*rad||mag(s.r.roll)>65*rad))s.end=4;
+ if(d.K>0&&(s.r.pitch < -p.pitchDown*rad||s.r.pitch>(p.hardware>.5?82:110)*rad||mag(s.r.roll)>(p.hardware>.5?18:65)*rad))s.end=4;
  if(!s.guide&&s.r.w.z<2&&(!gear.enabled()||gear.phase==GroundPhase::Flying||gear.phase==GroundPhase::Approach))s.end=5;
 }
 

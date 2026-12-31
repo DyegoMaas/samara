@@ -1,10 +1,10 @@
 const columns={
- alt:['Altura do centro de massa','m',3],gap:['Folga do aro','m',3],support:['Reação do solo','N'],compression:['Compressão do aro','mm'],spinTorque:['Torque resultante da asa','mN·m'],
+ alt:['Altura do centro de massa','m',3],gap:['Folga do trem','m',3],support:['Reação do solo','N'],compression:['Compressão do trem','mm'],spinTorque:['Torque resultante da asa','mN·m'],
  xy:['Velocidade horizontal','m/s'],vs:['Velocidade vertical','m/s'],along:['Velocidade no rumo','m/s'],acc:['Aceleração no rumo','m/s²'],
  drift:['Distância à origem','m'],x:['Posição leste','m'],y:['Posição norte','m'],rpm:['Rotação da asa','rpm',0],prop:['Rotação da hélice','rpm',0],
  actuator:['Passo adicional','°'],hinge:['Torque de passo','mN·m'],slew:['Velocidade do passo','°/s'],lean:['Inclinação do eixo','°'],lift:['Força vertical','N'],motor:['Potência de propulsão','W'],total:['Potência total','W'],heading:['Azimute da lente','°'],elevation:['Elevação da lente','°'],
  mount:['Elevação mecânica','°'],error:['Erro de mira','°',3],roll:['Rolagem da câmera','°',3],camRate:['Giro axial do módulo','rpm'],torque:['Torque do motor da junta','mN·m'],
- spin:['Rotação relativa','rpm',0],force:['Força na junta','N']
+ spin:['Rotação relativa','rpm',0],force:['Força na junta','N'],upperW:['Potência · 3S','W'],lowerW:['Potência · 2S','W'],upperWh:['Energia · 3S','Wh',4],lowerWh:['Energia · 2S','Wh',4],phaseCurrent:['Corrente equivalente do motor','A'],foot:['Pé mais carregado','N'],flow:['Fluxo óptico ativo','0 ou 1',0]
 }
 const colors=['#006f68','#e86821','#6061ae','#237baa']
 let pointX=null
@@ -88,12 +88,17 @@ const entry=(name,x,unit,d=2)=>indicator(name,Number.isFinite(x)?fmt(x,d)+' '+un
 function updateLog(){
  let d=s.stats,body=[],tip=''
  const dash=[3,9,6].includes(scenario)
- if(s.skid){
-  body=[entry('Folga do aro',s.gap*100,'cm',1),entry('Reação do solo',s.support,'N'),
+ if(scenario===21){
+  body=[entry('Saída do solo',d.liftOff>=0?d.liftOff:null,'s'),entry('Freada',d.stop>=0?d.dist:null,'m'),entry('Mira em movimento',s.t>=6?d.moveCam:null,'° RMS'),entry('Toque',s.touch>=0?s.impact:null,'m/s')]
+  tip='Partida do solo, avanço aos 6 s, varredura da câmera com vento, freada aos 9 s e comando de pouso aos 12 s.'
+ }else if(s.skid&&(!scenario||scenario===20)){
+  body=[entry('Folga do trem',s.gap*100,'cm',1),entry('Reação do solo',s.support,'N'),
    entry('Último toque',s.touch>=0?s.impact:null,'m/s'),indicator('Pousos',fmt(d.landings,0))]
-  if(scenario===20)tip='Duas partidas do repouso e dois pousos. A câmera gira 90° em cada voo com o ajuste padrão.'
+  if(scenario===20)tip=params.hardware?'Dois ciclos de decolagem e pouso. A segunda partida conserva o giro residual da asa.':'Duas partidas do repouso e dois pousos. A câmera gira 90° em cada voo com o ajuste padrão.'
+  else if(s.stage==='parked'&&params.hardware)tip='Quatro pés a 110 mm do eixo · compressão máxima atual de '+fmt(1000*s.compression,1)+' mm. Decole com I ou Decolar.'
   else if(s.stage==='parked')tip='Aro de '+fmt(s.skid*200,1)+' cm · compressão de '+fmt(s.compression*1e3,1)+' mm. Decole com I ou Decolar.'
   else if(s.stage==='starting')tip='Rampa da hélice de '+fmt(trial.ramp,1)+' s. À medida que a asa ganha sustentação, o solo sustenta uma parte menor do peso.'
+  else if(s.stage==='braking'&&params.hardware)tip='Tração desligada. Quatro hastes sustentam o módulo enquanto a asa perde rotação.'
   else if(s.stage==='braking')tip='A propulsão foi desligada. O freio do aro desacelera a asa até o repouso.'
   else if(s.stage==='approach')tip='O piloto freia antes de descer. Use Arremeter ou I para voltar a subir.'
   else tip='WASD ou controle esquerdo para voar. Use Pousar ou L para descer até o solo.'
@@ -126,7 +131,7 @@ function updateLog(){
   tip='Apoio a 18 cm. A potência sobe progressivamente após 1,5 s na guia. A liberação exige 105% do peso.'
  }else if(scenario===0){
   body=[entry('Massa total',s.mass*1000,'g',0),entry('Módulo inferior',params.load*1000,'g',0),entry('Raio da asa',params.radius*100,'cm',1),entry('Motor no pairado',s.hoverW,'W',1)]
-  tip='Você assumiu um ensaio sem trem de pouso. Reinicie o voo livre para carregar o modelo com aro.'
+  tip='Você assumiu um ensaio sem trem de pouso. Reinicie o voo livre para carregar o modelo com trem de pouso.'
  }else{
   body=[entry('Distância à origem · máx.',d.dr,'m',3),entry(scenario===5||scenario===13?'Acima do alvo':'Desvio de altura',d.dz*100,'cm',1),entry('Erro RMS da lente',params.load?d.camRms:null,'°',3),entry('Inclinação máxima',d.worstLean,'°',1)]
   tip=scenario===14?'Vento de '+fmt(trial.wind,1)+' m/s entre 1 e 18 s, com rampas de 1 s.':scenario===2||scenario===10?'Vento de '+fmt(trial.wind,1)+' m/s e impulso de '+fmt(trial.burst)+' N durante a varredura.':scenario===5||scenario===13?'Apoio a 18 cm. Liberação com 105% do peso.':scenario===8?'A propulsão desliga após 1 s.':scenario===7?'A curva em oito usa dois comandos senoidais.':'O controle tenta manter a posição inicial.'
@@ -139,16 +144,18 @@ function updateReadings(){
  const r=s.stats
  $('readings').innerHTML=[
  entry('Posição leste',s.pos[0],'m',3),entry('Posição norte',s.pos[1],'m',3),entry('Folga da estrutura',s.clearance*100,'cm',1),entry('Incidência adicional',s.flap,'°'),
- ...(s.skid?[entry('Primeira decolagem',r.liftOff>=0?r.liftOff:null,'s',3),entry('Compressão do aro',s.compression*1000,'mm',1),entry('Pico de apoio',r.peakLoad,'N'),entry('Toque mais rápido',s.touch>=0||r.landings?r.maxImpact:null,'m/s')]:[]),
+ ...(s.skid?[entry('Primeira decolagem',r.liftOff>=0?r.liftOff:null,'s',3),entry('Compressão do trem',s.compression*1000,'mm',1),entry('Pico de apoio',r.peakLoad,'N'),entry('Toque mais rápido',s.touch>=0||r.landings?r.maxImpact:null,'m/s')]:[]),
+ ...(params.hardware?[entry('Massa total',s.mass*1000,'g',1),entry('Massa do módulo',params.load*1000,'g',1),entry('Carga por pé · máx. atual',s.peakFoot,'N'),entry('RPM da tripá',s.propRpm,'rpm',0),
+ entry('Corrente equivalente',s.amps,'A'),entry('3S · potência',s.upperW,'W',1),entry('2S · potência',s.lowerW,'W',1),entry('3S · energia',s.upperWh,'Wh',4),entry('2S · energia',s.lowerWh,'Wh',4),entry('Distância do sensor',s.t?s.range*100:null,'cm',1)]:[]),
  entry('Torque resultante da asa',s.spinTorque,'mN·m',1),
  entry('Pico de torque do passo',r.maxHinge,'mN·m',1),entry('Pico de velocidade do passo',r.maxSlew,'°/s',0),
  entry('Maior giro na junta',r.spinMax,'rpm',0),entry('Menor altura livre',s.t>.2?r.minClearance*100:null,'cm',1),
  entry('Peso',s.mass*9.81,'N'),entry('Força vertical',s.vertical,'N'),entry('Empuxo tangencial',s.thrust,'N'),entry('Reação da junta',s.reaction,'N'),
  entry('Potência do motor',s.watts,'W'),entry('Consumo acumulado',s.wh,'Wh',4),entry('Pico elétrico do motor',r.peakW,'W'),entry('Rotação da hélice',s.propRpm,'rpm',0),
- entry('Hélice · avanço J',s.advance,''),entry('Fora do ajuste UIUC',100*r.extrap,'%',1),entry('Área em ângulo alto',s.stall*100,'%',1),entry('Saturação do passo',r.flapSat*100,'%',1),
+ entry('Hélice · avanço J',s.advance,''),entry(params.hardware?'Fora da faixa APC':'Fora do ajuste UIUC',100*r.extrap,'%',1),entry('Área em ângulo alto',s.stall*100,'%',1),entry('Saturação do passo',r.flapSat*100,'%',1),
  entry('Elevação mecânica',params.load?s.tilt/rad:null,'°',1),entry('Erro de mira RMS',params.load?r.camRms:null,'°',3),entry('Rolagem RMS',params.load?r.rollRms:null,'°',3),entry('Erro máximo da lente',params.load?r.camMax:null,'°'),
  entry('Giro axial do módulo',params.load?s.q*30/PI:null,'rpm'),entry('Torque total na junta',s.joint,'mN·m'),entry('Saturação do gimbal',r.camSat*100,'%',1),
- entry('Braço das baterias',s.back*1000,'mm',1),entry('Distância lateral ±',params.spread*1000,'mm',0),entry('Massa das baterias',s.battery*1000,'g',1),entry('Área da asa',s.area*1e4,'cm²',1),entry('Massa da asa',s.wingMass*1000,'g',1),
+ entry(params.hardware?'Posição X da travessa':'Braço das baterias',(params.hardware?-1:1)*s.back*1000,'mm',1),entry(params.hardware?'Bateria 3S · Y':'Distância lateral ±',params.spread*1000,'mm',1),entry(params.hardware?'Massa da 3S':'Massa das baterias',s.battery*1000,'g',1),entry('Área da asa',s.area*1e4,'cm²',1),entry('Massa da asa',s.wingMass*1000,'g',1),
  entry('Reserva no equilíbrio',100*(1-s.share),'%',1),entry('Rotação de equilíbrio',s.rpm0,'rpm',1),entry('Cone de equilíbrio',s.cone,'°'),entry('Inércia axial',r.Iz*1e3,'g·m²',3),
  entry('Velocidade da ponta',s.w[2]*params.radius,'m/s',1)
  ].join('')

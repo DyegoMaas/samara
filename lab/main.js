@@ -5,10 +5,23 @@ function main(){
    for(const link of document.querySelectorAll('a[href="anterior.html"]'))link.href='original.html'
   }
  }
- initPlots();buildDrawer();bindInput();modelEvidence()
+ s1Study();initPlots();buildDrawer();bindInput();modelEvidence()
  $('startup').hidden=true
  $('voo').hidden=false
- setupFlight(209,'standard',0)
+ const url=new URLSearchParams(location.search)
+ const mode=url.get('voo')
+ const motor=url.get('motor')==='mt'?'mt':'rs'
+ if(mode==='critico'&&s1Data.example)useS1Run(motor,'holdout',undefined,false)
+ else if(mode==='atraso'||mode==='compensado')useS1Run(motor,mode==='atraso'?'unseen_ms':'known_ms',20,false)
+ else{
+  const query=url.get('balanca')
+  const readings=query?getScale(engine.weigh,builds[motor].params.hardware,query):null
+  setupFlight(motor,'standard',mode==='missao'?21:mode==='ciclos'?20:0,false,readings)
+  if(query&&!readings?.fits){
+   eventName='Pesagens inválidas ou fora do curso da travessa. Carregamos o projeto de referência.'
+   resetFlight()
+  }
+ }
  tabChanged()
  requestAnimationFrame(animation)
 }
