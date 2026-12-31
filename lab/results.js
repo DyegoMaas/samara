@@ -11,6 +11,7 @@ function replay(config,mission,description='',customized=true,mode='standard',me
  currentTab='voo';pausedByPage=false;location.hash='voo'
  $('voo').hidden=false;$('ensaios').hidden=true;$('modelo').hidden=true
  weight=1000*config.load>80?209:150
+ calibrated=null
  profile=mode;scenario=mission.scenario||3;custom=customized;assist=mission.assist!==0
  replayingGround=scenario===20
  params={...schema.Params,...config}

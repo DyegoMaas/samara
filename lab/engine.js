@@ -7,7 +7,7 @@ function createEngine(){
  const array=(address,length)=>new Float64Array(u.memory.buffer,address,length)
  const par=array(u.paramsPtr(),Object.keys(schema.Params).length)
  const trial=array(u.trialPtr(),Object.keys(schema.Trial).length)
- const metrics=array(u.metricsPtr(),metricKeys.length),state=array(u.statePtr(),128)
+ const metrics=array(u.metricsPtr(),metricKeys.length),state=array(u.statePtr(),144)
  function start(options,mission,mode='reference'){
   par.set(Object.keys(schema.Params).map(k=>options[k]??schema.Params[k]))
   trial.set(Object.keys(schema.Trial).map(k=>mission[k]??schema.Trial[k]))
@@ -25,7 +25,8 @@ function createEngine(){
    share:next(),stall:next(),reverse:next(),command:vector(),wind:vector(),push:vector(),locked:next(),pan:next(),tilting:next(),saturation:next(),
    drive:next(),ratio:next(),flapCmd:next(),normal:vector(),desired:vector(),omega:vector(),advance:next(),limit:next(),vertical:next(),clearance:next(),hingeTorque:next(),flapRate:next(),effectiveLead:next(),
    stage:['none','parked','starting','flying','approach','braking'][next()],skid:next(),skidHeight:next(),skidAngle:next(),
-   gap:next(),support:next(),compression:next(),liftOff:next(),touch:next(),impact:next(),spinTorque:next()}
+   gap:next(),support:next(),compression:next(),liftOff:next(),touch:next(),impact:next(),spinTorque:next(),
+   amps:next(),upperW:next(),lowerW:next(),upperWh:next(),lowerWh:next(),flowReady:!!next(),range:next(),peakFoot:next(),landings:next()}
   row.heading=atan2(-row.lens[1][0],row.lens[1][1])
   row.pitch=Math.asin(clamp(row.lens[1][2],-1,1))/rad
   row.rpm=hypot(...row.w)*30/PI
@@ -33,10 +34,11 @@ function createEngine(){
   row.stats=Object.fromEntries(metricKeys.map((k,j)=>[k,metrics[j]]))
   return row
  }
- return {read,start,advance:u.advance,drive:u.manual,manual:u.flyFree,takeoff:()=>u.gearCommand(1),land:()=>u.gearCommand(0)}
+ return {read,start,weigh:(...args)=>readScale(u,...args),advance:u.advance,drive:u.manual,manual:u.flyFree,takeoff:()=>u.gearCommand(1),land:()=>u.gearCommand(0)}
 }
 const engine=createEngine()
 function preset(weight,profile){
+ if(weight==='rs'||weight==='mt')return {...schema.Params,...builds[weight].params}
  return {...schema.Params,load:(weight-100)/1000,...selected[profile][String(weight)]}
 }
 function peakVelocity(row,trial){
@@ -49,5 +51,5 @@ function sampleRow(row,trial,previous){
   mount:row.tilt/rad,elevation:row.pitch,command:row.aim/rad,actuator:row.flap,hinge:row.hingeTorque,slew:row.flapRate,lean:row.incline,error:row.error,roll:row.roll,spin:row.relative,
   torque:row.drive,motor:row.watts,total:row.total,lift:row.vertical,acc:previous?(speed-previous.along)/(row.t-previous.t):0,
   x:row.pos[0],y:row.pos[1],drift:hypot(row.pos[0],row.pos[1]),camRate:row.q*30/PI,force:row.reaction,
-  spinTorque:row.spinTorque,gap:row.gap,support:row.support,compression:row.compression*1000}
+  upperWh:row.upperWh,lowerWh:row.lowerWh,phaseCurrent:row.amps,upperW:row.upperW,lowerW:row.lowerW,foot:row.peakFoot,flow:+row.flowReady,spinTorque:row.spinTorque,gap:row.gap,support:row.support,compression:row.compression*1000}
 }

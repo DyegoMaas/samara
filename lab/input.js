@@ -36,7 +36,7 @@ function tabChanged(){
  if(currentTab!=='voo'){
   releaseControls();pausedByPage=pausedByPage||playing;playing=false
   enlarge(false)
-  if(currentTab==='ensaios'){if(!studyReady)studyWeight=weight;loadStudy()}
+  if(currentTab==='ensaios'){if(!studyReady)studyWeight=params.hardware?209:weight;loadStudy();centerS1()}
  }else{
   if(pausedByPage){playing=true;pausedByPage=false}
   refresh(true)
@@ -105,8 +105,12 @@ function bindInput(){
   if(ticks>n||s.end||done)resetFlight()
   advance(n-ticks);refresh(true)
  }
- $('jumpResults').onclick=()=>{studyWeight=weight;location.hash='ensaios'}
- for(let b of document.querySelectorAll('[data-weight]'))b.onclick=()=>setupFlight(+b.dataset.weight,profile,scenario)
+ $('jumpResults').onclick=()=>{studyWeight=params.hardware?209:weight;location.hash='ensaios'}
+ $('vehicle').onchange=()=>{
+  const id=$('vehicle').value
+  const next=builds[id]?id:Number(id)
+  setupFlight(next,'standard',scenario)
+ }
  for(let b of document.querySelectorAll('[data-profile]'))b.onclick=()=>{
   if(custom){
    const newProfile=b.dataset.profile

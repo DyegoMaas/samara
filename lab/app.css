@@ -1,4 +1,4 @@
-:root{--ink:#142e3a;--mid:#526b75;--muted:#667e86;--sea:#006e68;--sea2:#055958;--night:#102c37;--line:#d7e1e2;--pale:#e3f2ee;--orange:#e55e1a;--page:#eff3f4;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+:root{--ink:#142e3a;--mid:#526b75;--muted:#667e86;--sea:#006e68;--sea2:#055958;--night:#102c37;--line:#d7e1e2;--pale:#e3f2ee;--orange:#e55e1a;--page:#eff3f4;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Barlow,'Trebuchet MS',sans-serif}
 *{box-sizing:border-box}
 html{font:15px var(--sans);background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums;scroll-padding-top:20px}
 body,h1,h2,h3,h4,p,figure{margin:0}

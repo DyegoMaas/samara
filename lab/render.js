@@ -28,7 +28,7 @@ function scene(){
 
  if(field){renderField(ctx,W,H,true);return}
  const right=[cos(yaw),-sin(yaw),0],up=[sin(yaw)*sin(elev),cos(yaw)*sin(elev),cos(elev)],eye=cross(right,up)
- function proj(a){if(focus)a=add(a,s.B[2],p.lower);return [C[0]+scale*dot(a,right),C[1]-scale*dot(a,up),dot(a,eye)]}
+ function proj(a){if(focus)a=add(a,s.B[2],p.hardware?.087-p.upper:p.lower);return [C[0]+scale*dot(a,right),C[1]-scale*dot(a,up),dot(a,eye)]}
  const hub=hubPosition()
  function path(points,color,width=1,fill=false){
   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
@@ -46,7 +46,11 @@ function scene(){
  if(trail&&historyData.length>1)path(historyData.slice(-220).map(d=>proj(add(d.pos,s.pos,-1))),'#7454bb',2.5)
  let shadow=proj([0,0,z]);ctx.save();ctx.translate(...shadow.slice(0,2));ctx.scale(1,Math.max(.06,sin(elev)));let r=scale*.148
  let shade=ctx.createRadialGradient(0,0,0,0,0,r);shade.addColorStop(0,'#10223130');shade.addColorStop(1,'#10223100');ctx.fillStyle=shade;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore()
- paintAirframe(ctx,proj)
+ if(p.hardware){
+  drawSweep(ctx,proj)
+  const look=focus?add(hub,s.B[2],-.087):zero
+  drawAssembly(ctx,{w:W,h:H,centre:C,scale,camera:jet.camera(look,right,up,mul(eye,-1))})
+ }else paintAirframe(ctx,proj)
  function arrow(origin,v,label,color){
   let [x,y]=proj(origin),[u,b]=proj(add(origin,v)),angle=atan2(b-y,u-x)
   if(hypot(u-x,b-y)<5)return
@@ -62,7 +66,7 @@ function scene(){
   if(L>.001)arrow(add(hub,s.B[0],M/L),mul(s.B[2],k*L),'Sustentação','#007b72')
   arrow(zero,[0,0,-.125],'Peso','#ab4326')
   if(s.support>.001)arrow([0,0,z],mul(Z,s.support*k),'Apoio','#306d96')
-  arrow(add(hub,world(s.B,[s.arm,.06,0])),mul(s.B[1],s.thrust*k),'Empuxo','#3054ae')
+  arrow(add(hub,world(s.B,[s.axles[0],p.hardware?builds[weight].values.propY:.06,0])),mul(s.B[1],s.thrust*k*(p.hardware?-1:1)),'Empuxo','#3054ae')
   if(hypot(...s.wind)>.01)arrow(zero,mul(s.wind,.08),'Vento','#7555a0')
  }
  if(!focus){
@@ -74,6 +78,28 @@ function scene(){
   ctx.fillText('N',-29*sin(yaw),-29*cos(yaw)+3)
   ctx.restore()
  }
+}
+function drawAssembly(ctx,view,inside=false){
+ const pose=jet.motion({phase:s.phase,roll:s.bank,pitch:s.tilt,flap:s.flap*rad,prop:-s.prop[0],gear:s.skidAngle,layout:calibrated})
+ const root=jet.origin(s.B,hubPosition())
+ const list=[]
+ for(const part of jet.parts(params.hardware===2)){
+  if(part.frame==='legs'&&!s.skid)continue
+  if(inside&&part.frame==='camera')continue
+  let matrix=jet.combine(root,pose(part))
+  if(part.code==='L2'&&s.compression>0){
+   const a=(Number(part.key.slice(-2))-1)*PI/2+s.skidAngle
+   const tip=add(hubPosition(),world(s.B,[s.skid*cos(a),s.skid*sin(a),-.12]))
+   const dz=Math.max(0,-s.pos[2]-tip[2])
+   if(dz){
+    const amount=dz/.09
+    matrix[2]=add(matrix[2],Z,-amount)
+    matrix[3]=add(matrix[3],Z,-.03*amount)
+   }
+  }
+  list.push({part,pose:matrix,opacity:part.film?.62:1})
+ }
+ jet.draw(ctx,view,list)
 }
 let cachedModel
 function hubPosition(){return add(mul(s.B[2],p.upper),s.B[0],-p.imbalance)}
@@ -303,8 +329,8 @@ function fieldCamera(w,h,map,outside){
  const f=Math.max(w,h)*(outside?.70:.64)
  if(map)return {a:s.heading,origin:[s.pos[0],s.pos[1],30],right:[1,0,0],forward:[0,0,-1],f}
  if(!outside){
-  const center=add(add(s.pos,hubPosition()),s.B[2],-p.gap)
-  const origin=add(center,s.lens[1],.019)
+  const center=add(add(s.pos,hubPosition()),s.B[2],p.hardware?-.087:-p.gap)
+  const origin=add(center,s.lens[1],p.hardware?.0075:.019)
   origin[2]=Math.max(.01,origin[2])
   return {a:s.heading,origin,right:s.lens[0],forward:s.lens[1],f}
  }
@@ -327,6 +353,26 @@ function clipNear(q,near){
   prev=cur
  }
  return clipped
+}
+// Fixed ground features give a speed cue even with the camera aimed below the horizon.
+function floorMarks(origin,enqueue){
+ const x0=Math.floor(origin[0]),y0=Math.floor(origin[1])
+ const sample=(u,v)=>{const x=Math.sin(u*92.014+v*328.236)*4271.4;return x-Math.floor(x)}
+ for(let i=x0-6;i<=x0+6;i++)for(let j=y0-6;j<=y0+6;j++){
+  const rx=i+.5-origin[0],ry=j+.5-origin[1]
+  if(rx*rx+ry*ry>36)continue
+  const gravel=sample(i,j)
+  if(i>=-2&&i<2&&j>=-20&&j<22){
+   if(!i&&!j||i===-1&&!j)continue
+   const x=i+.18+.66*gravel,y=j+.08+.82*sample(j,i)
+   if(x*x+y*y>.35)enqueue('#65737a',[[x,y,.001],[x+.075,y,.001],[x+.045,y+.02,.001],[x-.01,y+.025,.001]],199.999)
+  }else{
+   const x=i+.16+.62*gravel,y=j+.19+.6*sample(j,i)
+   const a=.08+.12*sample(i+7,j-5),b=a*.46
+   enqueue(gravel<.5?'#789765':'#99b27d',[[x-a,y,.001],[x-.4*a,y-b,.001],[x+a,y-.2*b,.001],[x+.7*a,y+b,.001]],199.999)
+   enqueue('#829e6c',[[x+.04,y+.14,0],[x+.18,y+.1,0],[x+.09,y+.19,0]],200)
+  }
+ }
 }
 function renderField(g,w,h,map=false,outside=false){
  const {a,origin,right,forward,f}=fieldCamera(w,h,map,outside)
@@ -365,6 +411,7 @@ function renderField(g,w,h,map=false,outside=false){
   const depth=layer??q.reduce((sum,v)=>sum+v[2],0)/q.length
   faces.push({depth,screen,color})
  }
+ if(!map&&p.hardware)floorMarks(origin,enqueue)
  for(let {color,points} of terrain)enqueue(color,points,points.every(v=>v[2]<=.005)?200-points[0][2]:null)
  if(outside){
   const ground=[s.pos[0],s.pos[1],.001]
@@ -377,7 +424,7 @@ function renderField(g,w,h,map=false,outside=false){
     return [v[0],v[1],0]
    }),199)
   }
- }else if(!map&&s.skid){
+ }else if(!map&&s.skid&&!p.hardware){
   for(const face of aircraft().gear)enqueue(face.color,face.points.map(v=>add(s.pos,v)),null,.003)
  }
  faces.sort((a,b)=>b.depth-a.depth)
@@ -385,7 +432,10 @@ function renderField(g,w,h,map=false,outside=false){
   g.beginPath();for(let v of screen)g.lineTo(...v)
   g.closePath();g.fillStyle=g.strokeStyle=color;g.fill();g.lineWidth=.65;g.stroke()
  }
- if(outside)paintAirframe(g,v=>{
+ if(!map&&p.hardware){
+  const camera=jet.camera(add(origin,s.pos,-1),right,up,forward)
+  drawAssembly(g,{w,h,scale:f,near:.0025,camera},!outside)
+ }else if(outside)paintAirframe(g,v=>{
   const d=add(add(s.pos,origin,-1),v),depth=dot(forward,d)
   return [w/2+dot(right,d)*f/depth,h/2-dot(up,d)*f/depth,-depth]
  })

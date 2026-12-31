@@ -1,4 +1,4 @@
-const menus=[
+const referenceMenus=[
  ['Veículo e módulo',[
   ['rotor','Rotor completo',80,155,1,'g',1000],
   ['load','Módulo com gimbal',0,240,1,'g',1000],
@@ -64,7 +64,55 @@ const menus=[
   ['mismatch','Controle usa planta nominal','boolean']
  ],'Sem assistência, a rotação comandada permanece no valor de equilíbrio e o gimbal segue independente. Ao seguir a mira, o limite de curva reduz a velocidade durante giros. Zero desativa essa proteção.']
 ]
+const hardwareMenus=[
+ ['Estrutura e carga',[
+  ['ballast','Carga adicional no módulo',0,90,1,'g',1000],
+  ['imbalance','Excentricidade radial',-1.5,1.5,.05,'mm',1000],
+  ['ramp','Rampa de partida',1,3,.1,'s'],
+  ['legDamping','Amortecimento total',1,8,.25,'N·s/m'],
+  ['servoTrim','Passo de equilíbrio',-2,3,.05,'°']
+ ],'Em Projeto, use a balança para alterar as massas do rotor e ensaiar outra montagem. Restaurar repõe as estimativas. A carga adicional fica junto ao centro do módulo, com raio de giração de 18 mm. O curso total das hastes é limitado a 18 mm no ensaio.'],
+ ['Tração e asa',[
+  ['watts','Teto no ESC',60,155,1,'W'],
+  ['currentLimit','Corrente equivalente',7,16,.1,'A'],
+  ['voltage','Tensão sob carga',9.9,12.6,.1,'V'],
+  ['propCap','Limite de rotação',10000,16500,100,'rpm'],
+  ['propScale','Fator de empuxo',.85,1.15,.01,'×'],
+  ['rho','Densidade do ar',1,1.3,.005,'kg/m³'],
+  ['liftScale','Fator de sustentação',.8,1.2,.01,'×'],
+  ['dragScale','Fator de arrasto',.8,1.3,.01,'×'],
+  ['motorMs','Resposta do motor',15,80,1,'ms'],
+  ['servoMs','Resposta do passo',8,30,1,'ms'],
+  ['hingeTorque','Torque do passo',80,175,1,'mN·m']
+ ],'Tripá APC 5 × 4E-3, cubo de 5 mm. Os limites elétricos são hipóteses do modelo. Alterá-los pode exceder a corrente ou a potência dos componentes.'],
+ ['Gimbal e junta',[
+  ['freeRpm','N20 em vazio',500,1100,10,'rpm'],['yawTorque','Torque de bloqueio',0,12,.5,'mN·m'],
+  ['jointFriction','Arrasto da junta',0,30,.5,'µN·m·s'],['camTorque','Torque de câmera',5,100,1,'mN·m'],
+  ['camMs','Resposta da câmera',8,35,.5,'ms'],['camBoost','Compensação do giro',1,1.6,.01,'×'],
+  ['lookAhead','Antecipação dos servos',0,1.5,.01,'×'],['pan','Guinada',15,150,5,'°/s'],
+  ['elevation','Elevação',10,70,5,'°/s']
+ ],'Guinada contínua. Elevação comandada de −60° a +40°. Curso mecânico de ±82° em elevação e ±18° em rolagem. O controle recebe novos ângulos a 50 Hz.'],
+ ['Piloto e sensores',[
+  ['goal','Velocidade horizontal',.5,4,.1,'m/s'],['verticalSpeed','Subida e descida',.2,1.5,.05,'m/s'],
+  ['wind','Rajada de lado',0,5,.25,'m/s'],['accel','Limite de aceleração',1,5,.1,'m/s²'],
+  ['angle','Rumo do ensaio',{90:'Norte',0:'Leste',270:'Sul',180:'Oeste'}],
+  ['light','Luz sobre o piso',20,1000,10,'lux'],['rangeBias','Erro de distância',-40,40,1,'mm',1000],
+  ['rangeNoise','Ruído de distância',0,20,1,'mm',1000],
+  ['navDelay','Atraso de posição',0,60,2,'ms'],['delay','Atraso dos comandos',0,24,1,'ms'],
+  ['phaseBias','Erro de fase',-10,10,.5,'°'],['noise','Ruído dos sensores',0,3,.1,'×'],
+  ['mismatch','Controlador sem recalibração','boolean'],['assist','Assistência de voo','boolean']
+ ],'O piloto restringe o comando horizontal sem fluxo óptico. Sem recalibração, o controle continua esperando 4 ms de atraso e conserva as referências aerodinâmicas nominais. A posição horizontal é integrada pela velocidade estimada.']
+]
+let menus=referenceMenus
 function buildDrawer(){
+ $('design').onclick=()=>{
+  playing=false;releaseControls();refresh(true)
+  menus=params.hardware?hardwareMenus:referenceMenus
+  createForm()
+  fillDrawer();$('drawer').showModal();$('drawer').scrollTop=0
+ }
+}
+function createForm(){
  const form=$('adjust')
  form.innerHTML=menus.map(([group,items,help])=>'<fieldset><legend>'+group+'</legend>'+items.map(([k,title,min,max,step,unit])=>{
   let tag
@@ -77,12 +125,8 @@ function buildDrawer(){
   const el=$('opt-'+k)
   el.oninput=()=>{showValue('value-'+k,fmt(+el.value,(String(step).split('.')[1]||'').length)+' '+unit)}
  }
- $('design').onclick=()=>{
-  playing=false;releaseControls();refresh(true)
-  fillDrawer();$('drawer').showModal();$('drawer').scrollTop=0
- }
  $('dismiss').onclick=()=>$('drawer').close()
- $('factory').onclick=()=>{$('drawer').close();setupFlight(209,'standard',scenario)}
+ $('factory').onclick=()=>{$('drawer').close();setupFlight(params.hardware?weight:209,'standard',scenario)}
  $('settings').onsubmit=e=>{
   e.preventDefault()
   const original=params.mode
@@ -90,7 +134,8 @@ function buildDrawer(){
    const el=$('opt-'+k)
    if(el.dataset.touched!=='1')continue
    const value=el.type==='checkbox'?+el.checked:Number(el.value)/factor
-   if(k==='assist')assist=!!value
+   if(k==='ballast')params.load=builds[weight].params.load+value
+   else if(k==='assist')assist=!!value
    else if(k==='verticalSpeed')verticalSpeed=value
    else if(k in schema.Params)params[k]=value
    else options[k]=value
@@ -99,11 +144,12 @@ function buildDrawer(){
    if(params.mode===0)Object.assign(params,selected.fixed)
    else if(original===0)params.ki=preset(weight,profile).ki
   }
-  custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||options.skid!==schema.Trial.skid||options.ramp!==schema.Trial.ramp||!assist||custom
+  custom=Object.keys(params).some(k=>Math.abs(params[k]-preset(weight,profile)[k])>1e-9)||(!params.hardware&&options.skid!==schema.Trial.skid)||options.ramp!==schema.Trial.ramp||!assist||custom
   eventName='';replayingGround=false
   $('drawer').close();resetFlight()
  }
  for(const el of form.querySelectorAll('input,select'))el.addEventListener('input',()=>{el.dataset.touched='1'})
+ if(params.hardware)return
  $('opt-mode').addEventListener('change',e=>{
   let base=+e.target.dataset.last,total=$('opt-rotor')
   total.value=Number(total.value)+12*((Number(e.target.value)===2)-(base===2))
@@ -112,7 +158,7 @@ function buildDrawer(){
  })
 }
 function fillDrawer(){
- const data={...options,...params,verticalSpeed,assist}
+ const data={...options,...params,verticalSpeed,assist,ballast:params.hardware?params.load-builds[weight].params.load:0}
  for(const [,items] of menus)for(const [k,,,max,,,factor=1] of items){
   const el=$('opt-'+k)
   if(el.type==='checkbox')el.checked=!!data[k]
@@ -122,5 +168,5 @@ function fillDrawer(){
   }
   el.dataset.touched='0'
  }
- $('opt-mode').dataset.last=String(params.mode)
+ if(!params.hardware)$('opt-mode').dataset.last=String(params.mode)
 }

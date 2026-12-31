@@ -22,7 +22,7 @@ function createStick(id,aim){
   knob.style.transform='translate('+stick.x*radius+'px,'+(-stick.y*radius)+'px)'
  }
  pad.addEventListener('pointerdown',e=>{
-  if(owner!==null||e.button!==0||pad.disabled||s.end>=10)return
+  if(owner!==null||e.button!==0||pad.disabled||s.end>=11)return
   e.preventDefault()
   const box=pad.getBoundingClientRect()
   if(!box.width||!beginManual())return

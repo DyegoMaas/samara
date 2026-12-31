@@ -1,0 +1,33 @@
+<div class="doc-title">
+ <div><div class="eyebrow">Sâmara S1 &nbsp; / &nbsp; <span id="s1Count"></span> casos</div><h1>Comportamento em voo</h1></div>
+</div>
+<p class="intro">A missão começa no chão. O S1 decola, avança a 1,5 m/s, gira a câmera a 60°/s, recebe uma rajada de 1 m/s, freia e pousa. Os números abaixo vêm da simulação.</p>
+<div class="s1-stat" id="s1Compare"></div>
+<p class="small">¹ Projeção a partir de um minuto em voo pairado, usando 80% da energia nominal. Os erros máximos de altura e mira cobrem a manobra entre 6 e 12 s.</p>
+<div class="card study">
+ <div class="study-title"><div><div class="eyebrow">Uma variável por vez</div><h2>Até onde vai cada motor?</h2></div>
+  <select id="s1Series" aria-label="Variável dos ensaios"></select>
+ </div>
+ <p class="small" id="s1Axis"></p>
+ <div class="trialstrip" id="s1Strip"></div>
+ <div class="status-key"><span>✓ Dentro da meta</span><span>△ Fora da meta</span><span>× Interrompido</span><span id="clearanceLabel" hidden>— Fora do curso</span></div>
+ <div id="s1Read" aria-live="polite"></div>
+ <details><summary>O que conta como aprovação?</summary>
+  <p>Um pouso concluído após o comando, velocidade final de cruzeiro entre 88% e 112% da pedida e parada abaixo de 0,15 m/s por pelo menos 0,5 s. Entre 6 e 12 s, erro máximo de altura abaixo de 20 cm, erro de mira abaixo de 10°, desvio lateral abaixo de 25 cm e fluxo óptico disponível.</p>
+  <p>Durante o voo inteiro, inclinação abaixo de 22°, distância das partes rígidas ao piso acima de 3 mm, compressão abaixo de 16 mm e velocidade de toque abaixo de 0,35 m/s. A faixa colorida cobre só os pontos testados. As metas servem para comparar projetos.</p>
+ </details>
+</div>
+<div class="card study">
+ <div class="eyebrow">Variações combinadas &nbsp; / &nbsp; semente <span id="s1Seed"></span></div>
+ <h2>Quantas missões passaram?</h2>
+ <div id="s1Variation"></div>
+ <p class="small">Mesmos sorteios para os dois motores. Variam vento, equilíbrio, atrito, ruído, atraso, torque, tensão e aerodinâmica. A fração de acertos descreve esses casos simulados. A confiabilidade em voo ainda precisa ser medida.</p>
+</div>
+<div class="card study">
+ <div class="eyebrow">Validação independente &nbsp; / &nbsp; semente <span id="holdoutSeed"></span></div>
+ <h2>O ajuste se sustenta em outros voos?</h2>
+ <p class="small">Repetimos a missão com 1.024 novas combinações por motor, mantendo os ajustes fixos. Cada combinação passou pelos dois controladores.</p>
+ <div id="holdoutReport"></div>
+ <div id="holdoutReplay"></div>
+</div>
+<div class="study-history">Arquivo &nbsp; / &nbsp; Estudos com a geometria anterior</div>
