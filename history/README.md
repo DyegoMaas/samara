@@ -15,6 +15,6 @@ Esta pasta preserva as etapas de ajuste e as versões intermediárias do Sâmara
 
 O [arquivo de fontes](fontes.zip) guarda a primeira página em `inicio/samara.html`, os estudos de geometria e controle, os gráficos e os estados intermediários da interface. Os nomes das pastas preservam as etapas de trabalho. Os scripts podem depender de estados intermediários do motor. Para reproduzir a campanha atual, siga o [roteiro do Sâmara 02](../docs/samara-02.md#reprodução-da-campanha-do-sâmara-02).
 
-A [captura da queda](../docs/imagens/queda.png) mostra a primeira versão do simulador.
+A [captura da queda](../docs/imagens/queda.png) mostra uma [versão anterior](../anterior.html) do simulador.
 
 Extraia cada rodada em uma pasta separada. Há arquivos com o mesmo nome e colunas diferentes. Por exemplo, as tabelas de `anterior.zip` têm o mesmo número de registros da campanha atual, mas ainda não incluem o parâmetro `pitchDown`.
