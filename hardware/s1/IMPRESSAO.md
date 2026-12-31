@@ -29,7 +29,7 @@ de aquecimento, deslocamento ou extrusão.
 | 05 | Berços Q3, Q4 e Q5 para montagem da asa | Não |
 
 Veja códigos, quantidades, posições e dimensões em `mesas/layout.csv`.
-Os STL são uma alternativa às mesas. Use a quantidade de `STL/mesa.csv`.
+Os STL são uma alternativa às mesas. Use a quantidade de `impressao/mesa.csv`.
 As peças Q são ferramentas. As quatro mesas de voo somam 36 peças.
 
 O cálculo usa PETG Ø1,75 mm com densidade de 1,27 g/cm³, bico de 0,4 mm, camada
