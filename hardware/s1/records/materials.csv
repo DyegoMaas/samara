@@ -12,13 +12,13 @@ Asa,A11,1,"Aço Ø1,2 mm · 14 mm após rebater","Cabeça Ø2,4 mm em cada lado.
 Asa,B02,2,6700 ZZ · 10 × 15 × 4 mm,Medir folga e capacidade axial do fabricante
 Passo,C03,1,Cruzeta do MG90S · raio de 12 mm,Conferir estriado e parafuso central
 Passo,C04,1,"Biela de aço Ø1,5 mm · 38 entre centros",Duas dobras com retenção nas duas pontas
-Tração,D01,1,Tubo de carbono Ø10 × 9 · 284 mm no RS e 303 mm no MT,Inclui 20 mm de sobra. Cortar rente a P1 depois do equilíbrio
+Tração,D01,1,Tubo de carbono Ø10 × 9 · 283 mm no RS e 302 mm no MT,Inclui 20 mm de sobra. Cortar rente a P1 depois do equilíbrio
 Tração,D02,1,Porca M5 compatível com a rosca de M1,Verificar o engate com o cubo da S1-H1
 Tração,D03,1,M2 × 18 + porca travante,Furar D01 só depois do equilíbrio a seco
 Tração,D04,4,M3 × 5 cabeça abaulada,Confirmar profundidade sem tocar cobre
 Tração,C02,4,M2 × 18 + porca travante,Dois no braço e um em cada lança
 Tração,H1,1,Hélice S1-H1 em PA12 · SLS ou MJF,Encomendar a um serviço de impressão. Nunca em PETG. Sem ensaio de rotação
-Lanças,A01 D01 T01 T10,2,Tubo de carbono Ø10 × 9 · 1 de 1 m e 1 de 500 mm,"Longarina 500, braço 284 ou 303, lanças 135 e 141 mm. Reserve a perda de corte"
+Lanças,A01 D01 T01 T10,2,Tubo de carbono Ø10 × 9 · 1 de 1 m e 1 de 500 mm,"Longarina 500, braço 283 ou 302, lanças 135 e 141 mm. Reserve a perda de corte"
 Lanças,T01,1,Lança da bateria · Ø10 × 9 × 135 mm,Furo de T09 só depois de equilibrar
 Lanças,T10,1,Lança da eletrônica · Ø10 × 9 × 141 mm,Furos comuns aos dois motores
 Lanças,T09,2,M2 × 18 + porca travante,"Um no berço e um na bandeja, na horizontal, de lado a lado"

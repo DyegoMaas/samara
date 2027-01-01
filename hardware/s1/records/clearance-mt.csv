@@ -1,5 +1,5 @@
 test,positions,gap_mm,a,b,position_deg,contact
-H1,180,4.8426,H1_01,RPM_01,234,False
+H1,180,4.4798,H1_01,RPM_01,114,False
 wing,19,7.546,W1_01,C04_01,9,False
 horn,19,0.7,W10_01,C1_01,-2,False
 spar,19,1.0236,A08_01,C1_01,-9,False
@@ -12,7 +12,7 @@ roll,37,2.75,G3_01,S2_01,-18,False
 camera-yaw,1079,5.6863,CAM_01,BT2_01,-18/-40,False
 pitch,165,2.75,G4_01,S3_01,-82,False
 pitch-horn,165,8.15,G07_01,G3_01,-82,False
-bell,30,1.35,M1R_01,RPM_01,60,False
+bell,30,1.35,M1R_01,RPM_01,30,False
 pinion,360,0.9,J2_01,J06_01,0,False
 motor-screws,360,0.9,J2_01,J06_02,0,False
 gears,100,0.138,J1_01,J2_01,7.6,False

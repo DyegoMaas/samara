@@ -6,7 +6,7 @@ A primeira parte descreve a **S1-H1**, hélice própria do S1. A segunda preserv
 
 > Tudo nesta seção é cálculo. Nenhuma S1-H1 foi impressa, pesada ou girada.
 
-A S1-H1 tem três pás, diâmetro de 127 mm, cubo de 12,7 × 6,86 mm e furo de 5,05 mm. A massa calculada das pás e do cubo é de 3,71 g, com inércia de 2,66 × 10⁻⁶ kg·m². O sólido do CAD dá 3,91 g, valor que entra nas massas do S1. A forma, as polares e as tabelas foram geradas neste repositório, sob a licença MIT.
+A S1-H1 tem três pás, diâmetro de 127 mm, cubo de 12,7 × 6,86 mm e furo de 5,05 mm. A massa calculada das pás e do cubo é de 3,94 g, com inércia de 2,94 × 10⁻⁶ kg·m². O sólido do CAD dá 4,14 g, valor que entra nas massas do S1. A forma, as polares e as tabelas foram geradas neste repositório, sob a licença MIT.
 
 ### Como foi projetada
 
@@ -18,43 +18,43 @@ A S1-H1 tem três pás, diâmetro de 127 mm, cubo de 12,7 × 6,86 mm e furo de 5
 
 ### Pontos de projeto e previsão
 
-A hélice trabalha na ponta de um braço que gira, portanto recebe cerca de 11 m/s de ar de frente mesmo no pairado.
+A hélice trabalha na ponta de um braço que gira, portanto recebe cerca de 12,5 m/s de ar de frente mesmo no pairado, e perto de 14 m/s quando a asa acelera.
 
 | Condição | Meta | Previsão |
 |---|---:|---:|
-| Pairado, avanço de 11 m/s | 1,30 N | 1,30 N a 10.560 rpm |
-| Partida, parada no ar, 14.500 rpm | ≥ 3,2 N | 4,10 N |
-| Subida, avanço de 12,5 m/s, 14.500 rpm | ≥ 2,3 N | 3,02 N |
+| Pairado, avanço de 12,5 m/s | 1,25 N | 1,25 N a 9.920 rpm |
+| Partida, parada no ar, 14.500 rpm | ≥ 3,2 N | 4,63 N |
+| Subida, avanço de 14 m/s, 14.500 rpm | ≥ 2,3 N | 3,70 N |
 
-No ponto de pairado, a previsão é de 35,3 W elétricos e eficiência propulsiva de 0,572. A potência inclui um modelo simples do motor de 2.300 KV e 94% de rendimento no ESC. Os resultados estão em [`records/h1.json`](../hardware/s1/records/h1.json).
+No ponto de pairado, a previsão é de 35,0 W elétricos e eficiência propulsiva de 0,636. A potência inclui um modelo simples do motor de 2.300 KV e 94% de rendimento no ESC. Os resultados estão em [`records/h1.json`](../hardware/s1/records/h1.json).
 
 ### Quanto confiar
 
-Para testar o método, aplicamos a mesma BEMT à geometria de uma hélice comercial de três pás, 5 × 4, e comparamos com a previsão publicada pelo fabricante. A 10.000 rpm e J = 0,5, nosso cálculo ficou **15% abaixo no empuxo e 13% abaixo na potência**. A comparação é entre dois cálculos, sem medição. Os dados do fabricante não acompanham os arquivos atuais.
+Para testar o método, aplicamos a mesma BEMT à geometria de uma hélice comercial de três pás, 5 × 4, e comparamos com a previsão publicada pelo fabricante. A 10.000 rpm e J = 0,5, nosso cálculo ficou **7% abaixo no empuxo e 5% abaixo na potência**. A comparação é entre dois cálculos, sem medição. Os dados do fabricante não acompanham os arquivos atuais.
 
-| Mesmo cálculo, 1,30 N a 11 m/s | Hélice comercial | S1-H1 |
+| Mesmo cálculo, 1,25 N a 12,5 m/s | Hélice comercial | S1-H1 |
 |---|---:|---:|
-| Potência elétrica | 36,0 W | 35,3 W |
-| Eficiência propulsiva | 0,562 | 0,572 |
-| Inércia | 3,28 × 10⁻⁶ kg·m² | 2,66 × 10⁻⁶ kg·m² |
-| Tensão alternada máxima, em PA12 | 20,3 MPa | 5,7 MPa |
-| Tensão de pico na partida, em PA12 | 50,0 MPa | 17,1 MPa |
+| Potência elétrica | 36,5 W | 35,0 W |
+| Eficiência propulsiva | 0,604 | 0,636 |
+| Inércia | 3,28 × 10⁻⁶ kg·m² | 2,94 × 10⁻⁶ kg·m² |
+| Tensão alternada máxima, em PA12 | 20,4 MPa | 4,8 MPa |
+| Tensão de pico na partida, em PA12 | 53,4 MPa | 15,7 MPa |
 
-A partida é o ponto menos confiável. Com a aeronave parada, a raiz trabalha a até 28° de ângulo de ataque, em estol, e a confiança declarada pelo NeuralFoil cai a cerca de 0,6 nesse trecho. No pairado, ela fica em 0,95 ou mais e, na subida, em 0,89 ou mais.
+A partida é o ponto menos confiável. Com a aeronave parada, a raiz trabalha a até 28° de ângulo de ataque, em estol, e a confiança declarada pelo NeuralFoil cai a 0,36 nesse trecho. No pairado, ela fica em 0,98 ou mais e, na subida, em 0,87 ou mais.
 
-A diferença de potência, de 2%, é menor que o erro do modelo. Os ganhos que se sustentam são a licença própria, a inércia menor e a tensão alternada abaixo de um terço para o mesmo material. A hélice comercial é feita de outro plástico, mais resistente.
+A diferença de potência, de 4%, é menor que o erro do modelo. Os ganhos que se sustentam são a licença própria, a inércia menor e a tensão alternada abaixo de um quarto para o mesmo material. A hélice comercial é feita de outro plástico, mais resistente.
 
 ### Material e tensões
 
 O material previsto é PA12 por sinterização a laser (SLS) ou MJF, com densidade de 1.010 kg/m³ e módulo de 1,7 GPa. A pá tem 0,8 mm de espessura perto da ponta. A impressão por filamento em PETG está descartada.
 
-Como o eixo da hélice gira junto com a aeronave, cada pá recebe uma carga giroscópica que se inverte a cada volta. Ela define a vida em fadiga. A triagem usa 9 MPa como limite de resistência à fadiga. A tensão alternada equivalente, já corrigida pela tração média da rotação (Goodman, com 48 MPa de resistência), fica em 6,1 MPa no pairado, abaixo dos 72% pedidos. No extremo das missões, com a hélice a 13.300 rpm e a aeronave a 53 rad/s, ela chega aos 9 MPa, sem reserva. A busca também limita o pico a 19 MPa e a rotação de pairado a 11.500 rpm. O valor de 9 MPa é uma **hipótese de triagem**: porosidade, umidade, temperatura, orientação e acabamento mudam a resistência do PA12. O cálculo trata a pá como viga e não cobre concentração de tensão na raiz, vibração, torção ou impacto.
+Como o eixo da hélice gira junto com a aeronave, cada pá recebe uma carga giroscópica que se inverte a cada volta. Ela define a vida em fadiga. A triagem usa 9 MPa como limite de resistência à fadiga. A tensão alternada equivalente, já corrigida pela tração média da rotação (Goodman, com 48 MPa de resistência), fica em 5,0 MPa no pairado, abaixo dos 72% pedidos. A busca exige também no máximo 9 MPa com a hélice a 14.000 rpm e a aeronave a 56 rad/s, e a forma escolhida fica em 8,98 MPa nesse ponto, sem reserva. Os voos completos da campanha chegam no máximo a 13.040 rpm e 55,98 rad/s, o que daria 8,2 MPa. O pico na partida é limitado a 19 MPa. A rotação de pairado fica entre 9.500 e 11.500 rpm: uma pá mais lenta gastaria menos, mas voaria perto do avanço J de 0,9, sem margem para reduzir o empuxo. O valor de 9 MPa é uma **hipótese de triagem**: porosidade, umidade, temperatura, orientação e acabamento mudam a resistência do PA12. O cálculo trata a pá como viga e não cobre concentração de tensão na raiz, vibração, torção ou impacto.
 
 ### Antes de usar
 
 1. Peça as peças e corpos de prova do mesmo lote. Confira diâmetro, furo, massa e defeitos nas raízes e bordas.
 2. Faça o balanceamento estático.
-3. Gire a hélice sozinha, atrás de contenção e com comando remoto, em degraus até acima da maior rotação prevista. Nas missões simuladas, o pico é de cerca de 13.200 rpm e o teto do modelo é de 15.100 rpm.
+3. Gire a hélice sozinha, atrás de contenção e com comando remoto, em degraus até acima da maior rotação prevista. Nas missões simuladas, o pico é de 13.040 rpm e o teto do modelo é de 15.100 rpm.
 4. Meça empuxo, torque e rotação, parada e com vento de frente. Substitua a tabela do simulador pelos valores medidos.
 5. Ensaie a fadiga com a carga giroscópica alternada. Uma prova curta de rotação não demonstra vida útil.
 

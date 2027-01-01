@@ -83,9 +83,9 @@ python lab/package.py --sync-drawings
 
 O último comando sincroniza as folhas e os circuitos, monta `$S1_BOARD/site/` e gera os pacotes com manifesto SHA-256. Use somente o diretório de distribuição para servir a página. O pacote completo inclui STEP dos dois motores, mesas 3MF, STL, PDF, KiCad, CSV, código e páginas offline. A opção `--output` muda o destino. Sem `--sync-drawings`, o pacote reutiliza o PDF e os projetos elétricos já guardados no repositório.
 
-`h1.py` refaz `records/h1.json` e `lab/h1.h` a partir da forma guardada em `records/h1-design.json`. As polares também já estão em `records/polars.npz`. Para projetar outra hélice, execute antes `python foil.py`, se mudar o perfil, e `python design_prop.py`. A busca usa oito processos e semente fixa, e substitui `h1-design.json`. Uma hélice nova muda massa, inércia e empuxo, portanto exige repetir a sequência inteira.
+`h1.py` refaz `records/h1.json` e `lab/h1.h` a partir da forma guardada em `records/h1-design.json`. As polares também já estão em `records/polars.npz`. Para projetar outra hélice, execute antes `python foil.py`, se mudar o perfil, e `python design_prop.py`. A busca usa todos os núcleos e semente fixa, e substitui `h1-design.json`. Uma hélice nova muda massa, inércia e empuxo, portanto exige repetir a sequência inteira.
 
-O CAD fixa a asa 9° para cima (`CONE`) e o braço do motor 4° para baixo (`DROOP`) em `kit.py`. Com esses ângulos, a sustentação e as cargas da rotação se equilibram no pairado com o eixo quase vertical. No voo simulado de 60 s, a inclinação máxima fica em 1,8° no RS e 1,6° no MT. Mudar a massa ou a hélice pede reavaliar os dois ângulos.
+O CAD fixa a asa 9° para cima (`CONE`) e o braço do motor 4° para baixo (`DROOP`) em `kit.py`. Com esses ângulos, a sustentação e as cargas da rotação se equilibram no pairado com o eixo quase vertical. No voo simulado de 60 s, a inclinação máxima fica em 1,9° no RS e 1,7° no MT. Mudar a massa ou a hélice pede reavaliar os dois ângulos.
 
 ## Pesos medidos e ajuste antes da furação
 
@@ -99,7 +99,7 @@ A faixa aceita é de ±20 mm para o motor, em torno da posição nominal no bra�
 
 Na balança, abra **Gabarito A4 com as marcas desta montagem**. A página mostra o braço D01, em duas tiras, e a lança T01. **Imprimir A4** abre a impressão do navegador. **Salvar SVG** guarda o desenho vetorial em milímetros e as seis massas usadas. As marcas desaparecem se as medidas extrapolarem o curso. Use tamanho real, paisagem, sem cabeçalhos ou margens. Meça a régua de 100 mm.
 
-- O braço D01 é medido a partir da ponta do núcleo, em X = −9 mm antes da inclinação de 4°. Os dois C02 ficam a 7 e 22 mm. D03 fica a 250,96 mm no RS e 270,45 mm no MT com as massas de referência.
+- O braço D01 é medido a partir da ponta do núcleo, em X = −9 mm antes da inclinação de 4°. Os dois C02 ficam a 7 e 22 mm. D03 fica a 249,90 mm no RS e 269,24 mm no MT com as massas de referência.
 - Cole uma bucha de madeira de Ø8,9 × 8 mm dentro do tubo em cada posição de parafuso antes de furar. Ela impede que o aperto esmague a parede de 0,5 mm.
 - D01 sai do corte com 20 mm de sobra. Corte 13 mm além de D03, depois de fixar o parafuso.
 - A lança T01 começa a 11 mm do eixo de guinada. T09 fica 22 mm antes do centro da bateria e atravessa o tubo na horizontal, de lado a lado.
@@ -111,6 +111,6 @@ O caso nominal começa no chão, avança a 1,5 m/s, recebe uma rajada de 1 m/s d
 
 A campanha de 2.358 casos inclui 1.024 sorteios por motor na semente 391617. A validação repete os dois controles com esses sorteios e outros 1.024 por motor, semente 105809. Os parâmetros são pareados. As 8.192 linhas de `records/qualification.csv` se sobrepõem à campanha. O controlador conhece apenas os valores nominais do projeto. Os desvios sorteados afetam a aeronave, e o piloto só os percebe pelos sensores. Os dois motores cumpriram todas as metas nos 1.024 sorteios das duas amostras. A semente de validação já tinha sido usada antes da última revisão da hélice e das fixações. Os ganhos ficaram congelados desde então, sem ajuste sobre ela.
 
-Os 430 pontos de `bench.csv` variam o peso da asa, a massa de BT1, a rotação do N20, o torque do passo, a tensão e o atraso com ou sem previsão correta. As 69 posições fora do curso estão marcadas como `excluded`, sem voo. Em `time_steps.csv`, as 300 linhas incluem os mesmos 100 casos de atraso em três passos. Sem compensação adicional, os dois motores passam até 14 ms nos três passos. Com o atraso informado, passam até 18 ms nos três. Aos 19 e 20 ms, o resultado muda conforme o passo. O simulador do navegador mantém 1 ms para permitir interação.
+Os 430 pontos de `bench.csv` variam o peso da asa, a massa de BT1, a rotação do N20, o torque do passo, a tensão e o atraso com ou sem previsão correta. As 69 posições fora do curso estão marcadas como `excluded`, sem voo. Em `time_steps.csv`, as 300 linhas incluem os mesmos 100 casos de atraso em três passos. Sem compensação adicional, os dois motores passam até 14 ms nos três passos. Com o atraso informado, passam até 18 ms nos três. Aos 19 ms, o RS falha nos três passos e o MT falha nos dois menores. O simulador do navegador mantém 1 ms para permitir interação.
 
 Uma coluna vazia ou indicador negativo pode significar que uma etapa não ocorreu, por exemplo uma parada não observada. Confira `status`, `end` e as janelas da missão antes de comparar métricas. P95 considera apenas missões concluídas. Mostre as interrupções em separado.

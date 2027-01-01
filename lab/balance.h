@@ -4,7 +4,7 @@
 namespace S1 {
 // Rebalance the six weighed groups in kg. Zero retains the unrounded nominal mass.
 struct Balance {
- double mass=0,firstZ=0,dx=0,station=0,dy=0,dz=0; // dx moves the motor end of the arm
+ double mass=0,firstZ=0,dx=0,station=0,dy=0,dz=0; // dx and dz slide the motor end along the drooped arm
  double battery=0,motor=0,wing=0,shaft=0;
  Vec diagonal,products;
  bool fits=true;
@@ -29,16 +29,17 @@ inline Balance weigh(const Params& p) {
  const double pack=groups[3].mass+groups[7].mass+b.battery;
  const double sliding=groups[0].mass+groups[1].mass+groups[6].mass+b.motor;
  b.dx=-first.x/sliding;
+ b.dz=b.dx*d.motorZ/d.motorX;
  b.dy=-first.y/pack;
  b.station=b.dy;
- b.firstZ=first.z;
+ b.firstZ=first.z+sliding*b.dz;
  const double slot=d.packStation+b.station;
  b.fits=mag(b.dx)<=.020&&slot>=.086&&slot<=.116;
  for(int i=0;i<8;i++){
   const auto& w=groups[i];
   Vec move;
   if(i==3||i==7)move.y=b.dy;
-  if(i==0||i==1||i==6)move.x=b.dx;
+  if(i==0||i==1||i==6){move.x=b.dx;move.z=b.dz;}
   const double ratio=change[i]/w.mass;
   const Vec base=w.center+Z*d.upper,now=base+move;
   b.diagonal+=w.diagonal*ratio+moments(now)*(w.mass+change[i])-moments(base)*w.mass;

@@ -36,14 +36,14 @@ O S1 foi calculado com dois motores. Os ganhos do controle foram congelados ante
 
 | Cálculo do S1 | RS2205S | MT2204 |
 |---|---:|---:|
-| Massa total estimada | 435,58 g | 432,23 g |
-| Saída do chão | 1,95 s | 1,92 s |
-| Rotação da asa em voo estacionário² | 450 rpm | 443 rpm |
-| Consumo da bateria principal em voo estacionário² | 39,2 W | 39,3 W |
-| Pico de aceleração horizontal¹ | 2,13 m/s² | 2,18 m/s² |
-| Pico de frenagem¹ | 2,17 m/s² | 2,28 m/s² |
-| Distância de parada | 0,78 m | 0,74 m |
-| Erro máximo de mira na manobra | 1,55° | 1,51° |
+| Massa total estimada | 435,77 g | 432,42 g |
+| Saída do chão | 1,94 s | 1,90 s |
+| Rotação da asa em voo estacionário² | 448 rpm | 442 rpm |
+| Consumo da bateria principal em voo estacionário² | 38,1 W | 38,6 W |
+| Pico de aceleração horizontal¹ | 2,11 m/s² | 2,17 m/s² |
+| Pico de frenagem¹ | 2,20 m/s² | 2,26 m/s² |
+| Distância de parada | 0,74 m | 0,74 m |
+| Erro máximo de mira na manobra | 1,48° | 1,47° |
 | Missões completas na validação | 1.024 de 1.024 | 1.024 de 1.024 |
 | Missões dentro de todas as metas | 1.024 de 1.024 | 1.024 de 1.024 |
 
@@ -59,10 +59,10 @@ Esta versão tem hélice própria e uma estrutura com metade da massa, pela esti
 | | S1 anterior | S1 atual |
 |---|---:|---:|
 | Estrutura³ | 338,8 g | 165,6 g (−51%) |
-| Massa total | 607,2 g | 435,6 g (−28%) |
-| Consumo da bateria principal em voo estacionário | 71,9 W | 39,2 W (−46%) |
-| Tempo projetado até a reserva | 4,8 min | 8,8 min |
-| Distância de parada | 1,10 m | 0,78 m |
+| Massa total | 607,2 g | 435,8 g (−28%) |
+| Consumo da bateria principal em voo estacionário | 71,9 W | 38,1 W (−47%) |
+| Tempo projetado até a reserva | 4,8 min | 9,1 min |
+| Distância de parada | 1,10 m | 0,74 m |
 | Missões dentro de todas as metas | 1.011 de 1.024 | 1.024 de 1.024 |
 
 ³ Estrutura é tudo o que sustenta, prende ou articula: peças impressas, tubos, filme, rolamentos, eixos, engrenagens, colares, fixadores e cola. Ficam fora motores, hélice, servos, eletrônica, baterias e fiação.
@@ -72,7 +72,7 @@ Esta versão tem hélice própria e uma estrutura com metade da massa, pela esti
 - **Hélice S1-H1**, sem dados nem geometria de fabricantes.
 - **Ganhos do controle refeitos** para a nova massa.
 
-A redução do consumo vem sobretudo da massa menor. Pelo mesmo cálculo, a S1-H1 e uma hélice comercial de tamanho equivalente diferem em cerca de 2% de potência, dentro do erro do modelo. Dos 173,2 g cortados da estrutura, cerca de 38 g vêm de itens pequenos com massa estimada, como parafusos, rolamentos, colares e cola. Só a pesagem das peças reais confirma o total.
+A redução do consumo vem sobretudo da massa menor. Pelo mesmo cálculo, a S1-H1 e uma hélice comercial de tamanho equivalente diferem em cerca de 4% de potência, dentro do erro do modelo. Dos 173,2 g cortados da estrutura, cerca de 38 g vêm de itens pequenos com massa estimada, como parafusos, rolamentos, colares e cola. Só a pesagem das peças reais confirma o total.
 
 ## Como abrir
 

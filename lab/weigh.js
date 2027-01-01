@@ -17,7 +17,7 @@ function getScale(measure,hardware,query){
  return {...measure(hardware,quantities),changes,query:values.join('-')}
 }
 // Rebalancing slides the motor mount along the drooped arm and the 3S cradle along its boom.
-const motorEnd=new Set(['P1','RPM','M1','M1R','H1','D02','D03','D04','F01'])
+const motorEnd=new Set(['P1','D06','RPM','M1','M1R','H1','D02','D03','D04','F01'])
 function scaleMotion(part,layout,values){
  if(!layout?.fits)return [0,0,0]
  if(part.group==='Energia')return [0,layout.dy,0]

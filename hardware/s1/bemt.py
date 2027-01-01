@@ -3,6 +3,7 @@
 import numpy as np
 
 NU, RHO = 1.48e-5, 1.2
+SWIRL_STEPS = 3
 
 
 def solve(geometry, polars, rpm, speed, blades=3, rho=RHO, steps=34):
@@ -21,13 +22,13 @@ def solve(geometry, polars, rpm, speed, blades=3, rho=RHO, steps=34):
         loss = np.maximum(loss, 1e-3)
         # Resultant speed from the tangential balance, without swirl singularities.
         alpha = twist-np.degrees(phi)
-        w = np.maximum(omega*r*c+v*s, .05*omega*r)
-        for _ in range(2):
+        w = omega*r/np.maximum(c, .1)
+        for _ in range(SWIRL_STEPS):
             cl, cd = polars(ratio, w*chord/NU, alpha)
             ct = cl*s+cd*c
             swirl = blades*chord*w*w*ct/(8*np.pi*r*np.maximum(loss*w*side, 1e-6))
             swirl = np.minimum(swirl, .5*omega*r)
-            w = np.maximum((omega*r-swirl)*c+(v+0)*s, .05*omega*r)
+            w = (omega*r-swirl)/np.maximum(c, .1)
         cn = cl*c-cd*s
         axial = w*s
         induced = axial-v

@@ -218,6 +218,7 @@ function checkScale(id,centigrams,expected){
  assert.ok(Math.abs(parked.mass-scale.mass)<1e-9)
  const {values}=JSON.parse(fs.readFileSync('../hardware/s1/records/dimensions'+(id==='rs'?'':'-mt')+'.json'))
  assert.ok(Math.abs(parked.axles[0]-values.motorX-scale.dx)<1e-9)
+ assert.ok(Math.abs(scale.dz-scale.dx*values.motorZ/values.motorX)<1e-9&&scale.dz!==0)
  assert.ok(Math.abs(parked.battery-.061)<1e-9)
  assert.ok(Math.abs(parked.wingMass-.0315)<1e-9)
  engine.advance(20001)
@@ -230,7 +231,7 @@ function checkScale(id,centigrams,expected){
  assert.equal(engine.read().end,11)
 }
 for(const id of ['rs','mt'])checkAircraft(id)
-checkScale('rs','2900-370-3150-6100-2000-1400',{holdSpin:456.267893,liftOff:1.962,dist:.76088566})
-checkScale('mt','2520-370-3150-6100-2000-1400',{holdSpin:441.528776,liftOff:1.923,dist:.726816191})
+checkScale('rs','2900-370-3150-6100-2000-1400',{holdSpin:450.634302,liftOff:1.942,dist:.734991755})
+checkScale('mt','2520-370-3150-6100-2000-1400',{holdSpin:436.411257,liftOff:1.918,dist:.730886498})
 console.log({calibratedMissions:2,oversized:2})
 console.log({s1Missions:Object.keys(plans).length*2,readings,reserveLandings:2})

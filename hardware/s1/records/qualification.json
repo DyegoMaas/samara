@@ -7,22 +7,22 @@
       "models": {
         "rs": {
           "baseline": {
-            "passed": 1018,
+            "passed": 1016,
             "completed": 1024,
             "codes": {
               "0": 1024
             },
             "missed": {
-              "drift": 6
+              "drift": 8
             },
             "p95": {
-              "moveCross": 0.170206467,
-              "moveDz": 0.0378699988,
-              "moveMax": 2.43069093,
-              "maxImpact": 0.029733779,
-              "maxCompression": 0.0120132143,
-              "worstLean": 10.8702111,
-              "dist": 1.23285808
+              "moveCross": 0.173082716,
+              "moveDz": 0.0377510789,
+              "moveMax": 2.41472572,
+              "maxImpact": 0.0295808457,
+              "maxCompression": 0.0119678435,
+              "worstLean": 11.0206404,
+              "dist": 1.21673032
             }
           },
           "selected": {
@@ -33,35 +33,34 @@
             },
             "missed": {},
             "p95": {
-              "moveCross": 0.0982654822,
-              "moveDz": 0.0522683682,
-              "moveMax": 2.44790931,
-              "maxImpact": 0.138886783,
-              "maxCompression": 0.0130402736,
-              "worstLean": 16.4331177,
-              "dist": 0.805564648
+              "moveCross": 0.0971165466,
+              "moveDz": 0.0519988576,
+              "moveMax": 2.46687621,
+              "maxImpact": 0.138313683,
+              "maxCompression": 0.0129220718,
+              "worstLean": 16.4676957,
+              "dist": 0.800201896
             }
           }
         },
         "mt": {
           "baseline": {
-            "passed": 1005,
-            "completed": 1023,
+            "passed": 1002,
+            "completed": 1024,
             "codes": {
-              "0": 1023,
-              "1": 1
+              "0": 1024
             },
             "missed": {
-              "drift": 18
+              "drift": 22
             },
             "p95": {
-              "moveCross": 0.198466986,
-              "moveDz": 0.0447943966,
-              "moveMax": 2.33119153,
-              "maxImpact": 0.0939830415,
-              "maxCompression": 0.012841055,
-              "worstLean": 10.8631075,
-              "dist": 1.18751062
+              "moveCross": 0.198195074,
+              "moveDz": 0.0443899102,
+              "moveMax": 2.32044043,
+              "maxImpact": 0.0960531135,
+              "maxCompression": 0.0125220736,
+              "worstLean": 10.9134978,
+              "dist": 1.18088747
             }
           },
           "selected": {
@@ -72,13 +71,13 @@
             },
             "missed": {},
             "p95": {
-              "moveCross": 0.0897592691,
-              "moveDz": 0.0560639148,
-              "moveMax": 2.31135268,
-              "maxImpact": 0.145619364,
-              "maxCompression": 0.0132512149,
-              "worstLean": 16.2008633,
-              "dist": 0.78351856
+              "moveCross": 0.0903639317,
+              "moveDz": 0.0558944612,
+              "moveMax": 2.35346001,
+              "maxImpact": 0.144354514,
+              "maxCompression": 0.0133866142,
+              "worstLean": 16.2705142,
+              "dist": 0.777866291
             }
           }
         }
@@ -89,23 +88,24 @@
       "models": {
         "rs": {
           "baseline": {
-            "passed": 1009,
-            "completed": 1022,
+            "passed": 1011,
+            "completed": 1023,
             "codes": {
-              "0": 1022,
-              "1": 2
+              "0": 1023,
+              "1": 1
             },
             "missed": {
-              "drift": 13
+              "drift": 11,
+              "clearance": 1
             },
             "p95": {
-              "moveCross": 0.173516331,
-              "moveDz": 0.0373354754,
-              "moveMax": 2.43590975,
-              "maxImpact": 0.0298083735,
-              "maxCompression": 0.0119548548,
-              "worstLean": 10.9797615,
-              "dist": 1.23107604
+              "moveCross": 0.179334222,
+              "moveDz": 0.0378323838,
+              "moveMax": 2.41976644,
+              "maxImpact": 0.0297486922,
+              "maxCompression": 0.0119493238,
+              "worstLean": 11.1225333,
+              "dist": 1.22603307
             }
           },
           "selected": {
@@ -116,34 +116,34 @@
             },
             "missed": {},
             "p95": {
-              "moveCross": 0.100083817,
-              "moveDz": 0.0537610368,
-              "moveMax": 2.56973832,
-              "maxImpact": 0.139383604,
-              "maxCompression": 0.0129430466,
-              "worstLean": 16.4587562,
-              "dist": 0.803457596
+              "moveCross": 0.0995907861,
+              "moveDz": 0.0533558474,
+              "moveMax": 2.4703503,
+              "maxImpact": 0.138345697,
+              "maxCompression": 0.012993949,
+              "worstLean": 16.5114087,
+              "dist": 0.800118106
             }
           }
         },
         "mt": {
           "baseline": {
-            "passed": 999,
+            "passed": 998,
             "completed": 1024,
             "codes": {
               "0": 1024
             },
             "missed": {
-              "drift": 25
+              "drift": 26
             },
             "p95": {
-              "moveCross": 0.202559496,
-              "moveDz": 0.0448769308,
-              "moveMax": 2.33422834,
-              "maxImpact": 0.093822008,
-              "maxCompression": 0.0129324491,
-              "worstLean": 10.9599488,
-              "dist": 1.18963887
+              "moveCross": 0.205349494,
+              "moveDz": 0.0451865318,
+              "moveMax": 2.34730883,
+              "maxImpact": 0.0945393101,
+              "maxCompression": 0.0126620185,
+              "worstLean": 11.0522218,
+              "dist": 1.1808252
             }
           },
           "selected": {
@@ -154,13 +154,13 @@
             },
             "missed": {},
             "p95": {
-              "moveCross": 0.0899951361,
-              "moveDz": 0.0564582146,
-              "moveMax": 2.36779581,
-              "maxImpact": 0.146208303,
-              "maxCompression": 0.0135427288,
-              "worstLean": 16.2510583,
-              "dist": 0.782541779
+              "moveCross": 0.0889738159,
+              "moveDz": 0.0559943974,
+              "moveMax": 2.34594035,
+              "maxImpact": 0.145106579,
+              "maxCompression": 0.0133998367,
+              "worstLean": 16.2766753,
+              "dist": 0.777773886
             }
           }
         }

@@ -10,8 +10,8 @@ BLADES, RADIUS, HUB = 3, 63.5, 6.35
 DENSITY, MODULUS = 1010., 1.7e9
 ENDURANCE, STRENGTH = 9.0, 48.0
 KNOTS = np.array([8, 14, 24, 38, 52, 61.])
-# Airframe spin in rad/s: steady hover, and the envelope of the simulated missions.
-SPIN, SPIN_MAX = 48., 53.
+# Airframe spin in rad/s: steady hover, and a bound over every completed flight.
+SPIN, SPIN_MAX = 48., 56.
 
 
 def section_properties(ratio):

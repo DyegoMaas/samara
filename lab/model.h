@@ -57,7 +57,7 @@ inline Geometry physicalGeometry(Params p,double skid){
  d.K=(dim.yawI+extra*sq(.018))*p.bearingScale;
  d.camI=dim.cameraI;d.rollI=dim.rollI;
  d.prop={.127,18000,(dim.propI+b.shaft)*p.propI,.9,{},{}};
- d.count=1;d.axle[0]=dim.motorX+b.dx;d.arm=-d.axle[0];d.axleZ=dim.motorZ;d.cone=dim.cone;d.rpmLimit=p.propCap;
+ d.count=1;d.axle[0]=dim.motorX+b.dx;d.arm=-d.axle[0];d.axleZ=dim.motorZ+b.dz;d.cone=dim.cone;d.rpmLimit=p.propCap;
  d.span=p.radius-dim.root;d.area=d.span*p.chord;d.disc=pi*sq(p.radius);
  d.bx=-dim.trayX;d.battery=dim.battery+b.battery;d.wingMass=dim.wing+b.wing;
  d.motorMass=dim.motor+b.motor;d.hubMass=p.rotor+b.mass-d.wingMass-d.battery-d.motorMass;

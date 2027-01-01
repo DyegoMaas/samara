@@ -23,22 +23,22 @@ A09,"Arruela axial 10,1 × 13 × 0,6",Asa,wing,0.0852,67.459,-0.0,10.684,volume 
 W10,Braço de passo 15 mm,Asa,wing,0.98,69.681,-0.0,16.199,fatiador
 A08,Retentor Ø2 × 13 · eixo da asa,Asa,wing,0.42,20.741,0.0,3.285,pino e retenção
 A08,Retentor Ø2 × 15 · eixo da asa,Asa,wing,0.42,70.126,0.0,11.107,pino e retenção
-P1,Suporte radial M3,Tração,rotor,3.84,-278.857,11.835,-18.239,fatiador
-RPM,QRE1113 em placa fina · leitura da campana,Tração,rotor,0.4,-279.942,-2.0,-2.718,estimativa
-D01,Braço de carbono Ø10 × 9 × 303,Tração,rotor,7.0026,-160.453,17.0,-11.22,volume × densidade
+P1,Suporte radial M3,Tração,rotor,3.84,-277.65,11.835,-18.154,fatiador
+RPM,QRE1113 em placa fina · leitura da campana,Tração,rotor,0.4,-278.735,-2.0,-2.633,estimativa
+D01,Braço de carbono Ø10 × 9 × 302,Tração,rotor,6.9746,-159.85,17.0,-11.178,volume × densidade
 D05,"Bucha de madeira do braço Ø8,9 × 8",Tração,rotor,0.2802,-15.961,17.0,-1.116,volume × densidade
 D05,"Bucha de madeira do braço Ø8,9 × 8",Tração,rotor,0.2802,-30.924,17.0,-2.162,volume × densidade
-D06,"Bucha de madeira sob P1 Ø8,9 × 8",Tração,rotor,0.2802,-278.769,17.0,-19.493,volume × densidade
-M1,EMAX MT2204 2300 KV · estator,Tração,rotor,15.0,-278.769,2.978,-19.493,parte de 25 g
-M1R,Campana e eixo M5,Tração,prop,10.0,-278.769,-5.372,-19.493,parte de 25 g
-H1,Hélice S1-H1 · Ø127 · PA12,Tração,prop,3.9133,-278.761,-16.834,-19.49,volume × densidade
-D02,Porca M5 do fabricante,Tração,prop,1.6,-278.769,-21.13,-19.493,estimativa
-D03,Parafuso do braço M2 × 18 + trava,Tração,rotor,0.75,-278.668,17.0,-20.937,estimativa
-D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-286.75,8.346,-20.051,estimativa
-D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-270.789,8.346,-18.935,estimativa
-D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-278.107,8.346,-28.97,estimativa
-D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-279.432,8.346,-10.017,estimativa
-F01,"Três fases, sinal e capa · trecho do braço",Aviônica,rotor,5.9,-171.531,25.8,-11.995,estimativa
+D06,"Bucha de madeira sob P1 Ø8,9 × 8",Tração,rotor,0.2802,-277.562,17.0,-19.409,volume × densidade
+M1,EMAX MT2204 2300 KV · estator,Tração,rotor,15.0,-277.562,2.978,-19.409,parte de 25 g
+M1R,Campana e eixo M5,Tração,prop,10.0,-277.562,-5.372,-19.409,parte de 25 g
+H1,Hélice S1-H1 · Ø127 · PA12,Tração,prop,4.1354,-277.551,-16.843,-19.406,volume × densidade
+D02,Porca M5 do fabricante,Tração,prop,1.6,-277.562,-21.13,-19.409,estimativa
+D03,Parafuso do braço M2 × 18 + trava,Tração,rotor,0.75,-277.461,17.0,-20.852,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-285.543,8.346,-19.967,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-269.582,8.346,-18.851,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-276.9,8.346,-28.886,estimativa
+D04,M3 × 5 cabeça abaulada · estator,Tração,rotor,0.5,-278.225,8.346,-9.932,estimativa
+F01,"Três fases, sinal e capa · trecho do braço",Aviônica,rotor,5.9,-170.324,25.8,-11.91,estimativa
 C1,Núcleo portante,Núcleo,rotor,24.22,14.071,-2.894,2.971,fatiador
 B02,6700 ZZ · apoio de passo,Núcleo,rotor,2.1,25.68,-0.0,4.067,estimativa
 B02,6700 ZZ · apoio de passo,Núcleo,rotor,2.1,65.187,-0.0,10.325,estimativa
@@ -103,14 +103,14 @@ T06,Cintas da bandeja · par,Aviônica,rotor,0.5,15.5,-122.1,18.9,estimativa
 T07,"Espaçadores, tração de fios, fixação",Aviônica,rotor,1.6,15.5,-92.0,13.0,estimativa
 T01,Lança da bateria · carbono Ø10 × 9 × 135,Lanças,rotor,3.1117,28.0,78.591,-8.0,volume × densidade
 T12,"Bucha de madeira da lança Ø8,9 × 8",Lanças,rotor,0.2802,28.0,24.0,-8.0,volume × densidade
-T3,Berço da bateria · 3S,Energia,rotor,4.12,28.0,108.573,-2.919,fatiador
-T09,M2 × 18 + trava · berço,Energia,rotor,0.75,26.553,80.63,-8.0,estimativa
-T11,"Bucha de madeira do berço Ø8,9 × 8",Energia,rotor,0.2802,28.0,80.63,-8.0,volume × densidade
-BT1,Tattu 3S 650 mAh XT30,Energia,rotor,59.0,28.0,102.63,7.0,Helitec
-T03,"Manta de isolamento 0,4",Energia,rotor,0.4,28.0,102.63,-1.2,estimativa
-T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,80.63,15.4,estimativa
-T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,124.63,15.4,estimativa
-T05,"Cabo XT30, desconector e fusível",Energia,rotor,6.0,28.0,102.63,19.4,estimativa
+T3,Berço da bateria · 3S,Energia,rotor,4.12,28.0,108.633,-2.919,fatiador
+T09,M2 × 18 + trava · berço,Energia,rotor,0.75,26.553,80.69,-8.0,estimativa
+T11,"Bucha de madeira do berço Ø8,9 × 8",Energia,rotor,0.2802,28.0,80.69,-8.0,volume × densidade
+BT1,Tattu 3S 650 mAh XT30,Energia,rotor,59.0,28.0,102.69,7.0,Helitec
+T03,"Manta de isolamento 0,4",Energia,rotor,0.4,28.0,102.69,-1.2,estimativa
+T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,80.69,15.4,estimativa
+T04,Cinta travada · bateria,Energia,rotor,0.6,28.0,124.69,15.4,estimativa
+T05,"Cabo XT30, desconector e fusível",Energia,rotor,6.0,28.0,102.69,19.4,estimativa
 G10,"M2 × 30 de nylon e espaçadores 22,5 · par",Módulo,yaw,1.1,15.5,-20.0,-58.562,estimativa
 G1,Mesa inferior Ø80,Módulo,yaw,8.34,2.452,2.841,-45.54,fatiador
 G2,Estribo do eixo de rolagem,Gimbal,yaw,3.75,-5.8,-33.969,-62.532,fatiador
