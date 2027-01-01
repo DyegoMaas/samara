@@ -13,6 +13,7 @@ const {engine,getScale}=runInNewContext(scripts+'\n({engine,getScale})',{
 // The pages refuse to draw a CAD mesh larger than the painter's buffer.
 const painter=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync('paint.wasm'))).exports
 assert.ok(fs.statSync('parts.bin').size<=painter.modelSize(),'parts.bin exceeds the painter buffer')
+assert.ok(Object.keys(JSON.parse(fs.readFileSync('parts.json'))).length<=256,'too many parts for one GPU draw in surface.js')
 const files=['core','profiles','actuators','rapid','speed','power','chase','depart_valid','view']
 const keys='end time acc brake camRms camMax cross dz dr stop dist finalV vExit worstLean maxHinge hoverW liftOff'.split(' ')
 let peak=0,count=0,takeovers=0,diverged=[]

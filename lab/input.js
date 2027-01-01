@@ -13,6 +13,7 @@ function magnify(factor){
  refresh(true)
 }
 function resize(){
+ forgetLayout()
  canvasDirty=true
  if(currentTab==='voo')refresh(true)
  else if(currentTab==='ensaios')drawComparison()
@@ -150,4 +151,7 @@ function bindInput(){
  canvas.onwheel=e=>{if(!field){e.preventDefault();magnify(Math.exp(-e.deltaY*.001))}}
  window.addEventListener('hashchange',tabChanged)
  window.addEventListener('resize',()=>{releaseControls();resize()})
+ let settling=0
+ const observer=new ResizeObserver(()=>{cancelAnimationFrame(settling);settling=requestAnimationFrame(resize)})
+ for(const id of ['view','fpv','history','keys'])observer.observe($(id))
 }

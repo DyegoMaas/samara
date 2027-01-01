@@ -10,8 +10,17 @@ const controls=[...document.querySelectorAll('[data-key]')]
 const available=new Set(controls.map(b=>b.dataset.key))
 const down=key=>+[...held.values()].includes(key)
 const names=Object.fromEntries([...$('scenario').options].map(o=>[o.value,o.text]))
-const showValue=(id,value)=>$(id).textContent=value
-const writeMetric=(id,value,unit,d=2)=>$(id).innerHTML=fmt(value,d)+' <small>'+unit+'</small>'
+// The panel refreshes many times per second, so unchanged text and markup leave the DOM alone.
+function showValue(id,value){
+ const el=$(id),text=String(value)
+ if(el.textContent!==text)el.textContent=text
+}
+const markup=new Map()
+function showMarkup(id,html){
+ if(markup.get(id)===html)return
+ markup.set(id,html);$(id).innerHTML=html
+}
+const writeMetric=(id,value,unit,d=2)=>showMarkup(id,fmt(value,d)+' <small>'+unit+'</small>')
 let preferredReference='camera'
 function updateReference(hasCamera){
  const selector=$('reference')
@@ -278,16 +287,16 @@ function keyStatus(){
  $('gust').classList.toggle('on',hypot(...s.wind)>.01)
  const lock=scenario?!!s.locked:locked
  $('lock').classList.toggle('on',lock)
- $('lock').textContent=lock?'Liberar giro':'Estabilizar'
- $('camState').textContent=!params.load?'Sem módulo':lock?'Gimbal ativo':'Guinada livre'
+ showValue('lock',lock?'Liberar giro':'Estabilizar')
+ showValue('camState',!params.load?'Sem módulo':lock?'Gimbal ativo':'Guinada livre')
  $('camState').style.color=lock?'':'#ffbf85'
 }
 function refresh(force=false){
  if(currentTab!=='voo'||!s)return
+ if(force)forgetLayout()
  if(canvasDirty||force){
   if(!document.body.classList.contains('enlarged'))scene()
-  const el=$('fpv'),[w,h]=size(el)
-  if(w&&h)renderField(el.getContext('2d'),w,h,false,external)
+  chaseView()
   canvasDirty=false
  }
  const now=performance.now()
@@ -298,10 +307,10 @@ function refresh(force=false){
  $('coast').hidden=!coasting
  if(coasting)showValue('coast','Asa girando · '+fmt(s.rpm,0)+' rpm')
  const ready=!scenario&&s.stage==='parked'
- $('play').innerHTML=s.end||done?'<span>↺</span>Repetir':ready?'<span>▲</span>Decolar':playing?'<span>Ⅱ</span>Pausar':s.t>0?'<span>▶</span>Retomar':'<span>▶</span>Iniciar'
+ showMarkup('play',s.end||done?'<span>↺</span>Repetir':ready?'<span>▲</span>Decolar':playing?'<span>Ⅱ</span>Pausar':s.t>0?'<span>▶</span>Retomar':'<span>▶</span>Iniciar')
  $('land').hidden=!!scenario||!s.skid
  $('land').disabled=!!s.end||reserve()||ready||s.stage==='braking'
- $('land').textContent=s.stage==='starting'?'Parar':s.stage==='approach'?'Arremeter':'Pousar'
+ showValue('land',s.stage==='starting'?'Parar':s.stage==='approach'?'Arremeter':'Pousar')
  $('land').title=$('land').textContent+' (L)'
  showValue('scenarioInfo',s.skid?'I / K altura · L pouso · V câmera':'WASD para voar · setas para mirar')
  showValue('clock',fmt(s.t)+' s')

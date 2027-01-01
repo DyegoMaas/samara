@@ -25,7 +25,7 @@ curves.py fields.py study.py robust.py protocol.py longtest.py dashboard.py site
 requirements.txt controls.cjs controls.json clearance.json delay.cjs delay.json check.cjs parity.log wasm.sh
 engine.wasm report.json app.css docs.css touch.css sticks.js page.html method.html results.html main.js
 extras.js engine.js flight.js input.js plots.js render.js results.js settings.js original.html package.py
-h1.h assets.py balance.h bench.py weigh.js cad.js dimensions.h paint.cpp paint.wasm parts.bin parts.json powertrain.h
+h1.h assets.py balance.h bench.py weigh.js cad.js surface.js dimensions.h paint.cpp paint.wasm parts.bin parts.json powertrain.h
 s1-mt.json s1-preset.h s1-results.html s1-results.js s1-tuning.json s1.css s1.json s1_trials.py s1-baseline.json qualification.py
 fonts/LICENSE fonts/barlow-latin-500-normal.woff2 fonts/barlow-latin-600-normal.woff2
 fonts/barlow-latin-700-normal.woff2

@@ -36,29 +36,46 @@ function makeCad(catalog,encoded,painter){
  }
  const sets=[prepare(false),prepare(true)]
  const parts=mt=>sets[+!!mt]
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
  const surface=document.createElement('canvas')
  const context=surface.getContext('2d')
- function draw(ctx,view,list){
-  if(!view.w||!view.h||!list.length)return
-  const limit=raster.capacity()
-  const ratio=Math.min(view.dpr||Math.max(1.6,window.devicePixelRatio||1),2,Math.sqrt(limit/(view.w*view.h)))
+ // Paint the list into the software frame. Returns its size and address, or null when it does not fit.
+ function rasterize(view,list,ratio,keyed=false){
   const w=Math.max(1,Math.floor(view.w*ratio)),h=Math.max(1,Math.floor(view.h*ratio))
-  if(surface.width!==w)surface.width=w
-  if(surface.height!==h)surface.height=h
   const [cx,cy]=view.centre||[view.w/2,view.h/2]
   const ptr=raster.beginFrame(w,h,cx*ratio,cy*ratio,view.scale*ratio,view.near||0)
-  if(!ptr)return
-  let id=0
-  for(const {part,pose,opacity,highlight} of list){
+  if(!ptr)return null
+  for(const [i,{part,pose,opacity,highlight}] of list.entries()){
    const transform=combine(view.camera,pose)
    const {offset,count,indices}=part.mesh
-   for(let i=0;i<3;i++)matrix.set(transform[i],3*i)
+   for(let axis=0;axis<3;axis++)matrix.set(transform[axis],3*axis)
    matrix.set(apply(transform,part.base),9)
-   raster.part(offset,count,indices,...(highlight?[1,.48,.1]:part.tint),opacity,part.film&&!highlight?1:0,view.interactive?++id:0)
+   raster.part(offset,count,indices,...(highlight?[1,.48,.1]:part.tint),opacity,part.film&&!highlight?1:0,keyed?i+1:0)
   }
+  return {w,h,ptr}
+ }
+ const fitting=(view,ratio)=>Math.min(ratio,Math.sqrt(raster.capacity()/(view.w*view.h)))
+ // Software drawing for browsers without WebGL 2.
+ function draw(ctx,view,list){
+  if(!view.w||!view.h||!list.length)return
+  const frame=rasterize(view,list,fitting(view,clamp(window.devicePixelRatio||1,1.6,2)))
+  if(!frame)return
+  const {w,h,ptr}=frame
+  if(surface.width!==w)surface.width=w
+  if(surface.height!==h)surface.height=h
   context.putImageData(new ImageData(new Uint8ClampedArray(memory,ptr,w*h*4),w,h),0,0)
   ctx.drawImage(surface,0,0,view.w,view.h)
-  if(view.interactive)return (x,y)=>list[raster.pick(Math.floor(x*ratio),Math.floor(y*ratio))-1]?.part
+ }
+ // The part under a point, in the CSS pixels of the view.
+ function pick(view,list,x,y){
+  const ratio=fitting(view,1)
+  if(!rasterize(view,list,ratio,true))return
+  return list[raster.pick(Math.floor(x*ratio),Math.floor(y*ratio))-1]?.part
+ }
+ // Packed part coordinates in steps of 0.01 mm from part.base, and the triangle indices.
+ function geometry({mesh:{offset,count,indices}}){
+  const start=raster.modelPtr()+offset
+  return {points:new Int16Array(memory,start,count*3),triangles:new Uint16Array(memory,start+count*6,indices)}
  }
  // Pose every part for one state. The values come from the selected build's dimensions.
  function motion(state,values){
@@ -81,5 +98,5 @@ function makeCad(catalog,encoded,painter){
    return frames[part.frame]
   }
  }
- return {parts,draw,origin,combine,translate,rotation,apply,camera,motion,mm}
+ return {parts,draw,pick,geometry,origin,combine,translate,rotation,apply,camera,motion,mm}
 }

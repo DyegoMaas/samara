@@ -42,6 +42,23 @@ static Color blend(Color top,Color bottom){
  return {mix(top.r,bottom.r),mix(top.g,bottom.g),mix(top.b,bottom.b),Byte(a)};
 }
 
+struct Span{int first,last;};
+// Columns of a row that the triangle can touch. The margin covers float rounding in slivers and huge triangles.
+static Span cover(Span row,float h,float k,float ux,float uy,float vx,float vy,float inv){
+ const float width=float(row.last-row.first),u=h*vy-k*vx,v=k*ux-h*uy;
+ const float size=__builtin_fabsf(ux)+__builtin_fabsf(uy)+__builtin_fabsf(vx)+__builtin_fabsf(vy);
+ const float margin=.00002f+5e-7f*size*(__builtin_fabsf(h)+width*__builtin_fabsf(inv)+__builtin_fabsf(k));
+ const float value[]={u,v,1-u-v},slope[]={vy*inv,-uy*inv,(uy-vy)*inv};
+ float from=0,to=width;
+ for(int i=0;i<3;i++){
+  const float gap=-margin-value[i];
+  if(slope[i]>0)from=__builtin_fmaxf(from,gap/slope[i]-1);
+  else if(slope[i]<0)to=__builtin_fminf(to,gap/slope[i]+1);
+  else if(gap>0)return {0,-1};
+ }
+ if(from>to)return {0,-1};
+ return {row.first+int(from),row.first+int(to)};
+}
 static void triangle(const Vertex& a,const Vertex& b,const Vertex& c,Color tint,int skin){
  if(clipNear&&lo(a.view.z,b.view.z,c.view.z)<clipNear)return;
  const float ux=b.x-a.x,uy=b.y-a.y,vx=c.x-a.x,vy=c.y-a.y;
@@ -55,23 +72,28 @@ static void triangle(const Vertex& a,const Vertex& b,const Vertex& c,Color tint,
  if(bottom>=height)bottom=height-1;
  if(left>right||top>bottom)return;
  const float inv=1/area;
- const Point n=(b.view-a.view).cross(c.view-a.view);
- const Color base=light(tint,n);
- Color stripe={},cap={};
- if(skin){
-  stripe=light({254,107,32,254},n);
-  cap=light({5,110,106,253},n);
- }
+ Color base={},stripe={},cap={};
+ bool lit=false;
  const float dz1=b.depth-a.depth,dz2=c.depth-a.depth;
  for(int y=top;y<=bottom;y++){
   float k=(y-a.y)*inv;
-  for(int x=left;x<=right;x++){
+  const Span row=cover({left,right},(left-a.x)*inv,k,ux,uy,vx,vy,inv);
+  for(int x=row.first;x<=row.last;x++){
    float h=(x-a.x)*inv;
    float u=h*vy-k*vx,v=k*ux-h*uy;
    if(u<-.00001f||v<-.00001f||u+v>1.00001f)continue;
    unsigned at=unsigned(y*width+x);
    float z=a.depth+u*dz1+v*dz2;
    if(z>=depth[at])continue;
+   if(!lit){
+    const Point n=(b.view-a.view).cross(c.view-a.view);
+    base=light(tint,n);
+    if(skin){
+     stripe=light({254,107,32,254},n);
+     cap=light({5,110,106,253},n);
+    }
+    lit=true;
+   }
    Color color=base;
    if(skin){
     float span=a.span+(b.span-a.span)*u+(c.span-a.span)*v;
