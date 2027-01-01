@@ -2,7 +2,7 @@
 
 Um drone de **uma asa só**, que gira inteiro para voar, como a semente de bordo que dá nome ao projeto. Uma hélice pequena, projetada aqui, empurra a asa em círculos, o passo da asa muda a cada volta para dirigir o voo e uma junta de rotação contínua mantém a câmera parada embaixo de tudo isso.
 
-**[▶ Voe no navegador](https://dyegomaas.github.io/samara-monocopter/)** · [Montagem 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html) · [Manual de bancada](https://dyegomaas.github.io/samara-monocopter/manual.html) · [English](#in-english)
+**[▶ Voe no navegador](https://dyegomaas.github.io/samara/)** · [Montagem 3D](https://dyegomaas.github.io/samara/projeto.html) · [Manual de bancada](https://dyegomaas.github.io/samara/manual.html) · [English](#in-english)
 
 ![Missão simulada do S1: decolagem, avanço com rajada, giro da câmera e pouso](docs/imagens/missao.gif)
 
@@ -76,10 +76,10 @@ A redução do consumo vem sobretudo da massa menor. Pelo mesmo cálculo, a S1-H
 
 ## Como abrir
 
-Abra o [simulador publicado](https://dyegomaas.github.io/samara-monocopter/) ou clone o repositório e abra `index.html`. Não é preciso servidor nem instalação.
+Abra o [simulador publicado](https://dyegomaas.github.io/samara/) ou clone o repositório e abra `index.html`. Não é preciso servidor nem instalação.
 
 ```bash
-git clone --depth 1 https://github.com/DyegoMaas/samara-monocopter.git
+git clone --depth 1 https://github.com/DyegoMaas/samara.git
 ```
 
 O `--depth 1` evita baixar o histórico, que guarda versões antigas de arquivos grandes. Toque em **Decolar** ou pressione **I**, voe com **WASD**, mire com as setas e pouse com **L**. O [guia de pilotagem](docs/pilotagem.md) cobre celular, câmeras e ensaios.
@@ -93,7 +93,7 @@ O `--depth 1` evita baixar o histórico, que guarda versões antigas de arquivos
 | Dados do S1 | [Campanha de 2.358 casos](hardware/s1/records/campaign.json), [430 variações de bancada](hardware/s1/records/bench.csv), [convergência](hardware/s1/records/time_steps.csv) e [validação pareada](hardware/s1/records/qualification.json). |
 | Hélice e pesquisa inicial | [Projeto da S1-H1 e dados de propulsão](docs/propulsao.md), [monocópteros e controle](docs/voos.md), com fontes. |
 | Projeto anterior | [Sâmara 02](docs/samara-02.md), de 150 a 209 g, com 37.233 ensaios. Continua disponível no simulador. |
-| Rodadas antigas | [Histórico dos experimentos](https://github.com/DyegoMaas/samara-monocopter/tree/main/history), só no repositório. O kit para baixar não inclui essa pasta. |
+| Rodadas antigas | [Histórico dos experimentos](https://github.com/DyegoMaas/samara/tree/main/history), só no repositório. O kit para baixar não inclui essa pasta. |
 
 A inspiração é o [Gyroptère de Papin e Rouilly](https://fr.wikipedia.org/wiki/Gyropt%C3%A8re), monocóptero francês testado sem sucesso em 1915 e também inspirado na queda das sâmaras.
 
@@ -121,7 +121,7 @@ Refazer CAD, placas e campanhas exige mais ferramentas. O roteiro está no [guia
 
 ## Segurança
 
-O S1 tem uma asa de 514 mm de raio girando a cerca de 450 rpm, uma hélice experimental e baterias LiPo. Comece por conferir dimensões **sem hélice nem baterias conectadas** e use contenção em qualquer ensaio rotativo. A S1-H1 nunca girou: ensaie a hélice sozinha, atrás de contenção, antes de montá-la na aeronave. Uma aprovação no simulador não garante a integridade da montagem. As placas têm restrições de alimentação por USB descritas no [manual](https://dyegomaas.github.io/samara-monocopter/manual.html#eletrica). Confira também as regras de voo do seu país.
+O S1 tem uma asa de 514 mm de raio girando a cerca de 450 rpm, uma hélice experimental e baterias LiPo. Comece por conferir dimensões **sem hélice nem baterias conectadas** e use contenção em qualquer ensaio rotativo. A S1-H1 nunca girou: ensaie a hélice sozinha, atrás de contenção, antes de montá-la na aeronave. Uma aprovação no simulador não garante a integridade da montagem. As placas têm restrições de alimentação por USB descritas no [manual](https://dyegomaas.github.io/samara/manual.html#eletrica). Confira também as regras de voo do seu país.
 
 ## Licença e créditos
 
@@ -133,6 +133,6 @@ Projeto de [Dyego Maas](https://github.com/DyegoMaas), desenvolvido com agentes 
 
 **Sâmara is an experimental single-wing drone whose whole upper body spins to fly**, like a maple seed. A small propeller, designed in this repository, drives the wing around, cyclic pitch steers it, and a continuous-rotation joint keeps the camera still underneath.
 
-This repository holds the browser flight simulator (C++ compiled to WebAssembly), the parametric CAD for 3D printing, the KiCad schematics and boards, and the simulation campaigns behind the design. [Fly it in your browser](https://dyegomaas.github.io/samara-monocopter/). The interface and documentation are in Portuguese, the code is in English.
+This repository holds the browser flight simulator (C++ compiled to WebAssembly), the parametric CAD for 3D printing, the KiCad schematics and boards, and the simulation campaigns behind the design. [Fly it in your browser](https://dyegomaas.github.io/samara/). The interface and documentation are in Portuguese, the code is in English.
 
 It is a design study: nothing has flown, masses are estimates and there is no vehicle firmware yet. Original work is MIT licensed. See [TERCEIROS.md](TERCEIROS.md) for third-party data.

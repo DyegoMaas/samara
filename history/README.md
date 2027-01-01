@@ -1,6 +1,6 @@
 # Histórico dos experimentos
 
-Para pilotar, abra o [simulador atual](https://dyegomaas.github.io/samara-monocopter/). Para consultar seus resultados, use [lab/runs](../lab/runs/).
+Para pilotar, abra o [simulador atual](https://dyegomaas.github.io/samara/). Para consultar seus resultados, use [lab/runs](../lab/runs/).
 
 Esta pasta preserva as etapas de ajuste e as versões intermediárias do Sâmara. O [inventário](inventario.csv) identifica os 178 CSV, com número de registros e SHA-256 de cada arquivo original. Há 262.580 linhas de dados, incluindo repetições de manobras com versões diferentes do modelo. Elas ficam fora das contagens de validação da versão atual.
 

@@ -2,13 +2,13 @@
 
 ## Abrir e decolar
 
-Abra o [simulador publicado](https://dyegomaas.github.io/samara-monocopter/) ou o arquivo `index.html` após clonar o repositório ou extrair o ZIP. O simulador inclui os dados, o renderizador e o motor WebAssembly. Funciona sem servidor e não carrega bibliotecas pela rede. Os links de fontes levam aos sites dos autores. A versão anterior fica em `anterior.html`.
+Abra o [simulador publicado](https://dyegomaas.github.io/samara/) ou o arquivo `index.html` após clonar o repositório ou extrair o ZIP. O simulador inclui os dados, o renderizador e o motor WebAssembly. Funciona sem servidor e não carrega bibliotecas pela rede. Os links de fontes levam aos sites dos autores. A versão anterior fica em `anterior.html`.
 
 O simulador abre em **Voo livre · solo**, com a asa e a hélice paradas. Toque em **Decolar** ou pressione **I** e solte. O piloto procura manter o centro de massa a 1 m depois da partida. Pressione **L** ou toque em **Pousar** para descer e desacelerar a asa. Quando aparecer **No solo**, decole de novo. A posição, a orientação da câmera, o tempo e a energia consumida continuam do último pouso.
 
 Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo permite rever o contato e a saída do solo. **Voo livre · no ar** inicia em equilíbrio a 1 m. A [manobra com rajada](imagens/manobra.png) e os demais ensaios da campanha original mantêm suas condições de partida.
 
-Para comparar a impressão real com o modelo, abra a [balança da montagem 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html#calibrate). Selecione primeiro o motor e informe os pesos que mediu. **Simular missão** repete o percurso com a nova distribuição de massa. **Pilotar** abre no chão. A vista 3D acompanha o suporte do motor e a bateria. **Restaurar** no painel de ajustes recupera as estimativas de fábrica.
+Para comparar a impressão real com o modelo, abra a [balança da montagem 3D](https://dyegomaas.github.io/samara/projeto.html#calibrate). Selecione primeiro o motor e informe os pesos que mediu. **Simular missão** repete o percurso com a nova distribuição de massa. **Pilotar** abre no chão. A vista 3D acompanha o suporte do motor e a bateria. **Restaurar** no painel de ajustes recupera as estimativas de fábrica.
 
 ![Missão do S1 durante o giro da câmera](imagens/s1.png)
 

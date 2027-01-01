@@ -1,6 +1,6 @@
 # Projeto de bancada · Sâmara S1
 
-O [manual](https://dyegomaas.github.io/samara-monocopter/manual.html) reúne montagem, fornecedores, pesos, esquemas, critérios de ensaio e pontos em aberto. A [vista 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html) permite abrir o conjunto, selecionar uma peça e mover a asa e o gimbal. O [simulador](https://dyegomaas.github.io/samara-monocopter/) compartilha a geometria e os perfis. As três páginas funcionam sem internet: no kit e no repositório, abra `manual.html`, `projeto.html` e `index.html` na raiz. Para obter arquivos grandes de fabricação, use o kit extraído ou gere a distribuição local.
+O [manual](https://dyegomaas.github.io/samara/manual.html) reúne montagem, fornecedores, pesos, esquemas, critérios de ensaio e pontos em aberto. A [vista 3D](https://dyegomaas.github.io/samara/projeto.html) permite abrir o conjunto, selecionar uma peça e mover a asa e o gimbal. O [simulador](https://dyegomaas.github.io/samara/) compartilha a geometria e os perfis. As três páginas funcionam sem internet: no kit e no repositório, abra `manual.html`, `projeto.html` e `index.html` na raiz. Para obter arquivos grandes de fabricação, use o kit extraído ou gere a distribuição local.
 
 ## A primeira bancada
 
@@ -89,7 +89,7 @@ O CAD fixa a asa 9° para cima (`CONE`) e o braço do motor 4° para baixo (`DRO
 
 ## Pesos medidos e ajuste antes da furação
 
-Abra [a balança](https://dyegomaas.github.io/samara-monocopter/projeto.html#calibrate) e selecione a versão. A ordem dos seis valores é M1 com campana, H1 sem porca, asa completa com eixo, BT1, ESC com seus cabos e S1. Em **Pilotar** e **Simular missão**, o parâmetro `balanca` registra centigramas inteiros separados por hífens. Cada campo mantido na leitura de referência usa a massa original sem arredondamento. A URL pode ser reaberta offline no mesmo diretório. As páginas não enviam pesagens para um serviço de análise.
+Abra [a balança](https://dyegomaas.github.io/samara/projeto.html#calibrate) e selecione a versão. A ordem dos seis valores é M1 com campana, H1 sem porca, asa completa com eixo, BT1, ESC com seus cabos e S1. Em **Pilotar** e **Simular missão**, o parâmetro `balanca` registra centigramas inteiros separados por hífens. Cada campo mantido na leitura de referência usa a massa original sem arredondamento. A URL pode ser reaberta offline no mesmo diretório. As páginas não enviam pesagens para um serviço de análise.
 
 O motor nativo recebe as substituições em kg em `massM1`, `massH1`, `massWing`, `massBT1`, `massESC` e `massS1`. Zero preserva a estimativa. O cálculo conserva a distribuição de massa interna de cada grupo. Resolve o deslocamento do motor no braço pelo primeiro momento em X e o da bateria na lança pelo momento em Y. Propaga o deslocamento e a variação de massa para o tensor de inércia, o eixo da hélice e o passo da asa. A forma, as características elétricas, os cabos e os furos do arquivo STEP permanecem os originais.
 
