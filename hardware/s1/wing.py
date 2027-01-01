@@ -87,7 +87,7 @@ def wing(kit):
     kit.add('A01','Longarina de carbono Ø10 × 9 × 500','wing','Asa',BLACK,spar,density=CARBON)
     for x in (21,71):
         plug = cut(xrod(x-3,x+5,TUBE_BORE-.1),yrod(-7,7,2.1,x))
-        kit.add('A12','Bucha de madeira Ø9 × 8 · furo do pino','wing','Asa',COPPER,plug,density=WOOD)
+        kit.add('A12','Bucha de madeira Ø8,9 × 8 · furo do pino','wing','Asa',COPPER,plug,density=WOOD)
     # A captive tip washer keeps the rib stack on the tube if the bond slips.
     washer = xrod(514.88,515.38,13,bore=10.2)
     rivet = join(yrod(-7,7,1.2,516),yrod(-7,-6.6,2.4,516),yrod(6.6,7,2.4,516))

@@ -1,4 +1,4 @@
-"""Export the S1-H1 propeller: sections for CAD, coefficient table for the simulator, stress and STL files."""
+"""Export the S1-H1 propeller: sections for CAD, coefficient table for the simulator and predicted figures."""
 
 import json
 import numpy as np

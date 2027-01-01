@@ -9,8 +9,8 @@ W7,Nervura 7 · 139 mm,Asa,wing,1.13,401.54,-17.454,60.115,fatiador
 W8,Nervura 8 · 143.5 mm,Asa,wing,1.21,454.869,-17.882,68.599,fatiador
 W9,Nervura 9 · 148 mm,Asa,wing,1.28,508.198,-18.311,77.088,fatiador
 A01,Longarina de carbono Ø10 × 9 × 500,Asa,wing,11.5522,264.864,0.0,41.95,volume × densidade
-A12,Bucha de madeira Ø9 × 8 · furo do pino,Asa,wing,0.2802,21.794,0.0,3.452,volume × densidade
-A12,Bucha de madeira Ø9 × 8 · furo do pino,Asa,wing,0.2802,71.178,0.0,11.274,volume × densidade
+A12,"Bucha de madeira Ø8,9 × 8 · furo do pino",Asa,wing,0.2802,21.794,0.0,3.452,volume × densidade
+A12,"Bucha de madeira Ø8,9 × 8 · furo do pino",Asa,wing,0.2802,71.178,0.0,11.274,volume × densidade
 A10,"Arruela de ponta · 10,2 × 13 × 0,5",Asa,wing,0.0689,508.788,0.0,80.584,volume × densidade
 A11,"Pino rebatido Ø1,2 · 14 após fechar",Asa,wing,0.1456,509.647,0.0,80.72,volume × densidade
 A02,Vareta de madeira Ø2 × 435,Asa,wing,0.8182,293.404,28.633,52.47,volume × densidade
