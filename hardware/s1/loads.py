@@ -2,7 +2,7 @@
 
 import csv
 import json
-from math import pi,hypot
+from math import pi,hypot,sqrt
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -29,39 +29,46 @@ def sample(model,case,flight):
         return f/(.5*pi*d*d)
     wing=[r for r in data if r['frame']=='wing']
     pull=sum(force(r)[0] for r in wing)
-    bridle=sum(force(r)[0] for r in wing if r['code'] not in ('A01','A07','W10','A08','A09'))
-    power=selection('M1 M1R H1 D02 P1 D04 RPM')
-    tether=selection('BT1')
-    saddle=selection('T01 T02 T1 T2 T5 T08 T09 T3 T4 T03 T04 T05 T06 T07 BT1 ESC U1 U2 U3 U4 U8')
-    area=pi*(10**2-8**2)/4
-    second=pi*(10**4-8**4)/64
-    bending=1000*flight['sparMoment']*5/second
-    coupling=flight['gyroMax']*1000/16
+    ribs=sum(force(r)[0] for r in wing if r['code'] not in ('A01','A07','A12','W10','A08','A09'))
+    mount='M1 M1R H1 D02 P1 D04 RPM'
+    power=selection(mount)
+    pack=selection('BT1 T3 T04 T05')
+    tray=selection('T4 T06 T07 ESC U1 U2 U8 U3 U4')
+    # Carbon tube, 10 x 9 mm, shared by spar, arm and booms.
+    area,wall=pi*(10**2-9**2)/4,.5
+    modulus=pi*(10**4-9**4)/32/10
+    spar=1000*flight['sparMoment']/modulus
+    # Thrust and the pull of the offset motor bend the arm at its root. The gyroscopic pair twists it.
+    arm=next(-float(r['x_mm']) for r in data if r['code']=='P1')-31
+    axis=next(float(r['y_mm']) for r in data if r['code']=='D01')
+    offset=sum(-force(r)[0]*abs(float(r['y_mm'])-axis) for r in data if r['code'] in mount.split())
+    twist=1000*flight['gyroMax']
+    arm_stress=hypot((flight['maxThrust']*arm+offset)/modulus+power/area,sqrt(3)*twist/(2*modulus))
+    def bearing(f,couple=0):
+        return hypot(f/2,couple/(10-wall))/(wall*2)
+    root=selection(mount+' D01 D03 D06 F01')
     top=flight['peakFoot']
-    curve=read_rows('d11.csv')
-    def stress_at(load):
-        prior=0.
-        previous=0.
-        for point in curve:
-            f=-float(point['force_down'])
-            stress=float(point['stress_peak'])
-            if load<=f:
-                return previous+(stress-previous)*(load-prior)/(f-prior)
-            prior,previous=f,stress
+    curve=[{k:float(v) for k,v in row.items()} for row in read_rows('gear.csv')]
+    def foot(name):
+        for prior,point in zip(curve,curve[1:]):
+            if top<=point['force_N']:
+                share=(top-prior['force_N'])/(point['force_N']-prior['force_N'])
+                return prior[name]+share*(point[name]-prior[name])
         return None
     total_mass=sum(float(r['grams'])for r in data)
     assert abs(total_mass-flight['weight'])<.01,(total_mass,flight['weight'])
     assert abs(flight['tip']-.514*omega)<.02
     return dict(model=model,mission=case,wing_rpm=flight['wingRpmMax'],prop_rpm=flight['rpmProp'],
                 tip_mps=flight['tip'],peak_lift_N=flight['peakLift'],wing_pull_N=pull,
-                A08_shear_MPa=pin_shear(pull,2),A08_tube_MPa=pull/4,
-                outer_parts_N=bridle,A11_shear_MPa=pin_shear(bridle,1.2),A11_tube_MPa=bridle/2.4,
-                spar_axial_MPa=pull/area,spar_bending_MPa=bending,spar_gross_sum_MPa=bending+pull/area,
-                mount_radial_N=power,gyro_Nm=flight['gyroMax'],pair_16mm_N=coupling,
-                thrust_N=flight['maxThrust'],BT1_N=tether,saddle_N=saddle,
+                A08_shear_MPa=pin_shear(pull,2),A08_bearing_MPa=bearing(pull),
+                ribs_N=ribs,A11_shear_MPa=pin_shear(ribs,1.2),
+                spar_axial_MPa=pull/area,spar_bending_MPa=spar,
+                mount_radial_N=power,D03_bearing_MPa=bearing(power,twist),C02_bearing_MPa=bearing(root,twist),
+                T09_bearing_MPa=bearing(max(pack,tray)),gyro_Nm=flight['gyroMax'],arm_MPa=arm_stress,
+                thrust_N=flight['maxThrust'],pack_N=pack,tray_N=tray,
                 joint_N=flight['forceMax'],yaw_drive_mNm=flight['yawDriveMax'],
                 vertical_per_foot_static_N=total_mass*9.81/4000,peak_foot_N=top,
-                D11_screen_MPa=stress_at(top),upper_peak_A=flight['busPeak'],
+                L1_MPa=foot('arm_MPa'),L2_MPa=foot('strut_MPa'),upper_peak_A=flight['busPeak'],
                 upper_peak_shunt_W=flight['busPeak']**2*.002,adc_2s_full_V=8.4*33/133,
                 hover_3s_W=flight['upperWh']*60 if case=='hover60' else None,
                 hover_2s_W=flight['lowerWh']*60 if case=='hover60' else None,
@@ -86,4 +93,4 @@ if __name__=='__main__':
         for row in rows:
             writer.writerow({k:round(v,5) if isinstance(v,float) else v for k,v in row.items()})
             if row['mission']=='standard':
-                print(row['model'],round(row['wing_pull_N'],1),round(row['outer_parts_N'],1),round(row['spar_gross_sum_MPa'],2))
+                print(row['model'],round(row['wing_pull_N'],1),round(row['spar_bending_MPa'],1),round(row['arm_MPa'],1),round(row['C02_bearing_MPa'],1),round(row['T09_bearing_MPa'],1),round(row['L1_MPa'] or 0,1))

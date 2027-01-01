@@ -10,6 +10,9 @@ const {engine,getScale}=runInNewContext(scripts+'\n({engine,getScale})',{
  atob,binary:bytes.toString('base64'),schema:schemas,atan2,hypot,PI,rad:PI/180,
  clamp:(x,lo,hi)=>Math.min(hi,Math.max(lo,x))
 })
+// The pages refuse to draw a CAD mesh larger than the painter's buffer.
+const painter=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync('paint.wasm'))).exports
+assert.ok(fs.statSync('parts.bin').size<=painter.modelSize(),'parts.bin exceeds the painter buffer')
 const files=['core','profiles','actuators','rapid','speed','power','chase','depart_valid','view']
 const keys='end time acc brake camRms camMax cross dz dr stop dist finalV vExit worstLean maxHinge hoverW liftOff'.split(' ')
 let peak=0,count=0,takeovers=0,diverged=[]
@@ -193,14 +196,14 @@ function checkAircraft(model){
  assert.equal(landing.stats.landings,1)
  assert.equal(landing.stage,'parked')
  engine.takeoff()
- engine.advance(400000)
+ engine.advance(900000)
  const empty=engine.read()
  assert.equal(empty.end,9)
  assert.equal(empty.stage,'parked')
  assert.equal(empty.stats.landings,2)
  assert.ok(empty.upperWh>=.8*11.1*.65&&empty.lowerWh<.8*7.4*.45)
 }
-// Both motors move the battery and crossbar when a measured mass replaces the estimate.
+// Both builds move the battery cradle and the motor mount when a measured mass replaces the estimate.
 function checkScale(id,centigrams,expected){
  const part=JSON.parse(fs.readFileSync(id==='rs'?'s1.json':'s1-mt.json'))
  const measure=query=>getScale(engine.weigh,part.hardware,query)
@@ -213,20 +216,22 @@ function checkScale(id,centigrams,expected){
  engine.start({...part,...scale.changes},fieldRun)
  const parked=engine.read()
  assert.ok(Math.abs(parked.mass-scale.mass)<1e-9)
- assert.ok(Math.abs(parked.back+(id==='rs'?-.0542:-.05836)+scale.dx)<1e-9)
+ const {values}=JSON.parse(fs.readFileSync('../hardware/s1/records/dimensions'+(id==='rs'?'':'-mt')+'.json'))
+ assert.ok(Math.abs(parked.axles[0]-values.motorX-scale.dx)<1e-9)
+ assert.ok(Math.abs(scale.dz-scale.dx*values.motorZ/values.motorX)<1e-9&&scale.dz!==0)
  assert.ok(Math.abs(parked.battery-.061)<1e-9)
- assert.ok(Math.abs(parked.wingMass-.071)<1e-9)
+ assert.ok(Math.abs(parked.wingMass-.0315)<1e-9)
  engine.advance(20001)
  const {stats}=engine.read()
  assert.equal(stats.end,0)
  for(const [key,value] of Object.entries(expected))assert.ok(Math.abs(stats[key]-value)<.0001,key)
- const oversized=measure(centigrams.replace('-7100-','-9000-'))
+ const oversized=measure(centigrams.replace('-3150-','-4000-'))
  assert.equal(oversized.fits,false)
  engine.start({...part,...oversized.changes},fieldRun)
  assert.equal(engine.read().end,11)
 }
 for(const id of ['rs','mt'])checkAircraft(id)
-checkScale('rs','2900-640-7100-6100-2000-1400',{holdSpin:507.384351,liftOff:2.333,dist:1.0747295})
-checkScale('mt','2520-640-7100-6100-2000-1400',{holdSpin:481.816512,liftOff:2.315,dist:1.1058857})
+checkScale('rs','2900-370-3150-6100-2000-1400',{holdSpin:450.634302,liftOff:1.942,dist:.734991755})
+checkScale('mt','2520-370-3150-6100-2000-1400',{holdSpin:436.411257,liftOff:1.918,dist:.730886498})
 console.log({calibratedMissions:2,oversized:2})
 console.log({s1Missions:Object.keys(plans).length*2,readings,reserveLandings:2})

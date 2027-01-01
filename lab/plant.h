@@ -96,7 +96,10 @@ inline Drive actuate(const Geometry& d,const State& s,const Input& in,const Flow
  if(d.hingeI>0){
   double speed=s.e.flapRate;
   double hinge=f.hingeMoment;
-  if(p.hardware>.5)hinge+=S1::restore(s.e.flap,s.r.w.z)*(d.wingMass/S1::data(p.hardware).wing);
+  if(p.hardware>.5){
+   const auto& dim=S1::data(p.hardware);
+   hinge+=S1::restore(dim,s.e.flap,toWing(d,s.r.w))*(d.wingMass/dim.wing);
+  }
   double need=(drive.flap-speed)*d.hingeI/.0025-hinge;
   drive.hinge=shaftLimit(need,speed/(p.slew*rad),p.hingeTorque*.001);
   drive.flapAccel=(drive.hinge+hinge)/d.hingeI;
@@ -128,13 +131,15 @@ inline double clearance(const Geometry& d,const State& s){
   const double fork=pivot-.0124*lens.x.z-.0314*mag(lens.x.z)-.023*mag(front.z)-.0095*mag(lens.x.cross(front).z);
   const double yoke=pivot-.039*front.z-.012*mag(front.z)-.023*mag(B.global(X.rotate(s.r.phase)).z)-.007;
   double h=min2(cell,min2(fork,yoke));
-  h=min2(h,z-d.bx*B.x.z-.020*mag(B.x.z)-.137*mag(B.y.z)-.032);
-  h=min2(h,z+dim.motorX*B.x.z+dim.propY*B.y.z-.0635*root(max2(0,1-sq(B.y.z)))-.012*mag(B.y.z));
+  h=min2(h,z-d.bx*B.x.z-.020*mag(B.x.z)-.137*mag(B.y.z)-.034);
+  h=min2(h,z+d.axle[0]*B.x.z+d.axleZ*B.z.z+dim.propY*B.y.z-.0635*root(max2(0,1-sq(B.y.z)))-.012*mag(B.y.z));
+  // Leading and trailing edges at both ends of the coned wing.
+  const Vec span=B.global(fromWing(d,X)),normal=B.global(fromWing(d,Z));
   for(double t=0;t<=1;t+=1){
    double theta=(p.pitch+p.twist*(.7-t))*rad+s.e.flap;
    double chord=p.chord*(1+p.flare*(t-.5));
-   double projection=B.y.z*cos(theta)+B.z.z*sin(theta);
-   h=min2(h,z+(dim.root+t*d.span)*B.x.z+chord*(min2(0,-projection)+dim.pivot*projection)-.004);
+   double projection=B.y.z*cos(theta)+normal.z*sin(theta);
+   h=min2(h,z+(dim.root+t*d.span)*span.z+chord*(min2(0,-projection)+dim.pivot*projection)-.004);
   }
   return h;
  }

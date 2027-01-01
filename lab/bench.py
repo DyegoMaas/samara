@@ -1,12 +1,16 @@
 """Recompute the bench sweeps independently of the controller selection and validation samples."""
 
 from collections import Counter
+import json
 from s1_trials import LAB, DATA, METRICS, run, save, profile, flight
+
+# The CAD wing in grams, kept unrounded by the zero reading.
+WING = round(json.loads((DATA/'dimensions.json').read_text())['values']['wing']*1000, 2)
 
 
 def sweeps():
-    for value in sorted([*range(62, 83), 68.55]):
-        yield 'wing_g', value, dict(massWing=0 if value == 68.55 else value/1000)
+    for value in sorted([*(24+i/2 for i in range(29)), WING]):
+        yield 'wing_g', value, dict(massWing=0 if value == WING else value/1000)
     for value in range(33, 74):
         yield 'pack_g', value, dict(massBT1=0 if value == 59 else value/1000)
     for value in range(500, 951, 10):

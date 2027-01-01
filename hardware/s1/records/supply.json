@@ -39,12 +39,12 @@
   },
   {
     "ref": "H1",
-    "item": "APC 5 × 4E-3 B4",
+    "item": "Hélice S1-H1 em PA12 · SLS ou MJF",
     "qty": 1,
-    "price": 39.99,
-    "shop": "Drive Collection",
-    "note": "Pacote B4. Instalar só uma tripá padrão, sem o sufixo P.",
-    "link": "https://www.drivecollection.com.br/helice-apc-5x4e-3-b4-fpv-racing-lp305040e-b4"
+    "price": null,
+    "shop": "Serviço de impressão 3D",
+    "note": "Projeto próprio, sem ensaio de bancada. Enviar o sólido H1 em milímetros. Não imprimir em PETG. Pedir cotação.",
+    "link": ""
   },
   {
     "ref": "BT1",
@@ -102,12 +102,12 @@
   },
   {
     "ref": "B01 B03",
-    "item": "Rolamento 688 ZZ",
+    "item": "Rolamento MR128 ZZ",
     "qty": 3,
-    "price": 13.25,
-    "shop": "GTMax3D",
-    "note": "8 × 16 × 5 mm. Dois na junta e um no colar livre.",
-    "link": "https://www.gtmax3d.com.br/componentes/rolamento-688zz"
+    "price": null,
+    "shop": "A cotar",
+    "note": "8 × 12 × 3,5 mm. Dois na junta e um no trem livre.",
+    "link": ""
   },
   {
     "ref": "U14",
@@ -129,12 +129,12 @@
   },
   {
     "ref": "B02",
-    "item": "Rolamento 6800 ZZ",
+    "item": "Rolamento 6700 ZZ",
     "qty": 2,
-    "price": 8,
-    "shop": "Honda Suprimentos",
-    "note": "10 × 19 × 5 mm. Verificar a largura antes de prensar.",
-    "link": "https://hondasuprimentos.com.br/produto/6800-zz-rol-rigido-de-esfera/"
+    "price": null,
+    "shop": "A cotar",
+    "note": "10 × 15 × 4 mm. Verificar a largura antes de prensar.",
+    "link": ""
   },
   {
     "ref": "U1 U5",

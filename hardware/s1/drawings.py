@@ -6,7 +6,10 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
-from kit import OUT, RECORDS
+from kit import DROOP, OUT, RECORDS, TUBE, TUBE_BORE
+from balance import AFT, BOOM_END, BOOM_START, PIN
+from hub import LOWER_DROP
+from propulsion import CLAMPS, HEIGHT_MT, HEIGHT_RS, HUB_HEIGHT, PLATE, SPARE, TRUNK_START
 from wing import section, centerline, station, thickness, STATIONS, STRINGERS
 
 INK='#102F3B'
@@ -97,63 +100,87 @@ class Drawing:
         self.rect(x,y-height/2,length,height)
         self.line(x-1.1,y,x+length+1.1,y,LINE,.14,True)
 
-    def mark(self,x,y,d,txt,offset=0,col=TEAL):
-        self.bore(x,y,d,col)
+    def mark(self,x,y,d,txt,offset=0,col=TEAL,side=False):
+        """Hole seen from above, or a dashed line across the tube when it runs side to side."""
+        if side:
+            self.line(x,y-6.5,x,y+6.5,col,.2,True)
+        else:
+            self.bore(x,y,d,col)
         self.line(x,y+2.5,x+offset,y+9,col,.18)
         self.text(x+offset,y+12.8,txt,8,col,True,'mid',True)
 
 
+def mount_mark(model):
+    """Distance along D01 from its hub end to the D03 hole."""
+    return -1000*model['motorX']/math.cos(math.radians(DROOP))+TRUNK_START
+
+
+def boom(d,x,y,length,holes,name,far):
+    d.tube(x,y,length,TUBE)
+    d.text(x,y-8.2,name,8.4,INK,True)
+    d.text(x+length,y-8.2,far,7.5,TEAL,True,'right',True)
+    d.text(x,y+13,'0',7.5,COLD)
+    for at,key,color in holes:
+        d.mark(x+at,y,2.1,key+'  '+real(at),0,color,key=='T09')
+
+
 def arms(d,configs):
-    d.start('Braço de tração e travessa','D01   /   T01')
-    d.text(ROOT,32,'D01   ·   Tubo quadrado de alumínio 10 × 10 × 1   /   188 mm',12,INK,True)
-    d.text(ROOT,37.4,'Vista de cima. Meça a partir da extremidade do motor. Use somente a linha da sua versão.',9.2,COLD)
+    d.start('Braço de tração e lanças','D01   /   T01   /   T10')
+    d.text(ROOT,31.5,f'D01   ·   Tubo de carbono Ø{TUBE} × {TUBE_BORE}   /   vista de cima',12,INK,True)
+    d.text(ROOT,37,'Meça a partir da ponta do núcleo. Sobreponha as marcas 90, 100 e 110 das duas tiras. O tubo sobra '+str(SPARE)+' mm além de P1 até o fim do ajuste.',9.1,COLD)
+    d.tube(ROOT,52,120,TUBE)
+    d.text(ROOT,44.6,'NÚCLEO   /   0   /   COMUM AOS DOIS MOTORES',7.8,TEAL,True,mono=True)
+    for clamp in CLAMPS:
+        at=TRUNK_START-clamp
+        d.mark(ROOT+at,52,2.1,'C02  '+real(at),4 if at>10 else 0)
+    for j,line in enumerate(['Furos de Ø2,1, na vertical, nas duas paredes.',
+                             'Verde: comum aos dois motores. Laranja: depende do balanceamento.',
+                             'P1 desliza sobre D01. Marque D03 só depois do equilíbrio a seco.',
+                             'Corte a sobra rente a P1 depois de fixar D03.']):
+        d.text(150,45.5+5.2*j,line,9,HOT if j==2 else COLD)
+    start=80
     for j,(name,model) in enumerate(configs.items()):
-        x,y=18,52+j*28
-        d.text(x,y-7.2,name,9,INK,True)
-        d.tube(x,y,188,10)
-        for at,key in [(20,'D03'),(165,'C02'),(178,'C02')]:
-            d.mark(x+at,y,3.25,str(at))
-            d.text(x+at,y-7.2,key,7.4,TEAL,True,'mid')
-        at=200+model['trayX']*1000
-        d.mark(x+at,y,3.3,real(at),-6,HOT)
-        d.text(x+at,y-7.2,'T08',7.4,HOT,True,'mid')
-        d.text(x-2,y+.8,'0',7,COLD,False,'right')
-        d.text(x+190,y+.8,'188',7,COLD)
-    d.text(220,39,'Furação',10,INK,True)
-    for j,line in enumerate(['D03 e C02   /   Ø3,25','T08   /   Ø3,30 no cruzamento','','As três posições em verde','são comuns aos dois motores.','','A posição laranja depende','do balanceamento. Marque','só após a montagem a seco.']):
-        d.text(220,45+4.8*j,line,9,HOT if j>5 else COLD)
-    d.line(ROOT,96,285.5,96,LINE)
-    d.text(ROOT,103,'T01   ·   Tubo quadrado de alumínio 8 × 8 × 1   /   274 mm',12,INK,True)
-    d.text(ROOT,108.5,'Origem no meio. Gire o tubo em torno do eixo longo para conferir a segunda face, mantendo a ponta da bateria 3S à direita.',9.1,COLD)
+        y=81+27*j
+        at=mount_mark(model)
+        length=at+13+SPARE
+        d.tube(ROOT,y,length-start,TUBE)
+        d.text(ROOT,y-8.2,name+f'   /   TUBO DE {length:.0f} mm',8.4,INK,True)
+        d.text(ROOT+length-start,y-8.2,'PONTA DO MOTOR',7.5,TEAL,True,'right',True)
+        d.mark(ROOT+at-start,y,2.1,'D03  '+real(at),0,HOT)
+        cutting=ROOT+at+13-start
+        d.line(cutting,y-6.5,cutting,y+6.5,HOT,.2,True)
+        d.text(cutting+1.5,y+9.5,'corte '+real(at+13),7.5,HOT)
+        for k in (90,100,110):
+            d.line(ROOT+k-start,y-5,ROOT+k-start,y+5,LINE,.16,True)
+            d.text(ROOT+k-start,y+9,str(k),7,COLD,False,'mid',True)
+    for k in (90,100,110):
+        d.line(ROOT+k,47,ROOT+k,57,LINE,.16,True)
+        d.text(ROOT+k,61,str(k),7,COLD,False,'mid',True)
+    d.line(ROOT,124,285.5,124,LINE)
+    d.text(ROOT,130.5,f'T01 e T10   ·   Tubos de carbono Ø{TUBE} × {TUBE_BORE}   /   medida a partir do núcleo',11,INK,True)
+    length=BOOM_END-BOOM_START
     for j,(name,model) in enumerate(configs.items()):
-        angle=math.radians(model['bank'])
-        for side,(face,z) in enumerate([('SUPERIOR',4),('INFERIOR',-4)]):
-            y=122+34*j+17*side
-            d.tube(ROOT,y,274,8)
-            d.text(ROOT,y-5.5,name+'   /   '+face,7.5,INK,True)
-            for at,k in [(-84,'T09'),(22+z*math.tan(angle),'T08'),(1000*model['packStation'],'T09')]:
-                x=148.5+at
-                color=HOT if k=='T08' else TEAL
-                d.text(x,y-5.5,k+'   '+('+' if at>0 else '')+real(at),8.2,color,True,'mid')
-                if k=='T08':
-                    r=1.65/math.cos(angle)
-                    d.stroke(color,.18)
-                    d.c.ellipse((x-r)*mm,(H-y-1.65)*mm,(x+r)*mm,(H-y+1.65)*mm)
-                    d.line(x-2.7,y,x+2.7,y,color,.13)
-                    d.line(x,y-2.7,x,y+2.7,color,.13)
-                else:
-                    d.bore(x,y,2.25)
-            d.line(148.5,y-5,148.5,y+4.5,COLD,.16)
-            d.text(148.5,y-5.5,'0',8,COLD,True,'mid')
-            d.text(ROOT+274,y-5.5,'+137   /   3S',8,TEAL,True,'right',True)
-    d.text(ROOT,182,'T09   /   Ø2,25 normal à face.   T08   /   Ø3,30 paralelo ao eixo Z. O centro interno fica em +22. As faces têm marcas diferentes pela inclinação de -7,25°.',9,INK,True)
-    d.text(ROOT,186.6,'Use as cunhas T2 e T5 para conferir o sentido da inclinação. Retire baterias, placas e cabos antes da furação.',8.6,COLD)
+        holes=[(24-BOOM_START,'C02',TEAL),(1000*model['packStation']+PIN-14-BOOM_START,'T09',HOT)]
+        boom(d,ROOT+j*139,143.7,length,holes,f'T01   /   {name}   /   {length} mm','BATERIA')
+    aft=aft_length()
+    boom(d,ROOT,172.5,aft,[(15,'C02',TEAL),(-(AFT+34)-11,'T09',TEAL)],f'T10   /   {aft} mm','ELETRÔNICA')
+    for j,line in enumerate(['C02 fura na vertical. T09, tracejado, fura de lado a lado.',
+                             'O furo laranja fica '+real(-(PIN-14))+' mm antes do centro da bateria.',
+                             'Marcas válidas para as massas nominais. Com as peças pesadas,',
+                             'gere a folha pela balança do projeto 3D.',
+                             'Retire baterias, placas e cabos antes de furar.']):
+        d.text(162,164.5+4.9*j,line,8.8,COLD)
     d.end()
+
+
+def aft_length():
+    """Length of the electronics boom, as cut in balance.py."""
+    return 35-AFT
 
 
 def main_spar(d):
     d.start('Longarina e eixo central','A01   /   J01')
-    d.text(ROOT,32,'A01   ·   Tubo de alumínio Ø10 × 8   /   500 mm',12,INK,True)
+    d.text(ROOT,32,f'A01   ·   Tubo de carbono Ø{TUBE} × {TUBE_BORE}   /   500 mm',12,INK,True)
     d.text(ROOT,37.6,'Vista da lateral. Os três furos atravessam o tubo na mesma direção. As cotas partem da extremidade interna, correspondente a X = 18.',9.1,COLD)
     for start,y in [(0,54),(230,91)]:
         x0=13.5-start
@@ -175,24 +202,26 @@ def main_spar(d):
                 d.mark(x0+at,y,hole,real(at)+'  Ø'+real(hole),off,HOT)
     d.text(ROOT,111,'Alinhe as marcas 240, 250 e 260 ao sobrepor as tiras. Verde indica o centro de cada nervura. Laranja marca os furos dos pinos.',9.1,COLD)
     d.line(ROOT,117,285.5,117,LINE)
-    d.text(ROOT,125,'J01   ·   Tubo de alumínio Ø8 × 6   /   83 mm',11.7,INK,True)
+    shaft=75+LOWER_DROP
+    low=30-shaft
+    pins=[(-36.25-LOWER_DROP-low,'J05'),(26-low,'J04')]
+    d.text(ROOT,125,f'J01   ·   Tubo de carbono Ø8 × 6   /   {shaft} mm',11.7,INK,True)
     d.text(ROOT,131,'Cotas a partir da base da mesa G1. Furos paralelos.',9,COLD)
-    d.tube(18,144,83,8)
-    d.mark(29.75,144,2.12,'11,75',0)
-    d.mark(97,144,2.12,'79',0)
-    d.text(29.75,137.5,'J05',8,COLD,True,'mid')
-    d.text(97,137.5,'J04',8,COLD,True,'mid')
-    d.text(18,163.5,'Z = -53',8,COLD,False,mono=True)
-    d.text(101,163.5,'Z = +30',8,COLD,False,'right',True)
+    d.tube(18,144,shaft,8)
+    for at,name in pins:
+        d.mark(18+at,144,2.12,real(at),0)
+        d.text(18+at,137.5,name,8,COLD,True,'mid')
+    d.text(18,163.5,f'Z = {low}',8,COLD,False,mono=True)
+    d.text(18+shaft,163.5,'Z = +30',8,COLD,False,'right',True)
     d.text(ROOT,174,'J04 e J05   /   Ø2,12 para os dois pinos de Ø2.',9.3,INK,True)
     d.text(ROOT,180,'Confirme o encaixe do tampão J3 antes da fixação.',9.2,COLD)
     d.line(130,123,130,184,LINE)
     d.text(139,125,'Sequência axial da asa',11.7,INK,True)
     for j,(label,line) in enumerate([
-      ('0 a 6','A07 e pino de 14 mm. Gire o furo para o topo.'),
-      ('6 a 11','Primeiro 6800 ZZ. Encoste na pista interna.'),
-      ('45 a 50','Segundo 6800 ZZ e arruela axial A09 logo após.'),
-      ('50,7 a 56','W10 e pino de 16 mm a 53. Braço para cima.'),
+      ('0 a 6','A07, bucha A12 e pino de 13 mm.'),
+      ('6 a 10','Primeiro 6700 ZZ. Encoste na pista interna.'),
+      ('46 a 50','Segundo 6700 ZZ e arruela axial A09 logo após.'),
+      ('50,7 a 56','W10, bucha A12 e pino de 15 mm a 53.'),
       ('64 a 496','W1 a W9 em intervalos de 54. Marque pelo centro.'),
       ('496,88','Arruela de segurança A10, espessura de 0,5.'),
       ('498','Pino A11 de Ø1,2. Comprimento final de 14.'),
@@ -250,7 +279,8 @@ def actuator(d):
     d.text(199,33,'G1   /   MTF-01',11.8,INK,True)
     for x in [101,192]:d.line(x,30,x,98,LINE)
     x=51;y=56
-    d.circle(x,y,33)
+    d.circle(x,y,25)
+    d.rect(x-13,y-4,26,8,COLD)
     d.bore(x,y,8.4,TEAL,5.6)
     d.line(x-20,y,x+20,y,COLD,.12,True)
     d.line(x,y-20,x,y+20,COLD,.12,True)
@@ -277,7 +307,7 @@ def actuator(d):
     for i in [-1,1]:
         for j in [-1,1]:
             d.bore(x+12.15*i,y+6*j,2.35)
-    for left,lines in [(ROOT,['Face de 4. Rasgos de 3,45 × 4,95.','Cruz 16 × 19 no desenho. Centro Ø8,4.','Confirme M3 × 6 e folga das bobinas.']),
+    for left,lines in [(ROOT,[f'Face de {PLATE}. Rasgos de 3,45 × 4,95.','Cruz 16 × 19 no desenho. Centro Ø8,4.','Confirme M3 × 5 e folga das bobinas.']),
                        (110,['Entre centros de 9. Eixo D de 3.','Rasgos de 1,9 × 3,2. Vão central Ø5,3.','Rebaixo de 13 × 5,1, com 1,5 de fundo.']),
                        (199,['Malha 24,3 × 12. Furos da mesa Ø2,35.','Módulo de 29,3 × 17 com furos Ø2,5.','Oriente o sensor para baixo.'])]:
         for i,t in enumerate(lines):
@@ -367,10 +397,13 @@ def propeller_gauge(d):
     """Project H1 from the assembly mesh in the front view, with a separate shaft stack."""
     from shapely import polygons, union_all
     from meshes import read
-    from propulsion import MOTOR, swept_radius, HEIGHT_RS, HEIGHT_MT
-    _,parts=read('rs')
-    mesh=parts['H1_01']
-    radius,disc=swept_radius(mesh.vertices)
+    parts,meshes=read('rs')
+    mesh=meshes['H1_01']
+    # The disc centre is the shaft, the nut D02 is concentric with it.
+    centre=parts['D02_01']['centre']
+    front=mesh.vertices[:,[0,2]]-[centre[0],centre[2]]
+    radius=math.hypot(*max(front,key=lambda p:math.hypot(*p)))
+    disc=math.ceil(radius)
     d.start('Hélice e montagem no eixo','H1   /   D02   /   M1    +    M1R')
     x,y=79,103
     d.text(ROOT,33,'01    Vista pelo lado da porca',10.5,INK,True)
@@ -378,7 +411,7 @@ def propeller_gauge(d):
     d.circle(x,y,2*disc,COLD,.18)
     d.line(x-65.6,y,x+65.6,y,LINE,.15,True)
     d.line(x,y-65.6,x,y+65.6,LINE,.15,True)
-    xy=mesh.vertices[:,[0,2]]*[1,-1]+[x-MOTOR,y]
+    xy=front*[1,-1]+[x,y]
     contour=union_all(polygons(xy[mesh.faces])).simplify(.035)
     assert contour.geom_type=='Polygon'
     d.path(list(contour.exterior.coords),TEAL,.34)
@@ -390,7 +423,7 @@ def propeller_gauge(d):
         d.line(*arc[-1],arc[-1][0]+4*math.cos(math.radians(a)),arc[-1][1]-4*math.sin(math.radians(a)),HOT,.52)
     d.text(114,70,'GIRO',8,HOT,True,'mid',True)
     d.text(134,94,'+X',8,TEAL,True,'mid',True)
-    d.text(ROOT,174,'APC 5 × 4E-3   /   Ø127 nominal   /   3 pás a 120°',9.2,INK,True)
+    d.text(ROOT,174,'S1-H1   /   Ø127 nominal   /   3 pás a 120°   /   PA12',9.2,INK,True)
     d.text(ROOT,180,'O círculo cobre o raio de '+real(radius)+' do CAD, arredondado para '+str(disc)+' mm.',9,COLD)
     d.line(151,30,151,182,LINE)
     left=159
@@ -400,11 +433,11 @@ def propeller_gauge(d):
         x=202
         shaft=x-h
         d.rect(shaft-12,top-2.5,12,5,COLD,MILD)
-        d.rect(shaft-12,top-4.5,12-6.858,9,TEAL)
-        d.rect(shaft-6.858,top-6.35,6.858,12.7,HOT)
+        d.rect(shaft-12,top-4.5,12-HUB_HEIGHT,9,TEAL)
+        d.rect(shaft-HUB_HEIGHT,top-6.35,HUB_HEIGHT,12.7,HOT)
         d.rect(shaft,top-6,2.5,12,INK)
         d.rect(shaft+2.5,top-13.95,h-2.5,27.9,INK)
-        d.rect(x,top-16.5,4,33,TEAL,MILD)
+        d.rect(x,top-12.5,PLATE,25,TEAL,MILD)
         d.line(164,top,209,top,COLD,.15,True)
         d.line(shaft-12,top-9.8,shaft,top-9.8,HOT)
         for pos in [shaft-12,shaft]:
@@ -412,19 +445,19 @@ def propeller_gauge(d):
         d.text(shaft-6,top-11.7,'12',8.6,HOT,True,'mid',True)
         d.text(215,top-8.5,name,10.2,INK,True)
         d.text(215,top-2.5,'Face a ombro   '+real(h)+' mm',9,TEAL)
-        d.text(215,top+3.4,'Rosca além do cubo   '+real(12-6.858)+' mm',9,COLD)
-        d.text(215,top+9.4,'Espessura de P1   4 mm',9,COLD)
+        d.text(215,top+3.4,'Rosca além do cubo   '+real(12-HUB_HEIGHT)+' mm',9,COLD)
+        d.text(215,top+9.4,'Espessura de P1   '+str(PLATE)+' mm',9,COLD)
     d.line(left,130,285,130,LINE)
     d.text(left,138,'03    Prova a seco',10.5,INK,True)
     for i,s in enumerate([
-        'Meça o eixo M5 e o cubo real. A altura adotada é de 6,86 mm.',
+        'Meça o eixo M5 e o cubo real. A altura adotada é de '+real(HUB_HEIGHT)+' mm.',
         'Confira o tipo de rosca, o apoio e a retenção completa da porca.',
         'Com as baterias removidas, gire à mão e meça as folgas.',
         'Confira em especial a aba do sensor de rotação e os cabos.'
     ]):d.text(left,145+i*5.4,s,9,COLD)
     d.rect(left,169,126.4,13,MILD,MILD)
-    d.text(left+3,174.3,'SOMENTE CONFERÊNCIA    /    HÉLICE COMERCIAL',8.5,TEAL,True,mono=True)
-    d.text(left+3,179.2,'Projeção aproximada. Não use como molde para fabricar pás.',8.6,INK)
+    d.text(left+3,174.3,'PROJETO PRÓPRIO    /    PA12 EM SLS OU MJF',8.5,TEAL,True,mono=True)
+    d.text(left+3,179.2,'Encomende pelo sólido 3D. Nunca em PETG. Sem ensaio de rotação até agora.',8.6,INK)
     d.end()
 
 

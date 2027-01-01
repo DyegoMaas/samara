@@ -8,7 +8,7 @@ O simulador abre em **Voo livre · solo**, com a asa e a hélice paradas. Toque 
 
 Para assistir sem pilotar, escolha **Dois pousos** e inicie. A linha do tempo permite rever o contato e a saída do solo. **Voo livre · no ar** inicia em equilíbrio a 1 m. A [manobra com rajada](imagens/manobra.png) e os demais ensaios da campanha original mantêm suas condições de partida.
 
-Para comparar a impressão real com o modelo, abra a [balança da montagem 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html#calibrate). Selecione primeiro o motor e informe os pesos que mediu. **Simular missão** repete o percurso com a nova distribuição de massa. **Pilotar** abre no chão. A vista 3D acompanha a travessa e a bateria. **Restaurar** no painel de ajustes recupera as estimativas de fábrica.
+Para comparar a impressão real com o modelo, abra a [balança da montagem 3D](https://dyegomaas.github.io/samara-monocopter/projeto.html#calibrate). Selecione primeiro o motor e informe os pesos que mediu. **Simular missão** repete o percurso com a nova distribuição de massa. **Pilotar** abre no chão. A vista 3D acompanha o suporte do motor e a bateria. **Restaurar** no painel de ajustes recupera as estimativas de fábrica.
 
 ![Missão do S1 durante o giro da câmera](imagens/s1.png)
 

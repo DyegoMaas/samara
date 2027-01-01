@@ -35,7 +35,7 @@ struct Geometry{
  Params cfg;
  double m,upper,lower,K,camI,hingeI,area,disc,arm,span,wingMass,battery,bx,motorMass,hubMass;
  Vec inertia,rotorI,products;
- double rollI=0;
+ double rollI=0,cone=0,axleZ=0;
  Prop prop;
  int count,N;
  double axle[2],rpmLimit,skid;
@@ -57,9 +57,9 @@ inline Geometry physicalGeometry(Params p,double skid){
  d.K=(dim.yawI+extra*sq(.018))*p.bearingScale;
  d.camI=dim.cameraI;d.rollI=dim.rollI;
  d.prop={.127,18000,(dim.propI+b.shaft)*p.propI,.9,{},{}};
- d.count=1;d.arm=-dim.motorX;d.axle[0]=dim.motorX;d.rpmLimit=p.propCap;
+ d.count=1;d.axle[0]=dim.motorX+b.dx;d.arm=-d.axle[0];d.axleZ=dim.motorZ+b.dz;d.cone=dim.cone;d.rpmLimit=p.propCap;
  d.span=p.radius-dim.root;d.area=d.span*p.chord;d.disc=pi*sq(p.radius);
- d.bx=-dim.trayX-b.dx;d.battery=dim.battery+b.battery;d.wingMass=dim.wing+b.wing;
+ d.bx=-dim.trayX;d.battery=dim.battery+b.battery;d.wingMass=dim.wing+b.wing;
  d.motorMass=dim.motor+b.motor;d.hubMass=p.rotor+b.mass-d.wingMass-d.battery-d.motorMass;
  d.hingeI=dim.hingeI*p.hingeMass*(d.wingMass/dim.wing);
  d.N=int(bound(p.sections,8,64));
@@ -169,15 +169,27 @@ inline void propLoad(const Geometry& d,double omega,double va,double &t,double &
  q=poly(p.cp,j)*factor*p.d/(2*pi);
  if(advance>p.limit)t-=.045*d.cfg.rho*sq(p.d)*sq(va-speed*p.limit);
 }
+inline Vec toWing(const Geometry& d,Vec v){
+ if(!d.cone)return v;
+ const double c=cos(d.cone),s=sin(d.cone);
+ return {c*v.x+s*v.z,v.y,c*v.z-s*v.x};
+}
+inline Vec fromWing(const Geometry& d,Vec v){
+ if(!d.cone)return v;
+ const double c=cos(d.cone),s=sin(d.cone);
+ return {c*v.x-s*v.z,v.y,c*v.z+s*v.x};
+}
 inline double spinSign(const Geometry& d,int i){return d.cfg.hand*(i?-1:1);}
 
 inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
  Flow f;const Params& p=d.cfg;
  Vec hub=air+r.w.cross(Z*d.upper);
  const double liftSlope=4.5*p.liftScale;
+ // Blade elements live in the wing frame, turned about Y by the built-in cone.
+ const Vec inflow=toWing(d,hub),spin=toWing(d,r.w);
  for(int i=0;i<d.N;i++){
   const Blade& b=d.blade[i];
-  double u=hub.y+r.w.z*b.r,v=hub.z-r.w.y*b.r+e.vi;
+  double u=inflow.y+spin.z*b.r,v=inflow.z-spin.y*b.r+e.vi;
   double v2=u*u+v*v;
   if(v2<1e-10)continue;
   double a=b.pitch+e.flap-atan2(v,max2(u,1e-8));
@@ -201,13 +213,18 @@ inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
  f.force={0,-f.D,f.L};
  f.moment={d.upper*f.D+f.hingeMoment,-f.ml,-f.wingQ};
  f.spin.x=d.hingeI*e.flapRate;
+ if(d.cone){
+  f.force=fromWing(d,f.force);
+  f.moment=fromWing(d,{f.hingeMoment,-f.ml,-f.wingQ})+(Z*d.upper).cross(f.force);
+  f.spin=fromWing(d,f.spin);
+ }
  for(int i=0;i<d.count;i++){
   double sign=spinSign(d,i),arm=d.axle[i];
   double forward=arm<0?-1.:1.;
-  propLoad(d,e.omega[i],forward*(hub.y+r.w.z*arm),f.T[i],f.Q[i],f.J[i]);
+  propLoad(d,e.omega[i],forward*(hub.y+r.w.z*arm-(d.axleZ?r.w.x*d.axleZ:0)),f.T[i],f.Q[i],f.J[i]);
   f.prop+=f.T[i];f.shaft+=f.Q[i]*e.omega[i];f.spin.y+=sign*d.prop.inertia*e.omega[i];
   f.force.y+=forward*f.T[i];
-  f.moment+=Vec{-d.upper*f.T[i]*forward,-sign*f.Q[i],forward*f.T[i]*arm};
+  f.moment+=Vec{-(d.upper+d.axleZ)*f.T[i]*forward,-sign*f.Q[i],forward*f.T[i]*arm};
  }
  auto drag=[&](Vec at,Vec vel,double cdA){
   Vec force=vel*(-.5*p.rho*cdA*p.bodyScale*vel.norm());
@@ -216,12 +233,13 @@ inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
  for(double sign=-1.;sign<=1.;sign+=2.){
   Vec pod={-d.bx,sign*p.spread,d.upper};
   if(p.hardware>.5){
-   pod.y=sign>0?p.spread:-.084;
+   const auto& dim=S1::data(p.hardware);
+   pod=sign>0?Vec{-d.bx,p.spread,d.upper+dim.packZ}:Vec{dim.aftX,dim.aftY,d.upper};
    drag(pod,air+r.w.cross(pod),sign>0?.00104:.00095);
   }else drag(pod,air+r.w.cross(pod),.00030);
  }
  if(p.hardware>.5){
-  Vec tail={-.104,.022,d.upper},root={.042,-.015,d.upper};
+  Vec tail={.5*d.axle[0],.017,d.upper+.5*d.axleZ},root={.042,-.015,d.upper};
   drag(tail,air+r.w.cross(tail),.00195);
   drag(root,air+r.w.cross(root),.002);
  }
@@ -235,7 +253,7 @@ inline Flow loads(const Geometry& d,const Rotor& r,const Engine& e,Vec air){
   drag(at,air+r.w.cross(at),.00155+.011*p.load);
  }
  for(int i=0;i<d.count;i++){
-  Vec at={d.axle[i],0,d.upper};
+  Vec at={d.axle[i],0,d.upper+d.axleZ};
   drag(at,air+r.w.cross(at),p.hardware>.5?.00061:.00019);
  }
  if(d.K>0)f.moment.z-=.000002*r.q;
@@ -305,7 +323,7 @@ inline Rates dynamics(const Geometry& d,const Rotor& r,const Flow& f,const Drive
  auto o=optical(d,r);
  Vec gyro=w.cross(carrier(d,w)+Z*(K*r.q)+f.spin);
  Vec torque=f.moment-gyro;
- torque.x-=d.hingeI*drive.flapAccel;
+ torque+=fromWing(d,{-d.hingeI*drive.flapAccel,0,0});
  for(int i=0;i<d.count;i++)torque.y-=spinSign(d,i)*d.prop.inertia*drive.rotor[i];
  const double bearing=K>0?d.cfg.jointFriction*1e-6*(w.z-r.q)+drive.gimbal.z:0;
  const double air=K>0?-.000002*r.q:0;

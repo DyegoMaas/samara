@@ -6,6 +6,7 @@ Simulador experimental de um monocóptero. O objetivo é comparar projetos e rep
 
 - Edite as fontes em `lab/`. `plant.h` descreve a dinâmica, `pilot.h` o controle e `tests.h` os cenários.
 - O S1 usa a montagem em `hardware/s1/`. Siga o README dessa pasta para recalcular pesos, perfis, esquemas e ensaios. O mesmo conjunto alimenta a página 3D e o motor. Preserve as unidades de cada tabela.
+- A hélice S1-H1 nasce em `hardware/s1/design_prop.py`. `h1.py` exporta as seções para o CAD e a tabela `lab/h1.h` para o motor. Trocar a hélice exige refazer massas, ganhos e campanhas. Os coeficientes são previsões, sem ensaio.
 - A campanha S1 usa `lab/s1_trials.py`. A comparação pareada em `lab/qualification.py` mantém o ajuste congelado na amostra independente. Se usar essa amostra para decidir novos ganhos, declare-a como seleção e reserve outra semente.
 - O lote nativo e o navegador compartilham o motor C++. Mantenha a ordem da telemetria em `web.cpp` e `engine.js` compatível.
 - No Sâmara 02, `protocol.py` e `longtest.py` geram os ensaios em `lab/runs/`. `robust.py` define os critérios de aprovação. Preserve parâmetros, unidades e sementes ao comparar versões.

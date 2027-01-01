@@ -1,8 +1,9 @@
 """Build the offline assembly book from the same parts, pin list and tests used by S1."""
 
+from itertools import groupby
 from collections import defaultdict
 import csv
-from math import tan, radians
+from math import hypot
 from base64 import b64encode
 from html import escape
 import json
@@ -73,7 +74,7 @@ def costs():
     catalog=doc('supply')
     subtotal=[sum(x['qty']*x['price'] for x in catalog if x['price'] and x.get('variant',v)==v) for v in VARIANTS]
     vendors=[[r['ref'],str(r['qty'])+' × '+escape(r['item']),
-              'R$ '+fmt(r['price']) if r['price'] else 'A cotar',anchor(r['link'],r['shop'])+(' / '+anchor(r['alternative'],'DigiKey') if 'alternative' in r else ''),escape(r['note'])] for r in catalog]
+              'R$ '+fmt(r['price']) if r['price'] else 'A cotar',(anchor(r['link'],r['shop']) if r['link'] else escape(r['shop']))+(' / '+anchor(r['alternative'],'DigiKey') if 'alternative' in r else ''),escape(r['note'])] for r in catalog]
     hardware=[[r['family'],r['ref'],r['quantity'],escape(r['item']),escape(r['fit'])]for r in read('materials')]
     return dict(RS_COST=fmt(subtotal[0]),MT_COST=fmt(subtotal[1]),
                 SHOP=table(['Ref.','Quantidade e item','Unitário','Fornecedor','Observação'],vendors,'shop'),
@@ -145,7 +146,7 @@ def layouts(labels,rows):
         if name.startswith('W') and name!='W10':
             tx=20
         if name in ('L3','J3'):
-            ty-=13
+            ty+=13 if name=='L3' else -13
         body=(f'<path transform="translate({x} {220-y}) scale(1 -1)" d="{d}"/>'
               f'<text x="{tx}" y="{ty}">{name}</text>')
         return f'<a href="projeto.html?peca={name}" aria-label="Inspecionar {name}">{body}</a>' if name in pieces else body
@@ -159,8 +160,8 @@ def layouts(labels,rows):
 
 
 def printing():
-    labels=['Cupons Q1 e Q2','Núcleo, suporte e módulo','Hastes, chavetas e colar',
-            'Nervuras W1 a W9','Transmissão e bandejas','Berços Q3 a Q5']
+    labels=['Cupons Q1 e Q2','Núcleo, suportes e bandejas','Aranha do trem e mesa',
+            'Nervuras W1 a W9','Transmissão, câmera e sapatas','Berços Q3 a Q5']
     rows=read('plates')
     assembly=rows[1:-1]
     table_data=[[r['plate'][:2]+' · '+label,r['count'],fmt(r['grams']),r['duration'],
@@ -183,10 +184,10 @@ def balance():
     rows=[[label,*[fmt(d[k]*factor,2)+unit for d in data]]for label,k,factor,unit in [
         ('Rotor e asa','rotor',1000,' g'),('Módulo com câmera','lower',1000,' g'),
         ('Trem completo','gear',1000,' g'),('Conjunto','mass',1000,' g'),
-        ('Travessa, X','trayX',1000,' mm'),('Bateria 3S, estação','packStation',1000,' mm')]]
+        ('Motor no braço, X','motorX',1000,' mm'),('Centro da bateria 3S, Y','packStation',1000,' mm')]]
     gaps=[{r['test']:r for r in read(f'clearance-{x}')}for x in VARIANTS]
-    pairs=[['Trem e mesa (L06 e G10)','legs-lower'],['Tripá e sensor','H1'],['Campana e sensor','bell'],
-           ['Alavanca e núcleo','horn'],['Pino da raiz e núcleo','spar'],['Pinhão e núcleo','pinion'],['Pinhão e cabeças de J06','motor-screws'],
+    pairs=[['Trem e mesa (L1 e G1)','legs-lower'],['Hélice e sensor','H1'],['Campana e sensor','bell'],
+           ['Alavanca e núcleo','horn'],['Pino da raiz e núcleo','spar'],['Pinhão e cabeças de J06','motor-screws'],
            ['Flancos de J1 e J2','gears'],['Berço e mesa','camera-yaw'],['Câmera e garfo','pitch'],
            ['Gimbal e piso, sem carga','ground-flat']]
     limits=[[label,*[fmt(g[test]['gap_mm'],3)+' mm'for g in gaps]]for label,test in pairs]
@@ -200,12 +201,12 @@ def validation():
     rows=[]
     for key,label in [('passed','Dentro das metas'),('completed','Missões concluídas'),
                       ('moveCross','Desvio lateral · P95'),('moveDz','Erro de altura · P95'),
-                      ('moveMax','Erro de mira · P95'),('maxImpact','Toque · P95'),('dist','Freada · P95')]:
+                      ('moveMax','Erro de mira · P95'),('worstLean','Inclinação · P95'),('maxImpact','Toque · P95'),('dist','Freada · P95')]:
         def format_arm(arm):
             if key in arm:
                 return fmt(arm[key],0)
             x=arm['p95'][key]
-            if key=='moveMax':
+            if key in ('moveMax','worstLean'):
                 return fmt(x)+'°'
             if key in ('moveCross','moveDz'):
                 return fmt(x*100,1)+' cm'
@@ -229,10 +230,11 @@ def limits():
         line = [f'<a href="index.html?serie={key}#ensaios">{escape(label)} ↗</a>']
         for variant in VARIANTS:
             points = [r for r in trials if r['model']==variant and r['series']==key]
-            passed = [float(r['value']) for r in points if r['status']=='pass']
-            selected = [r for r in points if min(passed)<=float(r['value'])<=max(passed)]
-            assert len(passed)==len(selected)
-            digits = 1 if key=='terminal_V' else 0
+            points.sort(key=lambda r:float(r['value']))
+            # A lone pass beyond the first failure is no margin, so quote the longest unbroken run.
+            runs = [list(g) for ok,g in groupby(points,lambda r:r['status']=='pass') if ok]
+            passed = [float(r['value']) for r in max(runs,key=len)]
+            digits = 1 if key in ('terminal_V','wing_g') else 0
             line.append(fmt(min(passed),digits)+' a '+fmt(max(passed),digits)+' '+unit)
         rows.append(line)
     return dict(LIMITS=pair('Pontos dentro das metas',rows),
@@ -258,14 +260,20 @@ def figures():
         ('Folga mínima para o solo','floorMin',1000,1,' mm'),('Compressão máxima','maxCompression',1000,1,' mm')])
     summary+=metrics(steady,[('Pairado · 3S','hover_3s_W',1,1,' W'),('Pairado · 2S','hover_2s_W',1,1,' W'),
                              ('Tempo até a reserva¹','projected_minutes',1,2,' min')])
-    summary.append(['Dentro das metas na série variável',*[f'{c["passed"]} / {fmt(c["varied"],0)}' for c in models]])
+    summary.append(['Dentro das metas na série variável',*[f'{fmt(c["passed"],0)} / {fmt(c["varied"],0)}' for c in models]])
     stress=metrics(forces,[
         ('Ponta da asa','tip_mps',1,2,' m/s'),('Rotação da asa','wing_rpm',1,0,' rpm'),
-        ('Rotação da tripá','prop_rpm',1,0,' rpm'),('Tração da hélice','thrust_N',1,2,' N'),
-        ('Carga radial na raiz','wing_pull_N',1,1,' N'),('Retenção externa A11','outer_parts_N',1,1,' N'),
-        ('Tensão bruta na longarina²','spar_gross_sum_MPa',1,1,' MPa'),('Tração radial em M1 e P1','mount_radial_N',1,1,' N'),
-        ('Binário giroscópico','gyro_Nm',1,3,' N·m'),('Retenção da 3S','BT1_N',1,1,' N'),
-        ('Pico em um pé','peak_foot_N',1,2,' N'),('Tensão local no pé²','D11_screen_MPa',1,1,' MPa'),
+        ('Rotação da hélice','prop_rpm',1,0,' rpm'),('Tração da hélice','thrust_N',1,2,' N'),
+        ('Carga radial na raiz da asa','wing_pull_N',1,1,' N'),('Cisalhamento em um pino A08','A08_shear_MPa',1,1,' MPa'),
+        ('Esmagamento da longarina em A08','A08_bearing_MPa',1,1,' MPa'),
+        ('Nervuras retidas por A11²','ribs_N',1,1,' N'),('Cisalhamento em A11²','A11_shear_MPa',1,1,' MPa'),
+        ('Flexão da longarina³','spar_bending_MPa',1,1,' MPa'),('Carga radial em P1','mount_radial_N',1,1,' N'),
+        ('Esmagamento do braço em D03','D03_bearing_MPa',1,1,' MPa'),('Esmagamento do braço em um C02','C02_bearing_MPa',1,1,' MPa'),
+        ('Esmagamento da lança em T09','T09_bearing_MPa',1,1,' MPa'),('Tensão combinada no braço D01','arm_MPa',1,1,' MPa'),
+        ('Binário giroscópico','gyro_Nm',1,3,' N·m'),('Retenção da bateria 3S','pack_N',1,1,' N'),
+        ('Retenção da bandeja da eletrônica','tray_N',1,1,' N'),
+        ('Pico em um pé','peak_foot_N',1,2,' N'),('Flexão da aranha L1','L1_MPa',1,1,' MPa'),
+        ('Flexão da haste L2','L2_MPa',1,1,' MPa'),
         ('Corrente no barramento 3S','upper_peak_A',1,2,' A'),('Dissipação em R1','upper_peak_shunt_W',1,2,' W')])
     power=[]
     labels={'rs':'RS','mt':'MT','fresh':'carregada','reference':'nominal','aged':'maior resistência',
@@ -290,7 +298,7 @@ def worksheet():
     assemblies = [read('mass'), read('mass-mt')]
     for code, name, match in [
         ('M1 + M1R', 'Motor completo sem porca nem hélice', lambda r: r['code'] in ('M1','M1R')),
-        ('H1', 'Tripá sem porca', lambda r: r['code']=='H1'),
+        ('H1', 'Hélice S1-H1 sem porca', lambda r: r['code']=='H1'),
         ('Asa', 'Asa completa com eixo, ferragens, filme e cola', lambda r: r['frame']=='wing'),
         ('BT1', 'Bateria superior com conector', lambda r: r['code']=='BT1'),
         ('ESC', 'Controlador com cabos', lambda r: r['code']=='ESC'),
@@ -306,13 +314,13 @@ def worksheet():
         entry(a['group'],f'{code}_{counts[code]:02}',label,'g',a['grams'],b['grams'])
     for name,key in [('Rotor montado','rotor'),('Módulo montado','lower'),('Trem de pouso','gear'),('Total com baterias','mass')]:
         entry('Conferência',key,name,'g',*[round(v[key]*1000,3)for v in dimensions])
-    for name,key in [('Travessa X','trayX'),('Estação da bateria 3S','packStation')]:
+    for name,key in [('Motor X','motorX'),('Estação da bateria 3S','packStation')]:
         entry('Equilíbrio',key,name,'mm',*[round(v[key]*1000,3)for v in dimensions])
-    entry('Furação','D01','T08 a partir da ponta do motor','mm',
-          *[round(200+1000*v['trayX'],2) for v in dimensions])
-    for face,z in [('superior',4),('inferior',-4)]:
-        entry('Furação','T01','T08 a partir do meio, face '+face,'mm',
-              *[round(22+z*tan(radians(v['bank'])),2) for v in dimensions])
+    arms=[1000*hypot(v['motorX'],v['motorZ'])-9 for v in dimensions]
+    entry('Furação','D01','D03 a partir da ponta do núcleo','mm',*[round(x,2) for x in arms])
+    entry('Furação','D01','Corte da sobra a partir da ponta do núcleo','mm',*[round(x+13,2) for x in arms])
+    entry('Furação','T01','T09 a partir da ponta do núcleo, na horizontal','mm',
+          *[round(1000*v['packStation']-33,2) for v in dimensions])
     for a,b in zip(read('clearance-rs'),read('clearance-mt'),strict=True):
         assert a['test']==b['test']
         entry('Folga geométrica mínima',a['test'],a['a']+' / '+a['b'],'mm',a['gap_mm'],b['gap_mm'])
@@ -321,7 +329,8 @@ def worksheet():
         ('M1','Comprimento útil da rosca do eixo','mm',''),('M1','Profundidade útil das roscas da base','mm',''),
         ('H1','Diâmetro do disco nominal','mm',127),('H1','Espessura do cubo','mm','6,86'),
         ('M1','Rosca exposta após o cubo','mm','5,14'),
-        ('J01','Diâmetro do eixo','mm',8),('A01','Diâmetro externo','mm',10),('D11','Flecha com a massa em repouso','mm',''),
+        ('J01','Diâmetro do eixo','mm',8),('A01','Diâmetro externo','mm',10),('D01','Diâmetro externo','mm',10),
+        ('H1','Diâmetro do furo do cubo','mm','5,05'),('L2','Deslocamento vertical de um pé com 1 N','mm','1,43'),
         ('U8','Saída sob carga artificial','V',5),('U7','Saída sob carga artificial','V',5),
         ('U1','Barramento lógico superior','V','3,3'),('U5','Barramento lógico inferior','V','3,3'),
         ('U1','Latência de comando aplicada ao motor e ao passo','ms',4),

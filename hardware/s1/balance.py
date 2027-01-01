@@ -1,138 +1,136 @@
-"""A two-axis carriage. After weighing, slide the saddle and positive-Y tray, then lock both."""
+"""Battery and avionics booms. Slide the motor mount and the pack on their tubes, then lock both."""
 
+from kit import (BLACK, BOARD, CARBON, WOOD, COPPER, ORIGIN, SLATE, STEEL_BLUE, TEAL, TUBE, TUBE_BORE,
+                 YELLOW, DROOP, X, Y, Z, plug, xrod, drooped, box, bar, cut, join, zrod, yrod, mass, cg, pack)
 from math import cos, sin, radians
-import cadquery as cq
-from kit import (AL, BLACK, BOARD, COPPER, FOAM, MINT, ORIGIN, SLATE, STEEL_BLUE, TEAL,
-                 YELLOW, box, bar, cut, join, zrod, mass, cg, pack, rot, X)
-from propulsion import BEAM_Y, MOTOR
+from propulsion import MOTOR, SLEEVE, SPARE, TRUNK_START, CLEAR, arm, side_bolt
+from hub import PACK_X, PACK_BOOM, AFT_X, AFT_BOOM
 
 PACK = "Energia"
 AVIONICS = "Aviônica"
-TRAY = "Travessa"
-ESC_Y = -102
-ELEV = -11.7
-BANK = -7.25
-DATUM = (0, BEAM_Y, ELEV)
+TRAY = "Lanças"
+# Everything that slides along the arm with the motor.
+MOTOR_END = ('P1','RPM','M1','M1R','H1','D02','D03','D04','D06','F01')
+# Distance from the hub axis to the middle of the electronics tray.
+AFT = -106
+# The pack rides on top of its boom.
+PACK_Z = PACK_BOOM+TUBE/2+1.6+8.4
+PIN = -8
+BOOM_START, BOOM_END = 11, 146
 
 
-def tray(w,length,offset):
-    body=box(w,length,2,0,offset,-6)
+def windows(body,w,length,z):
+    """Lighten a plate with three pairs of openings between the straps."""
     for i in [-1,1]:
-        body=join(body,box(w,2,8,0,offset+i*(length/2-1),-2),
-                  box(1.8,length,5,i*(w/2-.9),offset,-3.5))
-        for sign in [-1,1]:
-            body=cut(body,box(3,6.5,6,i*(w/2-4.3),offset+sign*length*.26,-6))
-        for side in [-1,1]:
-            body=cut(body,box(2.9,6,5,i*6.35,offset+side*length*.33,-6))
-        for shift in (-.16,.16):
-            body=cut(body,box(w*.21,length*.19,5,i*(w*.18),offset+shift*length,-6))
-    return cut(body,zrod(-8,-4,2.3,0,offset),
-               cq.Solid.makeCone(1.15,2.4,1.25,(0,offset,-6.1),(0,0,1)))
+        for y in (-.31,0,.31):
+            body=cut(body,box(w*.5-7.4,length*.31-5,6,i*(w*.25+1.9),y*length,z))
+    return body
 
 
-def tray_pin(kit,offset,group):
-    bolt=join(zrod(-19,-6,2,0,offset),
-              cq.Solid.makeCone(1,2,1,(0,offset,-6),(0,0,1)),
-              zrod(-17.6,-15,4.5,0,offset))
-    kit.add('T09','Trava da bandeja · M2 × 14 escareado','rotor',group,BLACK,bolt,.67)
+def pack_cradle():
+    """Pack plate at the local origin, boom sleeves below. The outer lip takes the spin load."""
+    z=PACK_BOOM+TUBE/2+.9
+    body=windows(box(32,60,1.4,0,0,z),32,60,z)
+    body=join(body,box(32,1.8,11,0,30.2,z+4.8))
+    for y in (-22,22):
+        body=join(body,yrod(y-4,y+4,SLEEVE,0,PACK_BOOM))
+        body=cut(body,*[box(1.8,5.6,6,i*13.6,y,z) for i in (-1,1)])
+    body=cut(body,yrod(-40,40,CLEAR,0,PACK_BOOM),xrod(-9,9,2.2,PIN-14,PACK_BOOM),
+             box(40,80,20,0,0,z+10.7).intersect(box(31.6,58.6,30,0,0,z+10)))
+    return body
 
 
-def carriage(kit, x):
-    add=kit.add
-    beam=cut(box(8,274,8,x,0,ELEV),box(6,276,6,x,0,ELEV))
-    add('T01','Travessa Al 8 × 8 × 1 × 274','rotor',TRAY,STEEL_BLUE,beam,density=AL)
-    top=box(20,21,3,x,BEAM_Y,6.5)
-    pad=cut(box(20,21,6,x,BEAM_Y,-8),
-            rot(box(30,40,32,x,BEAM_Y,ELEV-12),X,BANK,DATUM))
-    base=cut(box(20,21,6,x,BEAM_Y,-16),
-             rot(box(30,40,32,x,BEAM_Y,ELEV+12),X,BANK,DATUM))
-    for dx in [-7,7]:
-        for dy in [-7.65,7.65]:
-            hole=zrod(-23,13,2.35,x+dx,BEAM_Y+dy)
-            top,pad,base=(cut(p,hole) for p in (top,pad,base))
-            add('T02','M2 × 30 + trava · cabeça baixa','rotor',TRAY,BLACK,join(zrod(-20.2,11,2,x+dx,BEAM_Y+dy),
-                zrod(-20.2,-19,3.8,x+dx,BEAM_Y+dy),zrod(8,10.5,4.7,x+dx,BEAM_Y+dy)),1.06)
-    stem=zrod(-22,12,3.4,x,BEAM_Y)
-    top,pad,base=(cut(p,stem) for p in (top,pad,base))
-    add("T08","Trava do cruzamento · M3 × 30","rotor",TRAY,BLACK,
-        join(zrod(-19,11,3,x,BEAM_Y),zrod(-21.6,-19,5.6,x,BEAM_Y),zrod(8,11,6,x,BEAM_Y)),2.58)
-    add("T1","Sela superior","rotor",TRAY,TEAL,top,print_as=ORIGIN)
-    add("T2","Cunha de incidência da travessa","rotor",TRAY,COPPER,pad,print_as=(180,0,0))
-    add("T5","Sela inferior inclinada","rotor",TRAY,TEAL,base,print_as=ORIGIN)
+def avionics_tray():
+    w,length,z=36,96,AFT_BOOM+5.6
+    body=box(w,length,1.4,0,AFT,z)
+    for i in (-1,1):
+        body=join(body,box(1.2,length,3,i*(w/2-.6),AFT,z+1.2))
+    body=join(body,box(w,1.6,9,0,AFT-length/2+.8,z+3.8))
+    for y in (AFT-34,AFT+34):
+        body=join(body,yrod(y-3.5,y+3.5,SLEEVE,0,AFT_BOOM))
+    return cut(body,yrod(AFT-60,AFT+60,CLEAR,0,AFT_BOOM),
+               box(w-2.6,length-3.4,12,0,AFT,z+6.7),
+               xrod(-9,9,2.2,AFT+34,AFT_BOOM))
 
 
 def upper_power(kit):
     add=kit.add
-    tray_pin(kit,0,PACK)
-    add('T3','Bandeja com cintas · 3S','rotor',PACK,TEAL,tray(39,66,0),print_as=ORIGIN)
-    add('BT1','Tattu 3S 650 mAh XT30','rotor',PACK,YELLOW,box(31,58,16,0,0,4),
-        59,'Helitec')
-    add('T03','Manta isolante 1 mm','rotor',PACK,SLATE,box(32,59,1,0,0,-4.5),.65)
+    add('T3','Berço da bateria · 3S','rotor',PACK,TEAL,pack_cradle(),print_as=ORIGIN,support=True)
+    add('T09','M2 × 18 + trava · berço','rotor',PACK,BLACK,side_bolt(PIN-14,PACK_BOOM),.75)
+    add('T11','Bucha de madeira do berço Ø8,9 × 8','rotor',PACK,COPPER,plug((0,PIN-14,PACK_BOOM),Y,X),density=WOOD)
+    add('BT1','Tattu 3S 650 mAh XT30','rotor',PACK,YELLOW,box(31,58,16,0,0,PACK_Z),59,'Helitec')
+    add('T03','Manta de isolamento 0,4','rotor',PACK,BLACK,box(30,56,.4,0,0,PACK_Z-8.2),.4)
     for i in [-1,1]:
-        add('T04','Cinta travada · bateria','rotor',PACK,BLACK,box(36,5,1,0,17*i,12.5),1.2)
-    add('T05','Cabo XT30, desconector e fusível','rotor',PACK,COPPER,box(18,21,7,0,0,15.5),6)
-    add('T06','Cintas da travessa · par','rotor',PACK,SLATE,pack(*[
-        box(13,4,1,0,i*22,-15.5) for i in [-1,1]]),.8)
+        add('T04','Cinta travada · bateria','rotor',PACK,BLACK,box(33,5,.8,0,22*i,PACK_Z+8.4),.6)
+    add('T05','Cabo XT30, desconector e fusível','rotor',PACK,COPPER,box(18,21,7,0,0,PACK_Z+12.4),6)
 
 
 def controller(kit):
     add=kit.add
-    tray_pin(kit,-84,AVIONICS)
-    add('T4','Bandeja da eletrônica','rotor',AVIONICS,SLATE,tray(38,98,-84),print_as=ORIGIN)
-    add('ESC','Skywalker V2 20 A · 5 V / 3 A','rotor',AVIONICS,BLACK,
-        box(23,45,8,0,ESC_Y,-.8),19,'Hobbywing')
-    add('U1','Waveshare ESP32-S3-Zero','rotor',AVIONICS,BOARD,box(18,24,5,5,-53,-2),3.1)
-    add('U2','Ponte DRV8833 · N20','rotor',AVIONICS,BOARD,box(16,20,4,-4,-54,6),2.4)
-    add('U8','UBEC 5 V / 3 A · rotor','rotor',AVIONICS,BLACK,box(12,26,11,0,-114,10),7,'Action Modelismo')
-    add('U3','INA226 e shunt Kelvin','rotor',AVIONICS,BOARD,box(21,22,4,0,-82,9),4.3)
-    add('U4','Proteções, portas e adaptador','rotor',AVIONICS,STEEL_BLUE,
-        box(29,28,1.6,0,-53,2.5),4.6)
-    add('T06','Cintas da travessa · par','rotor',AVIONICS,SLATE,pack(*[
-        box(13,4,1,0,-84+i*32,-15.5) for i in [-1,1]]),.8)
-    add('T07','Espaçadores, tração de fios, fixação','rotor',AVIONICS,COPPER,
-        box(24,5,5,0,-70,-2),2.8)
+    add('T4','Bandeja da eletrônica','rotor',AVIONICS,SLATE,avionics_tray(),print_as=ORIGIN,support=True)
+    add('T09','M2 × 18 + trava · bandeja','rotor',AVIONICS,BLACK,side_bolt(AFT+34,AFT_BOOM),.75)
+    add('F03','Três fases e sinal · trecho da lança','rotor',AVIONICS,COPPER,yrod(-100,-14,3.6,5,AFT_BOOM-8.6),3.1)
+    d,z=AFT+84,AFT_BOOM+12
+    add('ESC','Skywalker V2 20 A · 5 V / 3 A','rotor',AVIONICS,BLACK,box(23,45,8,0,-102+d,z-1.6),19,'Hobbywing')
+    add('U1','Waveshare ESP32-S3-Zero','rotor',AVIONICS,BOARD,box(18,24,5,5,-53+d,z-2.6),3.1)
+    add('U2','Ponte DRV8833 · N20','rotor',AVIONICS,BOARD,box(16,20,4,-4,-54+d,z+5.2),2.4)
+    add('U8','UBEC 5 V / 3 A · rotor','rotor',AVIONICS,BLACK,box(12,26,11,0,-114+d,z+9.2),7,'Action Modelismo')
+    add('U3','INA226 e shunt Kelvin','rotor',AVIONICS,BOARD,box(21,22,4,0,-82+d,z+8.2),4.3)
+    add('U4','Proteções, portas e adaptador','rotor',AVIONICS,STEEL_BLUE,box(29,28,1.6,0,-53+d,z+1.7),4.6)
+    add('T06','Cintas da bandeja · par','rotor',AVIONICS,SLATE,pack(*[
+        box(26,4,.8,0,AFT+i*14,z+2.9) for i in (-1.7,-.6)]),.5)
+    add('T07','Espaçadores, tração de fios, fixação','rotor',AVIONICS,COPPER,box(24,5,4,0,-70+d,z-3),1.6)
 
 
 def fit_balance(kit):
     """Solve both first moments of the rotating members, before rounding the witness marks."""
     add=kit.add
-    add('F01','Três fases, sinal e capa','rotor',AVIONICS,COPPER,
-        bar((MOTOR+13,25,9),(-83,25,9),3.6),5)
     add('F02','Chicote e conectores','rotor',AVIONICS,COPPER,
-        bar((-39,-29,2),(-39,9,2),3),6.6)
-    fixed=kit.select('rotor','wing','prop')
+        bar((2,-13,-15.5),(38,-13,-15.5),3),6.6)
+    aft=yrod(AFT-46,-11,TUBE,0,AFT_BOOM,bore=TUBE_BORE)
+    aft=cut(aft,zrod(AFT_BOOM-6,AFT_BOOM+6,2.1,0,-26),xrod(-6,6,2.1,AFT+34,AFT_BOOM))
     first=len(kit.parts)
-    carriage(kit,0)
+    add('T10',f'Lança da eletrônica · carbono Ø10 × 9 × {35-AFT}','rotor',TRAY,BLACK,aft,density=CARBON)
+    for y,hole in [(-26,Z),(AFT+34,X)]:
+        add('T12','Bucha de madeira da lança Ø8,9 × 8','rotor',TRAY,COPPER,plug((0,y,AFT_BOOM),Y,hole),density=WOOD)
     controller(kit)
+    for part in kit.parts[first:]:
+        part.body=part.body.translate((AFT_X,0,0))
+    first=len(kit.parts)
+    fore=yrod(BOOM_START,BOOM_END,TUBE,0,PACK_BOOM,bore=TUBE_BORE)
+    fore=cut(fore,zrod(PACK_BOOM-6,PACK_BOOM+6,2.1,0,24))
+    add('T01',f'Lança da bateria · carbono Ø10 × 9 × {BOOM_END-BOOM_START}','rotor',TRAY,BLACK,fore,density=CARBON)
+    add('T12','Bucha de madeira da lança Ø8,9 × 8','rotor',TRAY,COPPER,plug((0,24,PACK_BOOM),Y,Z),density=WOOD)
     upper_power(kit)
-    moving=kit.parts[first:]
-    for part in moving:
-        if part.code=='T01':
-            part.body=rot(part.body,X,BANK,DATUM)
-        elif part.group!=TRAY:
-            part.body=rot(part.body.translate((0,0,ELEV+11)),X,BANK,DATUM)
-    whole=fixed+moving
-    battery=[p for p in moving if p.group==PACK]
-    # Drill both tubes only after dry balancing. Solve again for the removed metal.
-    rails={p.code:p for p in whole if p.code in ('D01','T01')}
-    arm,beam=rails['D01'],rails['T01']
-    raw_arm,raw_beam=arm.body,beam.body
-    slope=radians(BANK)
+    for part in kit.parts[first:]:
+        part.body=part.body.translate((PACK_X,0,0))
+    battery=kit.select_group(PACK)
+    # Drill the tubes for the mount and the cradle only after dry balancing.
+    motor=[p for p in kit.parts if p.code in MOTOR_END]
+    whole=kit.select('rotor','wing','prop')
+    beam,trunk=(next(p for p in whole if p.code==code) for code in ('T01','D01'))
+    raw_beam=beam.body
     previous=None
-    for _ in range(4):
+    for _ in range(6):
         x,y,_=cg(whole)*mass(whole)
-        mount=round(-x/mass(moving),2)
-        pack_y=round(-y/mass(battery)/cos(slope),2)
-        if previous==(mount,pack_y):
+        slide=round(-x/mass(motor)/cos(radians(DROOP)),2)
+        pack_y=round(-y/mass(battery),2)
+        if previous and abs(slide)<.005 and pack_y==previous:
             break
-        previous=(mount,pack_y)
-        arm.body=cut(raw_arm,zrod(-6,6,3.3,mount,BEAM_Y))
-        beam.body=cut(raw_beam,zrod(-22,0,3.3,0,BEAM_Y),
-                      *[rot(zrod(-24,-4,2.25,0,v),X,BANK,DATUM) for v in [pack_y,-84]])
-        for rail in [arm,beam]:
-            rail.grams=rail.body.Volume()*AL
-    for part in moving:
-        travel=pack_y if part.group==PACK else 0
-        part.body=part.body.translate((mount,travel*cos(slope),travel*sin(slope)))
-    centre=next(p for p in battery if p.code=="BT1").center
-    kit.adjustment.update(beam_x=mount,battery_y=centre[1],pack_station=pack_y,bank=BANK)
+        for part in motor:
+            part.body=part.body.translate((slide*cos(radians(DROOP)),0,slide*sin(radians(DROOP))))
+        shift=pack_y
+        for part in battery:
+            part.body=part.body.translate((0,shift,0))
+        kit.adjustment['slide']=kit.adjustment.get('slide',0)+slide
+        kit.adjustment['pack']=kit.adjustment.get('pack',0)+shift
+        previous=pack_y
+        beam.body=cut(raw_beam,xrod(PACK_X-8,PACK_X+8,2.1,kit.adjustment['pack']+PIN-14,PACK_BOOM))
+        trunk.body=drooped(arm(MOTOR+kit.adjustment['slide']))
+        for tube in (beam,trunk):
+            tube.grams=tube.body.Volume()*CARBON
+    station=MOTOR+kit.adjustment['slide']
+    trunk.label+=f' × {TRUNK_START-station+13+SPARE:.0f}'
+    kit.adjustment.update(motor_station=station,motor_x=station*cos(radians(DROOP)),
+                          motor_z=station*sin(radians(DROOP)),beam_x=PACK_X,
+                          battery_y=kit.adjustment['pack'],pack_station=kit.adjustment['pack'])
