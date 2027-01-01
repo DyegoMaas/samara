@@ -15,7 +15,11 @@ Simulador experimental de um monocóptero. O objetivo é comparar projetos e rep
 
 - Para atualizar o HTML, rode `python3 lab/site.py` na raiz. Abra `index.html` localmente e confira o comportamento alterado. Preserve a operação offline e os controles por toque e teclado.
 - Ao verificar o HTML local com Playwright, o Chromium aceita o contexto offline. No WebKit, abra o arquivo com a configuração padrão e monitore requisições HTTP e HTTPS. Ativar o modo offline antes da navegação pode impedir até a leitura do disco.
-- Ao mudar o motor, consulte a seção de reprodução do README. Em `lab/`, `bash wasm.sh` recompila o WebAssembly e `node check.cjs` compara o resultado com os casos de referência.
+- Ao mudar o motor, consulte a reprodução em `docs/samara-02.md`. Em `lab/`, `bash wasm.sh` recompila o WebAssembly e `node check.cjs` compara o resultado com os casos de referência.
 - Para ensaios com o trem de pouso, veja `gear.h`. Após recompilar `batch`, `python3 ground.py` atualiza somente `ground.csv`. A campanha original continua com a geometria sem trem.
 - Versione as saídas correspondentes às mudanças. A campanha completa substitui os CSV e só é necessária quando o experimento a exige. As rodadas anteriores ficam em `history/` no repositório.
-- Mantenha as credenciais, ambientes virtuais e distribuições locais fora do Git. O projeto é privado. Publicação pública e merge dependem do responsável.
+- Mantenha as credenciais, ambientes virtuais e distribuições locais fora do Git. O repositório é público: nada de credenciais, caminhos locais ou imagens de terceiros sem licença. Credite dados externos em `TERCEIROS.md`. Publicação do site e merge dependem do responsável.
+
+## Publicação do site
+
+O GitHub Pages serve a branch `gh-pages`, que contém apenas a saída de `python3 lab/package.py`, com as páginas e os arquivos para baixar. O comando exige o CAD já gerado em `hardware/s1/build/`. Sem esses arquivos, os botões de download das páginas ficam quebrados.
