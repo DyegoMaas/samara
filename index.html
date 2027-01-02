@@ -3958,8 +3958,8 @@ function replay(config,mission,description='',customized=true,mode='standard',me
  options={...schema.Trial,angle:90,...mission};eventName=description
  $('quantity').value=metric
  $('rate').value='1'
- setView('orbit')
- resetFlight(true);window.scrollTo(0,0)
+ resetFlight(true)
+ setView('orbit');window.scrollTo(0,0)
 }
 function retryCase(idx){
  const d=report.falls[idx],config={},mission={}
