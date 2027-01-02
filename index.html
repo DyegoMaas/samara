@@ -1808,11 +1808,12 @@ function makeCad(catalog,encoded,painter){
   }
   return {w,h,ptr}
  }
- const fitting=(view,ratio)=>Math.min(ratio,Math.sqrt(raster.capacity()/(view.w*view.h)))
+ // Frame pixels per CSS pixel. Small parts need the extra detail to be seen and to be picked.
+ const density=view=>Math.min(clamp(window.devicePixelRatio||1,1.6,2),Math.sqrt(raster.capacity()/(view.w*view.h)))
  // Software drawing for browsers without WebGL 2.
  function draw(ctx,view,list){
   if(!view.w||!view.h||!list.length)return
-  const frame=rasterize(view,list,fitting(view,clamp(window.devicePixelRatio||1,1.6,2)))
+  const frame=rasterize(view,list,density(view))
   if(!frame)return
   const {w,h,ptr}=frame
   if(surface.width!==w)surface.width=w
@@ -1822,7 +1823,7 @@ function makeCad(catalog,encoded,painter){
  }
  // The part under a point, in the CSS pixels of the view.
  function pick(view,list,x,y){
-  const ratio=fitting(view,1)
+  const ratio=density(view)
   if(!rasterize(view,list,ratio,true))return
   return list[raster.pick(Math.floor(x*ratio),Math.floor(y*ratio))-1]?.part
  }
