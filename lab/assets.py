@@ -80,6 +80,6 @@ def evidence():
 
 
 def cad():
-    return ((HERE/'cad.js').read_text()+'\n'+(HERE/'weigh.js').read_text()+
+    return ((HERE/'cad.js').read_text()+'\n'+(HERE/'surface.js').read_text()+'\n'+(HERE/'weigh.js').read_text()+
             '\nconst builds='+models()+
             '\nconst jet=makeCad('+(HERE/'parts.json').read_text()+",'"+encoded(HERE/'parts.bin')+"','"+encoded(HERE/'paint.wasm')+"')\n")

@@ -8,7 +8,7 @@ const model=()=>builds[$('variant').value]
 const partFor=code=>allParts().find(p=>p.code===code)
 const axisNames=['yaw','elev','roll','flap']
 const drawing=$('drawing')
-const ctx=drawing.getContext('2d')
+const surface=makeSurface(drawing,jet),ink=makeInk($('ink'))
 const pointer=new Map()
 const matrix=jet.combine
 const named={iso:[-31,22],top:[0,90],front:[180,0],side:[-90,0]}
@@ -42,7 +42,7 @@ const instructions={
  J01:'Os circuitos se comunicam por rádio. Nenhum fio cruza o eixo de guinada contínua.'
 }
 let azimuth=named.iso[0],height=named.iso[1],magnification=1
-let highlighted='',solo=false,focused=false,pick=null,frameId=0
+let highlighted='',solo=false,focused=false,shown=null,frameId=0
 const URLopts=new URLSearchParams(location.search)
 $('variant').value=URLopts.get('motor')==='mt'?'mt':'rs'
 
@@ -107,21 +107,28 @@ function labelPins(items,project,w,h){
  ]
  const node=$('pins')
  const show=pressed($('tag'))&&!highlighted&&magnification<1.55
- if(!show){node.hidden=true;return}
+ if(!show){node.hidden=true;return []}
  node.hidden=false
  if(node.childElementCount!==tags.length){
   node.innerHTML=tags.map(([code,name])=>'<button data-select="'+code+'"><b>'+code+'</b>'+name+'</button>').join('')
  }
+ const boxes=[...node.children].map(el=>[el.offsetWidth,el.offsetHeight])
+ const leaders=[]
  for(const [i,[code,label,lx,ly]] of tags.entries()){
-  const el=node.children[i]
+  const el=node.children[i],[bw,bh]=boxes[i]
   const item=items.find(({part})=>part.code===code)
   if(!item){el.hidden=true;continue}
   const [x,y]=project(item)
-  const left=clamp(w*lx-el.offsetWidth/2,9,w-el.offsetWidth-9)
-  const top=clamp(h*ly-el.offsetHeight/2,54,h-el.offsetHeight-49)
+  const left=clamp(w*lx-bw/2,9,w-bw-9)
+  const top=clamp(h*ly-bh/2,54,h-bh-49)
   el.style.left=left+'px';el.style.top=top+'px'
   el.hidden=x<0||x>w||y<0||y>h
-  const dx=left+el.offsetWidth/2,dy=top+el.offsetHeight/2
+  leaders.push([x,y,left+bw/2,top+bh/2])
+ }
+ return leaders
+}
+function drawLeaders(ctx,leaders){
+ for(const [x,y,dx,dy] of leaders){
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(dx,dy)
   ctx.strokeStyle='#426870c2';ctx.lineWidth=1;ctx.stroke()
   ctx.beginPath();ctx.arc(x,y,3.3,0,2*Math.PI);ctx.fillStyle='#086f68';ctx.fill();ctx.strokeStyle='white';ctx.stroke()
@@ -130,11 +137,7 @@ function labelPins(items,project,w,h){
 function draw(){
  const w=drawing.clientWidth,h=drawing.clientHeight
  if(w<1||h<1)return
- const ratio=Math.min(devicePixelRatio||1,2)
- if(drawing.width!==Math.round(w*ratio))drawing.width=Math.round(w*ratio)
- if(drawing.height!==Math.round(h*ratio))drawing.height=Math.round(h*ratio)
- ctx.setTransform(ratio,0,0,ratio,0,0)
- ctx.clearRect(0,0,w,h)
+ surface.begin(w,h)
  const a=azimuth*rad,b=height*rad
  const c=Math.cos(a),s=Math.sin(a),d=Math.cos(b),q=Math.sin(b)
  const camera=jet.camera([0,0,0],[c,s,0],[-s*q,c*q,d],[-s*d,c*d,-q])
@@ -142,23 +145,24 @@ function draw(){
  const fit=limits(camera,focused?items.filter(o=>o.highlight):items)
  const scale=Math.min((w-16)/fit.dx,(h-91)/fit.dy)*(w<600?.94:.91)*magnification
  const centre=[w*.5-fit.mid[0]*scale,h*.52+fit.mid[1]*scale]
- const view={camera,centre,w,h,scale,interactive:true}
+ const view={camera,centre,w,h,scale}
  let step=100
  while(scale*step/1000>Math.min(115,w*.28))step/=2
  while(scale*step/1000<42)step*=2
  $('rule').style.width=scale*step/1000+'px'
  $('rule').textContent=fmt(step,step%1===0?0:step%0.5===0?1:2)+' mm'
  const grid=step*scale/2000
- ctx.beginPath()
- for(let x=centre[0]%grid;x<w;x+=grid){ctx.moveTo(x,0);ctx.lineTo(x,h)}
- for(let y=centre[1]%grid;y<h;y+=grid){ctx.moveTo(0,y);ctx.lineTo(w,y)}
- ctx.lineWidth=.8;ctx.strokeStyle='#aac3c646';ctx.stroke()
+ for(let x=centre[0]%grid;x<w;x+=grid)surface.line([[x,0],[x,h]],'#aac3c646',.8)
+ for(let y=centre[1]%grid;y<h;y+=grid)surface.line([[0,y],[w,y]],'#aac3c646',.8)
  const project=({pose,part})=>{
   const [x,y]=jet.apply(camera,jet.apply(pose,jet.mm(part.centre)))
   return [centre[0]+x*scale,centre[1]-y*scale]
  }
- pick=jet.draw(ctx,view,items)
- labelPins(items,project,w,h)
+ surface.assembly(view,items,allParts())
+ surface.end()
+ shown={view,items}
+ const leaders=labelPins(items,project,w,h)
+ ink(w,h,leaders.flat().join(),g=>drawLeaders(g,leaders))
 }
 const cardFor={U1:'R-B',U2:'R-C',U3:'R-A',U4:'R-B',U5:'C-B',U6:'C-B',G02:'C-A',E02:'E1',RPM:'E2'}
 function showPart(){
@@ -402,7 +406,7 @@ function bind(){
   pointer.delete(e.pointerId)
   if(pos&&pos.travel<5){
    const r=drawing.getBoundingClientRect()
-   const chosen=pick?.(e.clientX-r.left,e.clientY-r.top)
+   const chosen=shown&&jet.pick(shown.view,shown.items,e.clientX-r.left,e.clientY-r.top)
    select(chosen?.code||'',chosen&&chosen.code===highlighted)
   }
  }
@@ -424,6 +428,7 @@ function init(){
  $('printPattern').onclick=printPattern
  bind();update(query);change()
  new ResizeObserver(flash).observe(drawing)
+ surface.onrestore=flash
  const code=URLopts.get('peca')
  if(partFor(code))select(code,true)
 }

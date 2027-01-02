@@ -16,41 +16,67 @@ const fmt=(x,d=2)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',')
 
 function chord(p,x){return p.chord*(1+p.flare*(x-.5))}
 let field=false,trail=true,forces=false,yaw=.64,elev=.57,zoom=1,focus=false
-const canvas=$('view'),ctx=canvas.getContext('2d')
+const canvas=$('view'),sizes=new Map()
+let overlap=null
+// Layout is read once and kept until something resizes, so a frame never forces a reflow.
+function forgetLayout(){sizes.clear();overlap=null}
+function extent(el){
+ if(!sizes.has(el))sizes.set(el,[el.clientWidth,el.clientHeight])
+ return sizes.get(el)
+}
 function size(el){
- let w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,2)
- if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
- let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return [w,h]
+ const [w,h]=extent(el),ratio=pixelRatio(),c=el.getContext('2d')
+ fitCanvas(el,w,h,ratio)
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);return [w,h]
+}
+// Height of the camera picture hidden behind the touch controls.
+function coveredHeight(){
+ overlap??=document.body.classList.contains('enlarged')?Math.max(0,$('lensArea').getBoundingClientRect().bottom-$('keys').getBoundingClientRect().top):0
+ return overlap
 }
 function scene(){
- const [W,H]=size(canvas),inset=clamp((230-H)*.32,0,28)
+ const [W,H]=extent(canvas)
+ if(!W||!H)return
+ deck.begin(W,H)
+ if(field)renderField(deck,deckInk,W,H,true)
+ else renderModel(W,H)
+ deck.end()
+}
+function renderModel(W,H){
+ const inset=clamp((230-H)*.32,0,28)
  const scale=Math.min(W/2.05,(H-inset)/1.40)/p.R*zoom,C=[W*(focus?.5:.49),H*(focus?.58:.53)+inset*.48]
-
- if(field){renderField(ctx,W,H,true);return}
  const right=[cos(yaw),-sin(yaw),0],up=[sin(yaw)*sin(elev),cos(yaw)*sin(elev),cos(elev)],eye=cross(right,up)
  function proj(a){if(focus)a=add(a,s.B[2],p.hardware?.087-p.upper:p.lower);return [C[0]+scale*dot(a,right),C[1]-scale*dot(a,up),dot(a,eye)]}
+ const hub=hubPosition()
+ let z=-s.pos[2],[dx,dy]=s.pos
+ for(let i=-24;i<=24;i++){
+  let a=i*.05-dx%.05,b=i*.05-dy%.05
+  deck.line([proj([a,-1.2,z]),proj([a,1.2,z])],'#56758116')
+  deck.line([proj([-1.2,b,z]),proj([1.2,b,z])],'#56758116')
+ }
+ deck.line(circle.map(([x,y])=>proj([p.R*x,p.R*y,0])),'#5c838c90',1.3,[5,6])
+ if(trail&&historyData.length>1)deck.line(historyData.slice(-220).map(d=>proj(add(d.pos,s.pos,-1))),'#7454bb',2.5)
+ const [sx,sy]=proj([0,0,z]),r=scale*.148
+ deck.glow(sx,sy,r,r*Math.max(.06,sin(elev)),'#10223130')
+ if(p.hardware){
+  drawSweep(deck,proj)
+  const look=focus?add(hub,s.B[2],-.087):zero
+  drawAssembly(deck,{w:W,h:H,centre:C,scale,camera:jet.camera(look,right,up,mul(eye,-1))})
+ }else paintAirframe(deck,proj)
+ deckInk(W,H,forces?'forces'+(++inkFrame):focus?'close':'compass'+yaw,g=>{
+  if(forces)drawForces(g,W,H,proj,z)
+  if(!focus)drawCompass(g,H)
+ })
+}
+const circle=Array.from({length:121},(_,i)=>[cos(i*PI/60),sin(i*PI/60)])
+let inkFrame=0
+function drawForces(ctx,W,H,proj,z){
  const hub=hubPosition()
  function path(points,color,width=1,fill=false){
   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
   if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}
   ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
  }
- const series=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
- let z=-s.pos[2],[dx,dy]=s.pos
- for(let i=-24;i<=24;i++){
-  let a=i*.05-dx%.05,b=i*.05-dy%.05
-  path([proj([a,-1.2,z]),proj([a,1.2,z])],'#56758116')
-  path([proj([-1.2,b,z]),proj([1.2,b,z])],'#56758116')
- }
- ctx.setLineDash([5,6]);path(series(120,t=>proj([p.R*cos(2*PI*t),p.R*sin(2*PI*t),0])),'#5c838c90',1.3);ctx.setLineDash([])
- if(trail&&historyData.length>1)path(historyData.slice(-220).map(d=>proj(add(d.pos,s.pos,-1))),'#7454bb',2.5)
- let shadow=proj([0,0,z]);ctx.save();ctx.translate(...shadow.slice(0,2));ctx.scale(1,Math.max(.06,sin(elev)));let r=scale*.148
- let shade=ctx.createRadialGradient(0,0,0,0,0,r);shade.addColorStop(0,'#10223130');shade.addColorStop(1,'#10223100');ctx.fillStyle=shade;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore()
- if(p.hardware){
-  drawSweep(ctx,proj)
-  const look=focus?add(hub,s.B[2],-.087):zero
-  drawAssembly(ctx,{w:W,h:H,centre:C,scale,camera:jet.camera(look,right,up,mul(eye,-1))})
- }else paintAirframe(ctx,proj)
  function arrow(origin,v,label,color){
   let [x,y]=proj(origin),[u,b]=proj(add(origin,v)),angle=atan2(b-y,u-x)
   if(hypot(u-x,b-y)<5)return
@@ -61,45 +87,51 @@ function scene(){
   ctx.strokeStyle='#f5fafb';ctx.lineWidth=4;ctx.strokeText(label,tx,ty);ctx.fillStyle=color;ctx.fillText(label,tx,ty)
  }
 
- if(forces){
-  let L=s.lift,M=s.liftMoment,k=.125/(p.m*9.81)
-  if(L>.001)arrow(add(hub,s.B[0],M/L),mul(s.B[2],k*L),'Sustentação','#007b72')
-  arrow(zero,[0,0,-.125],'Peso','#ab4326')
-  if(s.support>.001)arrow([0,0,z],mul(Z,s.support*k),'Apoio','#306d96')
-  arrow(add(hub,world(s.B,[s.axles[0],p.hardware?builds[weight].values.propY:.06,p.hardware?builds[weight].values.motorZ:0])),mul(s.B[1],s.thrust*k*(p.hardware?-1:1)),'Empuxo','#3054ae')
-  if(hypot(...s.wind)>.01)arrow(zero,mul(s.wind,.08),'Vento','#7555a0')
- }
- if(!focus){
-  const cx=37,cy=H-41
-  ctx.save();ctx.translate(cx,cy)
-  ctx.beginPath();ctx.arc(0,0,21,0,2*PI);ctx.strokeStyle='#93aab3';ctx.stroke()
-  ctx.rotate(-yaw);ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(5,6);ctx.lineTo(0,2);ctx.lineTo(-5,6);ctx.fillStyle='#0a6c67';ctx.fill()
-  ctx.rotate(yaw);ctx.font='bold 10px monospace';ctx.fillStyle='#164a51';ctx.textAlign='center'
-  ctx.fillText('N',-29*sin(yaw),-29*cos(yaw)+3)
-  ctx.restore()
- }
+ let L=s.lift,M=s.liftMoment,k=.125/(p.m*9.81)
+ if(L>.001)arrow(add(hub,s.B[0],M/L),mul(s.B[2],k*L),'Sustentação','#007b72')
+ arrow(zero,[0,0,-.125],'Peso','#ab4326')
+ if(s.support>.001)arrow([0,0,z],mul(Z,s.support*k),'Apoio','#306d96')
+ arrow(add(hub,world(s.B,[s.axles[0],p.hardware?builds[weight].values.propY:.06,p.hardware?builds[weight].values.motorZ:0])),mul(s.B[1],s.thrust*k*(p.hardware?-1:1)),'Empuxo','#3054ae')
+ if(hypot(...s.wind)>.01)arrow(zero,mul(s.wind,.08),'Vento','#7555a0')
 }
-function drawAssembly(ctx,view,inside=false){
+function drawCompass(ctx,H){
+ const cx=37,cy=H-41
+ ctx.save();ctx.translate(cx,cy)
+ ctx.beginPath();ctx.arc(0,0,21,0,2*PI);ctx.strokeStyle='#93aab3';ctx.lineWidth=2;ctx.stroke()
+ ctx.rotate(-yaw);ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(5,6);ctx.lineTo(0,2);ctx.lineTo(-5,6);ctx.fillStyle='#0a6c67';ctx.fill()
+ ctx.rotate(yaw);ctx.font='bold 10px monospace';ctx.fillStyle='#164a51';ctx.textAlign='center'
+ ctx.fillText('N',-29*sin(yaw),-29*cos(yaw)+3)
+ ctx.restore()
+}
+let cachedList
+// Pose of every CAD part around the centre of mass. Both views share it within a state.
+function assemblyList(){
+ if(cachedList?.state===s)return cachedList.list
  const pose=jet.motion({phase:s.phase,roll:s.bank,pitch:s.tilt,flap:s.flap*rad,prop:-s.prop[0],gear:s.skidAngle,layout:calibrated},builds[weight].values)
- const root=jet.origin(s.B,hubPosition())
+ const hub=hubPosition(),root=jet.origin(s.B,hub),placed=new Map()
  const list=[]
  for(const part of jet.parts(params.hardware===2)){
   if(part.frame==='legs'&&!s.skid)continue
-  if(inside&&part.frame==='camera')continue
-  let matrix=jet.combine(root,pose(part))
+  const local=pose(part)
+  if(!placed.has(local))placed.set(local,jet.combine(root,local))
+  let matrix=placed.get(local)
   if((part.code==='L2'||part.code==='L3')&&s.compression>0){
    const a=(Number(part.key.slice(-2))-1)*PI/2+s.skidAngle
-   const tip=add(hubPosition(),world(s.B,[s.skid*cos(a),s.skid*sin(a),-.12]))
+   const tip=add(hub,world(s.B,[s.skid*cos(a),s.skid*sin(a),-.12]))
    const dz=Math.max(0,-s.pos[2]-tip[2])
    if(dz){
     const amount=dz/.09
-    matrix[2]=add(matrix[2],Z,-amount)
-    matrix[3]=add(matrix[3],Z,-.03*amount)
+    matrix=[matrix[0],matrix[1],add(matrix[2],Z,-amount),add(matrix[3],Z,-.03*amount)]
    }
   }
   list.push({part,pose:matrix,opacity:part.film?.62:1})
  }
- jet.draw(ctx,view,list)
+ cachedList={state:s,list}
+ return list
+}
+function drawAssembly(surface,view,inside=false){
+ const list=assemblyList()
+ surface.assembly(view,inside?list.filter(({part})=>part.frame!=='camera'):list,jet.parts(params.hardware===2))
 }
 let cachedModel
 function hubPosition(){return add(mul(s.B[2],p.upper),s.B[0],-p.imbalance)}
@@ -228,25 +260,19 @@ function landingGear(hub){
  return faces
 }
 // Show the last few milliseconds of rotation in the wing plane, even when frames are sparse.
-function drawSweep(g,proj){
+function drawSweep(surface,proj){
  const sweep=s.w[2]*.016*Math.min(1,Number($('rate').value))
  if(!trail||Math.abs(sweep)<.12)return
  const hub=hubPosition()
  const point=(angle,r)=>proj(add(hub,world(s.B,[r*cos(angle),r*sin(angle),0])))
  const outer=p.R*.995,inner=p.R*.87
- g.save()
  for(let i=0;i<16;i++){
   const a=-sweep*(1-i/16),b=-sweep*(1-(i+1)/16)
-  const shape=[point(a,outer),point(b,outer),point(b,inner),point(a,inner)]
-  g.fillStyle='rgba(246,114,34,'+((i+1)*.019)+')'
-  g.beginPath()
-  for(const v of shape)g.lineTo(v[0],v[1])
-  g.closePath();g.fill()
+  surface.polygon([point(a,outer),point(b,outer),point(b,inner),point(a,inner)],'rgba(246,114,34,'+((i+1)*.019).toFixed(3)+')')
  }
- g.restore()
 }
-function paintAirframe(g,proj){
- drawSweep(g,proj)
+function paintAirframe(surface,proj){
+ drawSweep(surface,proj)
  const faces=aircraft().faces.map(({points,color})=>{
   const q=points.map(proj)
   let depth=0
@@ -254,12 +280,7 @@ function paintAirframe(g,proj){
   return {depth:depth/q.length,q,color}
  })
  faces.sort((a,b)=>a.depth-b.depth)
- g.lineWidth=.75
- for(const {q,color} of faces){
-  g.beginPath()
-  for(const pt of q)g.lineTo(pt[0],pt[1])
-  g.closePath();g.fillStyle=g.strokeStyle=color;g.fill();g.stroke()
- }
+ for(const {q,color} of faces)surface.polygon(q,color)
 }
 const terrain=[]
 function polygon(color,...points){terrain.push({color,points})}
@@ -327,7 +348,7 @@ for(let i=0;i<8;i++){
 }
 function fieldCamera(w,h,map,outside){
  const f=Math.max(w,h)*(outside?.70:.64)
- if(map)return {a:s.heading,origin:[s.pos[0],s.pos[1],30],right:[1,0,0],forward:[0,0,-1],f}
+ if(map)return {a:s.heading,origin:[s.pos[0],s.pos[1],30],right:[1,0,0],forward:[0,0,-1],f:Math.min(w,h)/28}
  if(!outside){
   const center=add(add(s.pos,hubPosition()),s.B[2],p.hardware?-.087:-p.gap)
   const origin=add(center,s.lens[1],p.hardware?.0075:.019)
@@ -336,7 +357,7 @@ function fieldCamera(w,h,map,outside){
  }
  const a=p.payload&&($('reference').value==='camera'||scenario===19)?s.aim:0
  const right=[cos(a),sin(a),0],front=[-sin(a),cos(a),0]
- const overlay=document.body.classList.contains('enlarged')?Math.max(0,$('lensArea').getBoundingClientRect().bottom-$('keys').getBoundingClientRect().top):0
+ const overlay=coveredHeight()
  const availableHeight=h-overlay
  const scale=Math.min(w*.35,availableHeight*.86)/p.R
  const down=Math.atan(((.21+.14*clamp(s.pos[2],0,1))*availableHeight+overlay*.5)/f)
@@ -344,120 +365,98 @@ function fieldCamera(w,h,map,outside){
  const origin=add(add(s.pos,forward,-f/scale),cross(right,forward),(availableHeight*.57-h*.5)/scale)
  return {a,origin,right,forward,f}
 }
-function clipNear(q,near){
- const clipped=[]
- let prev=q.at(-1)
- for(const cur of q){
-  if((prev[2]>near)!==(cur[2]>near))clipped.push(add(prev,add(cur,prev,-1),(near-prev[2])/(cur[2]-prev[2])))
-  if(cur[2]>near)clipped.push(cur)
-  prev=cur
- }
- return clipped
-}
+let cachedMarks
 // Fixed ground features give a speed cue even with the camera aimed below the horizon.
-function floorMarks(origin,enqueue){
+function floorMarks(origin){
  const x0=Math.floor(origin[0]),y0=Math.floor(origin[1])
+ if(cachedMarks?.x0===x0&&cachedMarks.y0===y0)return cachedMarks.faces
+ const faces=[],mark=(color,points)=>faces.push({color,points})
  const sample=(u,v)=>{const x=Math.sin(u*92.014+v*328.236)*4271.4;return x-Math.floor(x)}
  for(let i=x0-6;i<=x0+6;i++)for(let j=y0-6;j<=y0+6;j++){
-  const rx=i+.5-origin[0],ry=j+.5-origin[1]
-  if(rx*rx+ry*ry>36)continue
+  if((i-x0)**2+(j-y0)**2>36)continue
   const gravel=sample(i,j)
   if(i>=-2&&i<2&&j>=-20&&j<22){
    if(!i&&!j||i===-1&&!j)continue
    const x=i+.18+.66*gravel,y=j+.08+.82*sample(j,i)
-   if(x*x+y*y>.35)enqueue('#65737a',[[x,y,.001],[x+.075,y,.001],[x+.045,y+.02,.001],[x-.01,y+.025,.001]],199.999)
+   if(x*x+y*y>.35)mark('#65737a',[[x,y,.001],[x+.075,y,.001],[x+.045,y+.02,.001],[x-.01,y+.025,.001]])
   }else{
    const x=i+.16+.62*gravel,y=j+.19+.6*sample(j,i)
    const a=.08+.12*sample(i+7,j-5),b=a*.46
-   enqueue(gravel<.5?'#789765':'#99b27d',[[x-a,y,.001],[x-.4*a,y-b,.001],[x+a,y-.2*b,.001],[x+.7*a,y+b,.001]],199.999)
-   enqueue('#829e6c',[[x+.04,y+.14,0],[x+.18,y+.1,0],[x+.09,y+.19,0]],200)
+   mark('#829e6c',[[x+.04,y+.14,0],[x+.18,y+.1,0],[x+.09,y+.19,0]])
+   mark(gravel<.5?'#789765':'#99b27d',[[x-a,y,.001],[x-.4*a,y-b,.001],[x+a,y-.2*b,.001],[x+.7*a,y+b,.001]])
   }
  }
+ cachedMarks={x0,y0,faces}
+ return faces
 }
-function renderField(g,w,h,map=false,outside=false){
- const {a,origin,right,forward,f}=fieldCamera(w,h,map,outside)
- const up=cross(right,forward),k=Math.min(w,h)/28
- const sky=g.createLinearGradient(0,0,0,h)
- sky.addColorStop(0,'#559ccc');sky.addColorStop(1,'#f4f0d9')
- g.fillStyle=sky;g.fillRect(0,0,w,h)
- g.fillStyle='#8aa673'
- if(map)g.fillRect(0,0,w,h)
- else{
-  const edge=([x,y])=>forward[2]*f+right[2]*(x-w/2)-up[2]*(y-h/2)
-  let corners=[[0,0],[w,0],[w,h],[0,h]],prev=corners.at(-1)
-  g.beginPath()
-  for(const current of corners){
-   if((edge(prev)<0)!==(edge(current)<0)){
-    const u=edge(prev)/(edge(prev)-edge(current))
-    g.lineTo(prev[0]+u*(current[0]-prev[0]),prev[1]+u*(current[1]-prev[1]))
-   }
-   if(edge(current)<0)g.lineTo(...current)
-   prev=current
-  }
-  g.closePath();g.fill()
- }
- const view=pt=>{
-  let d=add(pt,origin,-1)
-  return [dot(right,d),dot(up,d),dot(forward,d)]
- }
- const project=([x,y,z])=>[w/2+x*(map?k:f/z),h/2-y*(map?k:f/z)]
- const faces=[]
- function enqueue(color,points,layer=null,near=.004){
-  let q=points.map(view)
-  if(!map&&q.some(v=>v[2]<=near))q=clipNear(q,near)
-  if(q.length<3)return
-  let screen=q.map(project)
-  if(screen.every(v=>v[0]<0)||screen.every(v=>v[0]>w)||screen.every(v=>v[1]<0)||screen.every(v=>v[1]>h))return
-  const depth=layer??q.reduce((sum,v)=>sum+v[2],0)/q.length
-  faces.push({depth,screen,color})
- }
- if(!map&&p.hardware)floorMarks(origin,enqueue)
- for(let {color,points} of terrain)enqueue(color,points,points.every(v=>v[2]<=.005)?200-points[0][2]:null)
+const noMarks=[]
+function renderField(surface,ink,w,h,map=false,outside=false){
+ const {a,origin,right,forward,f}=fieldCamera(w,h,map,outside),up=cross(right,forward)
+ const camera={w,h,origin,right,up,forward,scale:f,flat:map}
+ surface.sky(camera)
+ surface.ground(camera,!map&&p.hardware?floorMarks(origin):noMarks)
  if(outside){
-  const ground=[s.pos[0],s.pos[1],.001]
-  const fade=clamp(1-s.pos[2]/1.8,0,1)
+  const ground=[s.pos[0],s.pos[1],.001],fade=clamp(1-s.pos[2]/1.8,0,1)
+  const shadow=(strength,points)=>{
+   const face=castPolygon(camera,points)
+   if(face)surface.polygon(face.screen,'rgba(6,22,29,'+(strength*fade).toFixed(3)+')')
+  }
   if(fade){
-   enqueue('rgba(6,22,29,'+(.45*fade)+')',padCircle(.108,.001,20).map(v=>add(ground,v)),199)
-   const shape=[[0,-.029],[p.R,-chord(p,1)/2],[p.R,chord(p,1)/2],[0,.029]]
-   enqueue('rgba(6,22,29,'+(.31*fade)+')',shape.map(([x,y])=>{
+   shadow(.45,padCircle(.108,.001,20).map(v=>add(ground,v)))
+   shadow(.31,[[0,-.029],[p.R,-chord(p,1)/2],[p.R,chord(p,1)/2],[0,.029]].map(([x,y])=>{
     const v=add(ground,world(s.B,[x,y,0]))
     return [v[0],v[1],0]
-   }),199)
+   }))
   }
- }else if(!map&&s.skid&&!p.hardware){
-  for(const face of aircraft().gear)enqueue(face.color,face.points.map(v=>add(s.pos,v)),null,.003)
  }
- faces.sort((a,b)=>b.depth-a.depth)
- for(let {screen,color} of faces){
-  g.beginPath();for(let v of screen)g.lineTo(...v)
-  g.closePath();g.fillStyle=g.strokeStyle=color;g.fill();g.lineWidth=.65;g.stroke()
- }
+ surface.blocks(camera)
  if(!map&&p.hardware){
-  const camera=jet.camera(add(origin,s.pos,-1),right,up,forward)
-  drawAssembly(g,{w,h,scale:f,near:.0025,camera},!outside)
- }else if(outside)paintAirframe(g,v=>{
+  drawAssembly(surface,{w,h,scale:f,near:.0025,camera:jet.camera(add(origin,s.pos,-1),right,up,forward)},!outside)
+ }else if(outside)paintAirframe(surface,v=>{
   const d=add(add(s.pos,origin,-1),v),depth=dot(forward,d)
   return [w/2+dot(right,d)*f/depth,h/2-dot(up,d)*f/depth,-depth]
  })
- g.save();g.translate(w/2,h/2)
- if(map){
-  if(trail){
-   g.lineWidth=2.6;g.strokeStyle='#ffbd6a';g.beginPath()
-   for(const d of historyData)g.lineTo((d.pos[0]-origin[0])*k,-(d.pos[1]-origin[1])*k)
-   g.stroke()
-  }
-  g.font='bold 11px monospace';g.fillStyle='white';g.textAlign='center';g.fillText('N ↑',0,71-h/2)
-  if(p.payload){
-   g.rotate(-a);g.beginPath();g.moveTo(0,0);g.arc(0,0,10*k,-PI/2-.663,-PI/2+.663);g.closePath()
-   g.fillStyle='#fce59270';g.fill();g.strokeStyle='#fff1a9';g.stroke()
-  }
-  g.beginPath();g.arc(0,0,7,0,2*PI);g.fillStyle='#f65a17';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke()
- }else{
-  g.shadowColor='#102935';g.shadowBlur=3;g.fillStyle='white'
-  if(!outside){g.fillRect(-11,-1,22,2);g.fillRect(-1,-11,2,22)}
-  g.font='bold 12px monospace';g.textAlign='center'
-  let deg=(360-a/rad%360)%360
-  g.fillText(['N','NE','L','SE','S','SO','O','NO'][Math.round(deg/45)%8]+'  '+Math.round(deg)%360+'°',0,22-h/2)
+ else if(!map&&s.skid){
+  aircraft().gear.map(face=>({...castPolygon(camera,face.points.map(v=>add(s.pos,v)),.003),color:face.color}))
+   .filter(face=>face.screen).sort((a,b)=>b.depth-a.depth).forEach(face=>surface.polygon(face.screen,face.color))
  }
+ const degrees=Math.round((360-a/rad%360)%360)
+ if(map)ink(w,h,'map'+(++inkFrame),g=>drawMap(g,w,h,a,f,origin))
+ else ink(w,h,(outside?'chase':'lens')+degrees,g=>drawSight(g,w,h,degrees,!outside))
+}
+function drawMap(g,w,h,a,k,origin){
+ g.save();g.translate(w/2,h/2)
+ if(trail){
+  let x=Infinity,y=Infinity
+  g.lineWidth=2.6;g.strokeStyle='#ffbd6a';g.beginPath()
+  for(const {pos} of historyData){
+   const u=(pos[0]-origin[0])*k,v=-(pos[1]-origin[1])*k
+   if(Math.abs(u-x)+Math.abs(v-y)<.5)continue
+   g.lineTo(u,v);x=u;y=v
+  }
+  g.lineTo(0,0);g.stroke()
+ }
+ g.font='bold 11px monospace';g.fillStyle='white';g.textAlign='center';g.fillText('N ↑',0,71-h/2)
+ if(p.payload){
+  g.rotate(-a);g.beginPath();g.moveTo(0,0);g.arc(0,0,10*k,-PI/2-.663,-PI/2+.663);g.closePath()
+  g.fillStyle='#fce59270';g.fill();g.strokeStyle='#fff1a9';g.stroke()
+ }
+ g.beginPath();g.arc(0,0,7,0,2*PI);g.fillStyle='#f65a17';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke()
  g.restore()
 }
+function drawSight(g,w,h,degrees,crosshair){
+ g.save();g.translate(w/2,h/2)
+ g.shadowColor='#102935';g.shadowBlur=3;g.fillStyle='white'
+ if(crosshair){g.fillRect(-11,-1,22,2);g.fillRect(-1,-11,2,22)}
+ g.font='bold 12px monospace';g.textAlign='center'
+ g.fillText(['N','NE','L','SE','S','SO','O','NO'][Math.round(degrees/45)%8]+'  '+degrees%360+'°',0,22-h/2)
+ g.restore()
+}
+function chaseView(){
+ const [w,h]=extent($('fpv'))
+ if(!w||!h)return
+ lens.begin(w,h);renderField(lens,lensInk,w,h,false,external);lens.end()
+}
+const deck=makeSurface(canvas,jet,terrain),lens=makeSurface($('fpv'),jet,terrain)
+const deckInk=makeInk($('viewInk')),lensInk=makeInk($('fpvInk'))
+deck.onrestore=lens.onrestore=()=>resize()

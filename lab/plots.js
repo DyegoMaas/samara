@@ -136,13 +136,13 @@ function updateLog(){
   body=[entry('Distância à origem · máx.',d.dr,'m',3),entry(scenario===5||scenario===13?'Acima do alvo':'Desvio de altura',d.dz*100,'cm',1),entry('Erro RMS da lente',params.load?d.camRms:null,'°',3),entry('Inclinação máxima',d.worstLean,'°',1)]
   tip=scenario===14?'Vento de '+fmt(trial.wind,1)+' m/s entre 1 e 18 s, com rampas de 1 s.':scenario===2||scenario===10?'Vento de '+fmt(trial.wind,1)+' m/s e impulso de '+fmt(trial.burst)+' N durante a varredura.':scenario===5||scenario===13?'Apoio a 18 cm. Liberação com 105% do peso.':scenario===8?'A propulsão desliga após 1 s.':scenario===7?'A curva em oito usa dois comandos senoidais.':'O controle tenta manter a posição inicial.'
  }
- $('logBody').innerHTML=body.join('')
+ showMarkup('logBody',body.join(''))
  showValue('windowTitle',names[selectedFlight()])
  showValue('logHint',s.end?reason[s.end]+' em '+fmt(s.t,3)+' s.':tip)
 }
 function updateReadings(){
  const r=s.stats
- $('readings').innerHTML=[
+ showMarkup('readings',[
  entry('Posição leste',s.pos[0],'m',3),entry('Posição norte',s.pos[1],'m',3),entry('Folga da estrutura',s.clearance*100,'cm',1),entry('Incidência adicional',s.flap,'°'),
  ...(s.skid?[entry('Primeira decolagem',r.liftOff>=0?r.liftOff:null,'s',3),entry('Compressão do trem',s.compression*1000,'mm',1),entry('Pico de apoio',r.peakLoad,'N'),entry('Toque mais rápido',s.touch>=0||r.landings?r.maxImpact:null,'m/s')]:[]),
  ...(params.hardware?[entry('Massa total',s.mass*1000,'g',1),entry('Massa do módulo',params.load*1000,'g',1),entry('Carga por pé · máx. atual',s.peakFoot,'N'),entry('RPM da tripá',s.propRpm,'rpm',0),
@@ -158,7 +158,7 @@ function updateReadings(){
  entry(params.hardware?'Posição X do motor':'Braço das baterias',(params.hardware?s.axles[0]:s.back)*1000,'mm',1),entry(params.hardware?'Bateria 3S · Y':'Distância lateral ±',(params.spread+(calibrated?.dy||0))*1000,'mm',1),entry(params.hardware?'Massa da 3S':'Massa das baterias',s.battery*1000,'g',1),entry('Área da asa',s.area*1e4,'cm²',1),entry('Massa da asa',s.wingMass*1000,'g',1),
  entry('Reserva no equilíbrio',100*(1-s.share),'%',1),entry('Rotação de equilíbrio',s.rpm0,'rpm',1),entry('Cone de equilíbrio',s.cone,'°'),entry('Inércia axial',r.Iz*1e3,'g·m²',3),
  entry('Velocidade da ponta',s.w[2]*params.radius,'m/s',1)
- ].join('')
+ ].join(''))
 }
 function initPlots(){
  $('quantity').innerHTML=Object.entries(columns).map(([k,[display,unit]])=>'<option value="'+k+'">'+display+' ('+unit+')</option>').join('')
